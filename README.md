@@ -67,6 +67,8 @@ cd scripts/audio && npm install && node build-audio.mjs   # rebuild bundled list
 
 ## Known limits
 
+- As of the first build, the Gemini and Claude calls (transcription, speaking and writing rating, generation, HD voices, images) were written against the SDK types and documentation but not run against the live APIs. Use the Test buttons in Settings first.
+- The Android build was not run on a device or emulator. The same web code was tested in desktop Chromium.
 - Speaking and writing bands are AI estimates given as ranges. They are calibrated against the published CELPIP level descriptors, not against official ratings.
 - The unscored extra part that the real test inserts in Listening or Reading is not simulated.
 - An exam in progress is not restored if the app is closed.
