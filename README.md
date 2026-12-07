@@ -45,14 +45,16 @@ The workflow in `.github/workflows/pages.yml` builds and deploys it to GitHub Pa
 
 ## Build the Android app
 
-Needs JDK 17+ and the Android SDK (platform 35).
+Needs JDK 21 and the Android SDK (platform 36).
 
 ```
 npm run build
 npx cap sync android
-cd android && ./gradlew assembleDebug
-# android/app/build/outputs/apk/debug/app-debug.apk
+cd android && ./gradlew assembleSideloadDebug
+# android/app/build/outputs/apk/sideload/debug/app-sideload-debug.apk
 ```
+
+The Android project has two product flavors: `sideload` (this APK, self-updating) and `play` (Google Play, below).
 
 A built copy is kept at `release/CELPIP-Coach.apk`. Builds are signed with `android/app/sideload.keystore`, a fixed sideload key kept in the repository so that a new build installs over the old one without losing data. It is not a Play Store release key.
 
@@ -67,6 +69,23 @@ The app updates itself from the website. Each build writes `dist/version.json` (
 - Web: the service worker loads the new files; the app offers a reload.
 
 To ship a web-only change: commit and push. To ship a native change: raise `versionCode` in `android/app/build.gradle`, build the APK, copy it to `release/CELPIP-Coach.apk`, commit and push.
+
+## Google Play build
+
+A separate build of the same app for Google Play: versionCode 5, versionName 1.3, targetSdk 36. It does not update itself (no `REQUEST_INSTALL_PACKAGES`, no APK download, no background web updates, no `version.json`); Play delivers updates. It shows AdMob ads; the web build and the sideload APK have none.
+
+```
+npm run android:play
+# = vite build --mode play, npx cap sync android, ./gradlew bundlePlayRelease
+# copies the signed bundle to release/play/CELPIP-Coach-play.aab (git-ignored)
+```
+
+- The switch is `VITE_PLAY=1` from `.env.play` (Vite mode `play`) plus the `play` Gradle flavor (`android/app/src/play/AndroidManifest.xml`).
+- Ad IDs: `.env.play` holds Google's test IDs. Put the real ones in `.env.play.local` (git-ignored): `VITE_ADMOB_APP_ID` (the app ID, `ca-app-pub-…~…`; Gradle reads it into the manifest, or pass `-PadmobAppId=…`), `VITE_ADMOB_BANNER_ID`, `VITE_ADMOB_INTERSTITIAL_ID`. Rebuild after changing them.
+- Ads: an adaptive banner at the bottom of the home and menu screens; an interstitial at most every 4 minutes, only when going back to a menu screen after a practice attempt. Never during a timed part, while audio plays or while recording, and never in exam or drive mode. Google's consent form (UMP) runs before any ad loads; Settings shows "Privacy options" when it is required. If ads fail to load, the app works as usual.
+- Signing: the upload key lives in `~/.play-upload-keys/` (`celpip-coach-upload.properties` with `storeFile`, `storePassword`, `keyAlias`, `keyPassword`), never in this repository. Another path can be given with `-PplayUploadProperties=…` or `PLAY_UPLOAD_PROPERTIES`.
+- Each Play release needs a higher `versionCode` in the `play` flavor in `android/app/build.gradle`.
+- A universal APK for testing: `java -jar bundletool-all.jar build-apks --mode=universal --bundle=release/play/CELPIP-Coach-play.aab --output=play.apks` (add `--ks …` to sign it with the upload key).
 
 ## Content tools
 

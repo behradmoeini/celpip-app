@@ -9,3 +9,7 @@ android/capacitor-cordova-android-plugins
 *.log
 .DS_Store
 scripts/audio/node_modules
+*.local
+release/play/*.aab
+release/play/*.apk
+release/play/*.apks

@@ -5,6 +5,8 @@ import { testGemini, testClaude } from '../lib/ai';
 import { allListening, allReading, allSpeaking, allWriting, vocab, shadow } from '../lib/content';
 import { isNative } from '../lib/tts';
 import { Head, Busy } from '../ui/common';
+import { PLAY } from '../lib/build';
+import { useAds, openPrivacyOptions } from '../lib/ads-state';
 
 const OFFICIAL = [
   ['Free official practice tests (two full tests)', 'https://www.celpip.ca/free-practice-tests/'],
@@ -140,7 +142,9 @@ export function Settings() {
         <p className="muted small" style={{ marginTop: 8 }}>CELPIP is a trademark of Paragon Testing Enterprises. This app is independent and not affiliated with or endorsed by them.</p>
       </div>
 
-      <div className="card">
+      {PLAY && <PlayCard />}
+
+      {!PLAY && <div className="card">
         <h2>Updates</h2>
         <p className="muted small">The app checks for updates when it opens and when you come back to it. New content and fixes download by themselves; a new app version asks you to confirm the install.</p>
         <div className="small" style={{ margin: '8px 0' }}>
@@ -157,7 +161,7 @@ export function Settings() {
         </div>
         {upd.status === 'current' && <div className="muted small" style={{ marginTop: 6 }}>Up to date.</div>}
         {upd.status === 'error' && <div className="err">Update check failed: {upd.error}</div>}
-      </div>
+      </div>}
 
       <div className="card">
         <h2>Data</h2>
@@ -173,5 +177,17 @@ export function Settings() {
         <p className="muted small" style={{ marginTop: 8 }}>Exports contain attempts, feedback, generated content and progress. Recordings stay on the device. {isNative ? 'Android app.' : 'Web app.'} Version 1.3.</p>
       </div>
     </>
+  );
+}
+
+/** Google Play build: updates come from the store; privacy options for ads when consent rules require them. */
+function PlayCard() {
+  const ads = useAds();
+  return (
+    <div className="card">
+      <h2>Updates and ads</h2>
+      <p className="muted small">This app is updated through Google Play. Ads keep it free; they appear only on menu screens and between practice sessions, never during a timed part, in exam mode or in drive mode.</p>
+      {ads.privacyOptions && <button className="btn" style={{ marginTop: 8 }} onClick={() => { void openPrivacyOptions(); }}>Privacy options</button>}
+    </div>
   );
 }

@@ -13,8 +13,14 @@ import { Exam, ExamResult } from './screens/Exam';
 import { Drive } from './screens/Drive';
 import { useUpdate, restartNow, installApk, dismissUpdate } from './lib/update';
 import { isNative } from './lib/tts';
+import { PLAY } from './lib/build';
 
 function UpdateBanner() {
+  if (PLAY) return null; // the Play build is updated by the store
+  return <SelfUpdateBanner />;
+}
+
+function SelfUpdateBanner() {
   const u = useUpdate();
   if (u.dismissed && u.status !== 'installing') return null;
   if (u.status === 'ready') {

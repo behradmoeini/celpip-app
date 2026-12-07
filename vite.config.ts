@@ -12,7 +12,7 @@ import path from 'node:path';
  * `files` lists every file of the app with its SHA-256, so an update downloads only files that changed.
  * `native` is the Android versionCode this build was made with; a newer one means a new APK is needed.
  */
-function updateIndex() {
+function updateIndex(play: boolean) {
   const walk = (dir: string, base = dir): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const full = path.join(dir, e.name);
     return e.isDirectory() ? walk(full, base) : [path.relative(base, full).split(path.sep).join('/')];
@@ -27,6 +27,7 @@ function updateIndex() {
       const files = walk(out).filter((f) => !skip(f)).sort().map((f) => ({ file_name: f, file_hash: sha(path.join(out, f)) }));
       const web = createHash('sha256').update(files.map((f) => `${f.file_name}:${f.file_hash}`).join('\n')).digest('hex').slice(0, 12);
       fs.writeFileSync(path.join(out, 'build.json'), JSON.stringify({ web }) + '\n');
+      if (play) return; // the Play build is updated by the store: no update index
       files.push({ file_name: 'build.json', file_hash: sha(path.join(out, 'build.json')) });
       const gradle = fs.readFileSync(path.resolve('android/app/build.gradle'), 'utf8');
       const native = Number(/versionCode\s+(\d+)/.exec(gradle)?.[1] || 0);
@@ -36,8 +37,15 @@ function updateIndex() {
   };
 }
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   base: './',
+  // Google Play build: no self-update code at all (see src/lib/no-updater.ts).
+  // "@ads" is the AdMob module in the Play build and a no-op everywhere else (see src/lib/ads.ts, ads-off.ts).
+  resolve: {
+    alias: mode === 'play'
+      ? { '@ads': path.resolve('src/lib/ads.ts'), '@capgo/capacitor-updater': path.resolve('src/lib/no-updater.ts') }
+      : { '@ads': path.resolve('src/lib/ads-off.ts') },
+  },
   plugins: [
     react(),
     VitePWA({
@@ -70,7 +78,7 @@ export default defineConfig({
         ],
       },
     }),
-    updateIndex(),
+    updateIndex(mode === 'play'),
   ],
   build: { target: 'es2022', chunkSizeWarningLimit: 1500 },
-});
+}));

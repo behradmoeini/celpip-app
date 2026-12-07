@@ -13,6 +13,9 @@
 
 import { useSyncExternalStore } from 'react';
 import { isNative } from './tts';
+import { PLAY } from './build';
+
+// The Google Play build (PLAY) never updates itself: every entry point below returns at once.
 
 export const SITE = 'https://behradmoeini.github.io/celpip-app/';
 const AUTO_EVERY = 20 * 60 * 1000;
@@ -54,11 +57,13 @@ async function remoteIndex(): Promise<Index> {
 
 /** Called once at start-up inside the Android app. Confirms that the running build works, so it is not rolled back. */
 export async function confirmBuildWorks(): Promise<void> {
+  if (PLAY) return;
   if (!isNative) return;
   try { const { CapacitorUpdater } = await import('@capgo/capacitor-updater'); await CapacitorUpdater.notifyAppReady(); } catch { /* not fatal */ }
 }
 
 export async function checkForUpdate(manual = false): Promise<void> {
+  if (PLAY) return;
   if (busy) return;
   if (!manual && state.checkedAt && Date.now() - state.checkedAt < AUTO_EVERY) return;
   if (!manual && (state.status === 'ready' || state.status === 'native')) return;
@@ -99,6 +104,7 @@ export async function checkForUpdate(manual = false): Promise<void> {
 
 /** Switches to the downloaded build now. */
 export async function restartNow(): Promise<void> {
+  if (PLAY) return;
   if (!isNative) { window.location.reload(); return; }
   if (!bundleId) return;
   const { CapacitorUpdater } = await import('@capgo/capacitor-updater');
@@ -107,6 +113,7 @@ export async function restartNow(): Promise<void> {
 
 /** Downloads the new APK and opens the Android installer; falls back to the browser download. */
 export async function installApk(): Promise<void> {
+  if (PLAY) return;
   const url = `${SITE}${remote?.apk || 'CELPIP-Coach.apk'}?v=${remote?.native ?? Date.now()}`;
   set({ status: 'installing', progress: 0, error: undefined });
   try {
@@ -127,6 +134,7 @@ export async function installApk(): Promise<void> {
 
 /** Checks at start-up and whenever the app comes back to the foreground. */
 export function startUpdateChecks(): void {
+  if (PLAY) return;
   const run = () => { void checkForUpdate(false); };
   setTimeout(run, 4000);
   if (isNative) {

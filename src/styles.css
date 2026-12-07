@@ -175,3 +175,8 @@ th { background: var(--panel2); }
 .update .x { background: none; border: 0; color: var(--muted); font-size: 1.4rem; line-height: 1; width: 36px; height: 36px; cursor: pointer; border-radius: 50%; }
 .update .x:hover { background: var(--panel2); }
 html.focus .update { display: none; }
+
+/* Google Play build: the AdMob banner sits at the bottom of the screen; --ad-h is its height while it shows. */
+html.ad .nav { bottom: var(--ad-h, 0px); }
+html.ad .main { padding-bottom: calc(96px + var(--ad-h, 0px)); }
+@media (min-width: 900px) { html.ad .nav { bottom: auto; height: calc(100dvh - var(--ad-h, 0px)); } html.ad .main { padding-bottom: calc(40px + var(--ad-h, 0px)); } }

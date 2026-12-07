@@ -1,4 +1,5 @@
 // Recording and on-device delivery metrics. Everything here runs locally; no audio leaves the device.
+import { recStarted, recEnded } from './activity';
 
 export interface Metrics {
   duration: number;        // seconds recorded
@@ -51,8 +52,13 @@ export async function startRecorder(): Promise<Recorder> {
     ctx.createMediaStreamSource(stream).connect(analyser);
   } catch { /* level meter is optional */ }
 
-  const cleanup = () => { stream.getTracks().forEach((t) => t.stop()); ctx?.close().catch(() => undefined); };
+  let open = true;
+  const cleanup = () => {
+    if (open) { open = false; recEnded(); }
+    stream.getTracks().forEach((t) => t.stop()); ctx?.close().catch(() => undefined);
+  };
   rec.start(1000);
+  recStarted();
 
   return {
     mime: rec.mimeType || mime || 'audio/webm',

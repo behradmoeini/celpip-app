@@ -1,5 +1,26 @@
 apply plugin: 'com.android.application'
 
+// ---- Google Play build settings, read from outside the build files ----
+// AdMob app ID: -PadmobAppId, else VITE_ADMOB_APP_ID from the environment, .env.play.local or .env.play (repo root),
+// else Google's test app ID.
+def readEnvFile = { File f ->
+    def m = [:]
+    if (f.exists()) f.eachLine { line ->
+        def t = line.trim()
+        if (t && !t.startsWith('#') && t.contains('=')) {
+            def i = t.indexOf('=')
+            m[t.substring(0, i).trim()] = t.substring(i + 1).trim().replaceAll(/^["']|["']$/, '')
+        }
+    }
+    return m
+}
+def playEnv = readEnvFile(rootProject.file('../.env.play')) + readEnvFile(rootProject.file('../.env.play.local'))
+def admobAppId = project.findProperty('admobAppId') ?: System.getenv('VITE_ADMOB_APP_ID') ?: playEnv['VITE_ADMOB_APP_ID'] ?: 'ca-app-pub-3940256099942544~3347511713'
+// Play upload key: a properties file outside the repository (storeFile, storePassword, keyAlias, keyPassword).
+def playUploadFile = new File((project.findProperty('playUploadProperties') ?: System.getenv('PLAY_UPLOAD_PROPERTIES') ?: "${System.getProperty('user.home')}/.play-upload-keys/celpip-coach-upload.properties").toString())
+def playUploadProps = new Properties()
+if (playUploadFile.exists()) playUploadFile.withInputStream { playUploadProps.load(it) }
+
 android {
     namespace "app.celpipcoach"
     compileSdk rootProject.ext.compileSdkVersion
@@ -24,6 +45,31 @@ android {
             storePassword 'android'
             keyAlias 'androiddebugkey'
             keyPassword 'android'
+        }
+        if (playUploadProps.getProperty('storeFile')) {
+            playUpload {
+                def f = new File(playUploadProps.getProperty('storeFile'))
+                storeFile f.isAbsolute() ? f : new File(playUploadFile.parentFile, f.path)
+                storePassword playUploadProps.getProperty('storePassword')
+                keyAlias playUploadProps.getProperty('keyAlias')
+                keyPassword playUploadProps.getProperty('keyPassword')
+            }
+        }
+    }
+    // sideload: the APK on the website; updates itself (see README, "Updates").
+    // play: the Google Play bundle; no self-update, AdMob ads, Play upload key, newer target SDK.
+    flavorDimensions = ['dist']
+    productFlavors {
+        sideload {
+            dimension 'dist'
+        }
+        play {
+            dimension 'dist'
+            versionCode 5
+            versionName "1.3"
+            targetSdkVersion 36
+            manifestPlaceholders = [admobAppId: admobAppId]
+            if (signingConfigs.findByName('playUpload')) signingConfig signingConfigs.playUpload
         }
     }
     buildTypes {
@@ -56,6 +102,40 @@ dependencies {
 }
 
 apply from: 'capacitor.build.gradle'
+
+// `cap sync` adds every plugin to every build. Two belong to one flavor only: the self-updater to the sideload APK,
+// AdMob to the Play bundle. Move their dependencies to that flavor and drop them from the other flavor's
+// capacitor.plugins.json (Capacitor stops loading all plugins if one listed class is missing).
+def flavorOnly = [
+    'capgo-capacitor-updater'  : [flavor: 'sideload', pkg: '@capgo/capacitor-updater'],
+    'capacitor-community-admob': [flavor: 'play', pkg: '@capacitor-community/admob'],
+]
+configurations.implementation.dependencies.removeAll { it instanceof ProjectDependency && flavorOnly.containsKey(it.name) }
+flavorOnly.each { name, o -> if (findProject(":$name")) dependencies.add("${o.flavor}Implementation", project(":$name")) }
+
+abstract class FlavorPluginList extends DefaultTask {
+    @InputFile abstract RegularFileProperty getSource()
+    @Input abstract ListProperty<String> getDropPackages()
+    @OutputDirectory abstract DirectoryProperty getOutputDir()
+    @TaskAction void run() {
+        def list = new groovy.json.JsonSlurper().parse(source.get().asFile).findAll { !dropPackages.get().contains(it.pkg) }
+        def out = outputDir.get().file('capacitor.plugins.json').asFile
+        out.parentFile.mkdirs()
+        out.text = groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(list))
+    }
+}
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def pluginsJson = file('src/main/assets/capacitor.plugins.json')
+        if (!pluginsJson.exists()) return
+        def drop = flavorOnly.values().findAll { it.flavor != variant.flavorName }.collect { it.pkg }
+        def task = project.tasks.register("${variant.name}CapacitorPluginList", FlavorPluginList) {
+            source.set(pluginsJson)
+            dropPackages.set(drop)
+        }
+        variant.sources.assets?.addGeneratedSourceDirectory(task, { it.outputDir })
+    }
+}
 
 try {
     def servicesJSON = file('google-services.json')
