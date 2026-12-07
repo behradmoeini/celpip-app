@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-CuVV4ZPb.js","./index-CbAkSEF7.js","./index-CIx-fLul.css"])))=>i.map(i=>d[i]);
+import{i as e,r as t}from"./index-CbAkSEF7.js";var n=t(`FileOpener`,{web:()=>e(()=>import(`./web-CuVV4ZPb.js`).then(e=>new e.FileOpenerWeb),__vite__mapDeps([0,1,2]),import.meta.url)});export{n as FileOpener};
