@@ -65,10 +65,11 @@ npm run validate                       # schema and consistency checks on src/co
 node scripts/blind-export.mjs export <dir>   # export items without keys for an independent solver
 node scripts/blind-export.mjs check <answers.json>
 cd scripts/audio && npm install && node build-audio.mjs   # rebuild bundled listening audio (Kokoro TTS, needs ffmpeg)
+cd scripts/audio && node verify-audio.mjs                 # transcribe the audio with Whisper and compare it with the scripts
 ```
 
 ## Known limits
 
-- As of the first build, the Gemini and Claude calls (transcription, speaking and writing rating, generation, HD voices, images) were written against the SDK types and documentation but not run against the live APIs. Use the Test buttons in Settings first.
+- As of the first build, the Gemini and Claude calls (transcription, speaking and writing rating, generation, HD voices, images) were not run against the live APIs. The Gemini request shapes are checked at compile time against the SDK types (`src/lib/ai.contract.ts`). Use the Test buttons in Settings first.
 - The Android build was not run on a device or emulator. The same web code was tested in desktop Chromium.
 - Speaking and writing bands are AI estimates given as ranges. They are calibrated against the published CELPIP level descriptors, not against official ratings.
