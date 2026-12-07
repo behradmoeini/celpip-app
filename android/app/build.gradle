@@ -67,6 +67,7 @@ android {
             dimension 'dist'
             versionCode 5
             versionName "1.3"
+            minSdkVersion 24 // Play automatic protection needs API 24+
             targetSdkVersion 36
             manifestPlaceholders = [admobAppId: admobAppId]
             if (signingConfigs.findByName('playUpload')) signingConfig signingConfigs.playUpload
