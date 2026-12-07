@@ -72,7 +72,7 @@ To ship a web-only change: commit and push. To ship a native change: raise `vers
 
 ## Google Play build
 
-A separate build of the same app for Google Play: versionCode 5, versionName 1.3, targetSdk 36. It does not update itself (no `REQUEST_INSTALL_PACKAGES`, no APK download, no background web updates, no `version.json`); Play delivers updates. It shows AdMob ads; the web build and the sideload APK have none.
+A separate build of the same app for Google Play: versionCode 5, versionName 1.3, minSdk 24 (Play automatic protection needs it; the sideload APK keeps 23), targetSdk 36. It does not update itself (no `REQUEST_INSTALL_PACKAGES`, no APK download, no background web updates, no `version.json`); Play delivers updates. It shows AdMob ads; the web build and the sideload APK have none.
 
 ```
 npm run android:play
