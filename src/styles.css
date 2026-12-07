@@ -167,3 +167,11 @@ th { background: var(--panel2); }
 .backbtn:active { background: var(--line); transform: scale(.96); }
 .backbtn:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
 @media (min-width: 900px) { .narrow-only { display: none !important; } }
+
+/* ---- update banner ---- */
+.update { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; background: #12303f; border: 1px solid #1f5a76; border-radius: var(--radius);
+  padding: 10px 12px; margin: 0 0 14px; font-size: .95rem; }
+.update > span:first-child { flex: 1 1 200px; }
+.update .x { background: none; border: 0; color: var(--muted); font-size: 1.4rem; line-height: 1; width: 36px; height: 36px; cursor: pointer; border-radius: 50%; }
+.update .x:hover { background: var(--panel2); }
+html.focus .update { display: none; }

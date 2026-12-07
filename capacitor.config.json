@@ -2,5 +2,16 @@
   "appId": "app.celpipcoach",
   "appName": "CELPIP Coach",
   "webDir": "dist",
-  "android": { "allowMixedContent": false }
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "CapacitorUpdater": {
+      "autoUpdate": false,
+      "statsUrl": "",
+      "channelUrl": "",
+      "autoDeletePrevious": true,
+      "appReadyTimeout": 15000
+    }
+  }
 }

@@ -4,7 +4,7 @@ name: Deploy web app to GitHub Pages
 on:
   push:
     branches: [claude/selfie-prep-program-9lavnl]
-    paths-ignore: ['release/**', 'android/**', 'docs/research/**']
+    paths-ignore: ['docs/research/**']
   workflow_dispatch:
 
 permissions:
@@ -30,6 +30,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
+          cp release/CELPIP-Coach.apk dist/
           cd dist
           touch .nojekyll
           git init -q -b gh-pages

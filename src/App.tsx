@@ -11,6 +11,35 @@ import { Coach, History, Playbook } from './screens/Coach';
 import { Settings } from './screens/Settings';
 import { Exam, ExamResult } from './screens/Exam';
 import { Drive } from './screens/Drive';
+import { useUpdate, restartNow, installApk, dismissUpdate } from './lib/update';
+import { isNative } from './lib/tts';
+
+function UpdateBanner() {
+  const u = useUpdate();
+  if (u.dismissed && u.status !== 'installing') return null;
+  if (u.status === 'ready') {
+    return (
+      <div className="update">
+        <span>{isNative ? 'Update downloaded. It starts the next time you open the app.' : 'A new version is available.'}</span>
+        <button className="btn small primary" onClick={restartNow}>{isNative ? 'Restart now' : 'Reload'}</button>
+        <button className="x" aria-label="Dismiss" onClick={dismissUpdate}>×</button>
+      </div>
+    );
+  }
+  if (u.status === 'native') {
+    return (
+      <div className="update">
+        <span>App version {u.nativeLatest} is available. Your data is kept.{u.error ? <><br /><span className="small muted">{u.error}</span></> : null}</span>
+        <button className="btn small primary" onClick={installApk}>Update</button>
+        <button className="x" aria-label="Dismiss" onClick={dismissUpdate}>×</button>
+      </div>
+    );
+  }
+  if (u.status === 'installing') {
+    return <div className="update"><span className="spin" /> <span>Downloading the update{u.progress ? ` ${Math.round(u.progress * 100)}%` : '…'}</span></div>;
+  }
+  return null;
+}
 
 const NAV: [string, string, string, string][] = [
   ['/', '🏠', 'Home', ''],
@@ -77,6 +106,7 @@ export function App() {
         ))}
       </nav>
       <main className="main" key={path.split('/').slice(0, 3).join('/')}>
+        <UpdateBanner />
         {ready ? <Screen /> : <div className="muted">Loading…</div>}
       </main>
     </div>

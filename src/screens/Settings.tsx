@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { useUpdate, checkForUpdate, restartNow, installApk } from '../lib/update';
 import { useStore, saveSettings, saveProfile, exportData, importData, wipeAll, DEFAULT_SETTINGS } from '../lib/store';
 import { testGemini, testClaude } from '../lib/ai';
 import { allListening, allReading, allSpeaking, allWriting, vocab, shadow } from '../lib/content';
@@ -14,6 +15,7 @@ const OFFICIAL = [
 ];
 
 export function Settings() {
+  const upd = useUpdate();
   const { settings, profile, attempts, generated } = useStore();
   const [msg, setMsg] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState('');
@@ -139,6 +141,25 @@ export function Settings() {
       </div>
 
       <div className="card">
+        <h2>Updates</h2>
+        <p className="muted small">The app checks for updates when it opens and when you come back to it. New content and fixes download by themselves; a new app version asks you to confirm the install.</p>
+        <div className="small" style={{ margin: '8px 0' }}>
+          This build: <b>{upd.current || '—'}</b>{upd.nativeInstalled ? ` · app ${upd.nativeInstalled}` : ''}
+          {upd.latest && <> · latest: <b>{upd.latest}</b></>}
+          {upd.checkedAt && <span className="muted"> · checked {new Date(upd.checkedAt).toLocaleTimeString()}</span>}
+        </div>
+        <div className="row">
+          <button className="btn" disabled={upd.status === 'checking' || upd.status === 'downloading' || upd.status === 'installing'} onClick={() => checkForUpdate(true)}>
+            {upd.status === 'checking' ? 'Checking…' : upd.status === 'downloading' ? 'Downloading…' : 'Check now'}
+          </button>
+          {upd.status === 'ready' && <button className="btn primary" onClick={restartNow}>{isNative ? 'Restart with the update' : 'Reload'}</button>}
+          {upd.status === 'native' && <button className="btn primary" onClick={installApk}>Install app {upd.nativeLatest}</button>}
+        </div>
+        {upd.status === 'current' && <div className="muted small" style={{ marginTop: 6 }}>Up to date.</div>}
+        {upd.status === 'error' && <div className="err">Update check failed: {upd.error}</div>}
+      </div>
+
+      <div className="card">
         <h2>Data</h2>
         <div className="row">
           <button className="btn" onClick={() => doExport(false)}>Export (without keys)</button>
@@ -149,7 +170,7 @@ export function Settings() {
           <button className="btn danger" onClick={() => { if (confirm('Delete all attempts, recordings, generated content, settings and keys on this device?')) wipeAll(); }}>Erase everything</button>
         </div>
         {msg.data && <div className="small" style={{ marginTop: 6 }}>{msg.data}</div>}
-        <p className="muted small" style={{ marginTop: 8 }}>Exports contain attempts, feedback, generated content and progress. Recordings stay on the device. {isNative ? 'Android app.' : 'Web app.'} Version 1.2.</p>
+        <p className="muted small" style={{ marginTop: 8 }}>Exports contain attempts, feedback, generated content and progress. Recordings stay on the device. {isNative ? 'Android app.' : 'Web app.'} Version 1.3.</p>
       </div>
     </>
   );

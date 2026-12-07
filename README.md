@@ -58,6 +58,16 @@ A built copy is kept at `release/CELPIP-Coach.apk`. Builds are signed with `andr
 
 On the phone: open the APK, allow installation from that source, and grant the microphone permission on the first recording. In Android the export button opens the share sheet with a backup file.
 
+## Updates
+
+The app updates itself from the website. Each build writes `dist/version.json` (build id, Android versionCode, SHA-256 of every file) and the deploy workflow publishes it with the site and `release/CELPIP-Coach.apk`.
+
+- Android, same versionCode: changed files download in the background (unchanged files, including the audio, are reused from the installed app) and the new build starts the next time the app is opened. A build that fails to start is rolled back automatically.
+- Android, higher versionCode (native code or plugins changed): the app offers the new APK, downloads it and opens the Android installer. Android requires the user to confirm the install.
+- Web: the service worker loads the new files; the app offers a reload.
+
+To ship a web-only change: commit and push. To ship a native change: raise `versionCode` in `android/app/build.gradle`, build the APK, copy it to `release/CELPIP-Coach.apk`, commit and push.
+
 ## Content tools
 
 ```

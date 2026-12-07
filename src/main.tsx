@@ -4,10 +4,13 @@ import { App } from './App';
 import { initStore } from './lib/store';
 import { isNative } from './lib/tts';
 import { goBack } from './ui/common';
+import { confirmBuildWorks, startUpdateChecks } from './lib/update';
 import './styles.css';
 
 initStore();
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
+void confirmBuildWorks();
+if (import.meta.env.PROD) startUpdateChecks();
 
 // Offline support for the web version. The Android app ships its files inside the package.
 if (!isNative && 'serviceWorker' in navigator && import.meta.env.PROD) {
