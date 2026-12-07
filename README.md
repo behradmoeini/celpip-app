@@ -41,6 +41,8 @@ npm run preview    # serve dist/
 
 `dist/` is a static site and can be hosted anywhere. Microphone access needs HTTPS or localhost.
 
+The workflow in `.github/workflows/pages.yml` builds and deploys it to GitHub Pages on every push. It needs one repository setting: Settings → Pages → Source: GitHub Actions.
+
 ## Build the Android app
 
 Needs JDK 17+ and the Android SDK (platform 35).
