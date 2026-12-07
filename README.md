@@ -41,7 +41,7 @@ npm run preview    # serve dist/
 
 `dist/` is a static site and can be hosted anywhere. Microphone access needs HTTPS or localhost.
 
-The workflow in `.github/workflows/pages.yml` builds and deploys it to GitHub Pages on every push. It needs one repository setting: Settings → Pages → Source: GitHub Actions.
+The workflow in `.github/workflows/pages.yml` builds and deploys it to GitHub Pages on every push. It pushes the build to the `gh-pages` branch. Live at https://behradmoeini.github.io/celpip-app/
 
 ## Build the Android app
 
@@ -56,7 +56,7 @@ cd android && ./gradlew assembleDebug
 
 A built copy is kept at `release/CELPIP-Coach.apk`. Builds are signed with `android/app/sideload.keystore`, a fixed sideload key kept in the repository so that a new build installs over the old one without losing data. It is not a Play Store release key.
 
-On the phone: open the APK, allow installation from that source, and grant the microphone permission on the first recording. In Android the export button copies the data to the clipboard.
+On the phone: open the APK, allow installation from that source, and grant the microphone permission on the first recording. In Android the export button opens the share sheet with a backup file.
 
 ## Content tools
 
@@ -72,5 +72,3 @@ cd scripts/audio && npm install && node build-audio.mjs   # rebuild bundled list
 - As of the first build, the Gemini and Claude calls (transcription, speaking and writing rating, generation, HD voices, images) were written against the SDK types and documentation but not run against the live APIs. Use the Test buttons in Settings first.
 - The Android build was not run on a device or emulator. The same web code was tested in desktop Chromium.
 - Speaking and writing bands are AI estimates given as ranges. They are calibrated against the published CELPIP level descriptors, not against official ratings.
-- The unscored extra part that the real test inserts in Listening or Reading is not simulated.
-- An exam in progress is not restored if the app is closed.

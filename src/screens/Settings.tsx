@@ -25,16 +25,26 @@ export function Settings() {
   };
   const doExport = async (keys: boolean) => {
     const json = exportData(keys);
+    const name = `celpip-coach-${new Date().toISOString().slice(0, 10)}.json`;
     if (isNative) {
-      // the Android WebView cannot save a file from a page; the clipboard is the transfer path there
-      try { await navigator.clipboard.writeText(json); setMsg({ ...msg, data: 'Copied to the clipboard. Paste it into a note or email to keep it.' }); }
-      catch { setMsg({ ...msg, data: 'Could not copy to the clipboard.' }); }
+      // The Android WebView cannot save a file from a page: write it to the app cache and hand it to the system share sheet.
+      try {
+        const { Filesystem, Directory, Encoding } = await import('@capacitor/filesystem');
+        const { Share } = await import('@capacitor/share');
+        const w = await Filesystem.writeFile({ path: name, data: json, directory: Directory.Cache, encoding: Encoding.UTF8 });
+        await Share.share({ title: 'CELPIP Coach backup', files: [w.uri] });
+        setMsg({ ...msg, data: 'Backup file handed to the share sheet.' });
+      } catch (e) {
+        if (/cancel/i.test((e as Error).message || '')) return;
+        try { await navigator.clipboard.writeText(json); setMsg({ ...msg, data: 'Sharing a file failed, so the data was copied to the clipboard instead.' }); }
+        catch { setMsg({ ...msg, data: 'Could not share or copy the data.' }); }
+      }
       return;
     }
     const blob = new Blob([json], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `celpip-coach-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = name;
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   };
@@ -139,7 +149,7 @@ export function Settings() {
           <button className="btn danger" onClick={() => { if (confirm('Delete all attempts, recordings, generated content, settings and keys on this device?')) wipeAll(); }}>Erase everything</button>
         </div>
         {msg.data && <div className="small" style={{ marginTop: 6 }}>{msg.data}</div>}
-        <p className="muted small" style={{ marginTop: 8 }}>Exports contain attempts, feedback, generated content and progress. Recordings stay on the device. {isNative ? 'Android app.' : 'Web app.'} Version 0.1.0.</p>
+        <p className="muted small" style={{ marginTop: 8 }}>Exports contain attempts, feedback, generated content and progress. Recordings stay on the device. {isNative ? 'Android app.' : 'Web app.'} Version 1.1.</p>
       </div>
     </>
   );

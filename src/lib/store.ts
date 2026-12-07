@@ -239,6 +239,6 @@ export async function importData(json: string) {
 
 export async function wipeAll() {
   for (const k of await keys()) await del(k);
-  ['cc.settings', 'cc.profile', 'cc.srs', 'cc.days'].forEach((k) => localStorage.removeItem(k));
+  ['cc.settings', 'cc.profile', 'cc.srs', 'cc.days', 'cc.exam'].forEach((k) => localStorage.removeItem(k));
   location.reload();
 }
