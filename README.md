@@ -52,6 +52,10 @@ cd android && ./gradlew assembleDebug
 # android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
+A built copy is kept at `release/CELPIP-Coach.apk`. Builds are signed with `android/app/sideload.keystore`, a fixed sideload key kept in the repository so that a new build installs over the old one without losing data. It is not a Play Store release key.
+
+On the phone: open the APK, allow installation from that source, and grant the microphone permission on the first recording. In Android the export button copies the data to the clipboard.
+
 ## Content tools
 
 ```
