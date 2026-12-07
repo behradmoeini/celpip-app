@@ -65,7 +65,7 @@ html.focus .nav { display: none; } html.focus .main { padding-bottom: 24px; }
 .tile .t { font-weight: 650; } .tile .s { color: var(--muted); font-size: .86rem; margin-top: 2px; }
 .tile .big { font-size: 1.6rem; }
 
-.pill { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .78rem; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+.pill { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .78rem; background: var(--panel2); border: 1px solid var(--line); color: var(--muted); white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
 .pill.good { color: var(--accent); border-color: #1f6b4b; } .pill.warn { color: var(--warn); border-color: #6b5320; } .pill.bad { color: var(--bad); border-color: #6b2d27; } .pill.info { color: var(--info); border-color: #264c73; }
 .band { font-weight: 700; font-variant-numeric: tabular-nums; }
 
