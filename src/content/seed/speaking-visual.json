@@ -1,0 +1,3750 @@
+{
+  "speaking": [
+    {
+      "id": "S-t3-01",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "market",
+        "items": [
+          {
+            "e": "☁️",
+            "x": 20,
+            "y": 12,
+            "s": 0.9
+          },
+          {
+            "e": "🌤️",
+            "x": 80,
+            "y": 10
+          },
+          {
+            "e": "🧑‍🌾",
+            "x": 15,
+            "y": 60,
+            "s": 1.4
+          },
+          {
+            "e": "🍎",
+            "x": 22,
+            "y": 66,
+            "s": 0.9
+          },
+          {
+            "e": "🥕",
+            "x": 30,
+            "y": 66,
+            "s": 0.9
+          },
+          {
+            "e": "👵",
+            "x": 38,
+            "y": 70,
+            "s": 1.4,
+            "flip": true
+          },
+          {
+            "e": "🧑‍🍳",
+            "x": 58,
+            "y": 58,
+            "s": 1.3
+          },
+          {
+            "e": "🥖",
+            "x": 65,
+            "y": 64,
+            "s": 0.9
+          },
+          {
+            "e": "🎈",
+            "x": 48,
+            "y": 62
+          },
+          {
+            "e": "🧒",
+            "x": 46,
+            "y": 78,
+            "s": 1.3
+          },
+          {
+            "e": "🧑‍🎤",
+            "x": 80,
+            "y": 62,
+            "s": 1.4
+          },
+          {
+            "e": "🪕",
+            "x": 88,
+            "y": 68,
+            "s": 0.9
+          },
+          {
+            "e": "🐕",
+            "x": 70,
+            "y": 84,
+            "s": 1.1
+          },
+          {
+            "e": "👩",
+            "x": 28,
+            "y": 84,
+            "s": 1.5
+          },
+          {
+            "e": "🧺",
+            "x": 35,
+            "y": 86,
+            "s": 0.8
+          }
+        ],
+        "description": "An outdoor farmers' market on a sunny morning with a few clouds. On the left, a farmer stands behind a stall of red apples and carrots while an elderly woman pays him. In the centre, a baker at a second stall holds out a long baguette. In the foreground, a woman carries a wicker basket past the vegetables, and a small child holds a red balloon. On the right, a street musician sings and plays a banjo while a dog sniffs the ground in front of him."
+      },
+      "checks": [
+        "opens with a general statement that this is an outdoor farmers' market",
+        "describes at least five people with their location (farmer, elderly woman, baker, child with balloon, musician)",
+        "mentions specific goods such as apples, carrots and the baguette",
+        "moves through the picture in a clear order (left to right or front to back)"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t3-02",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "park",
+        "items": [
+          {
+            "e": "☁️",
+            "x": 15,
+            "y": 10,
+            "s": 0.9
+          },
+          {
+            "e": "🌲",
+            "x": 8,
+            "y": 48,
+            "s": 1.6
+          },
+          {
+            "e": "🌲",
+            "x": 92,
+            "y": 46,
+            "s": 1.6
+          },
+          {
+            "e": "⛄",
+            "x": 40,
+            "y": 54
+          },
+          {
+            "e": "👨‍👧",
+            "x": 28,
+            "y": 66,
+            "s": 1.4
+          },
+          {
+            "e": "🧒",
+            "x": 52,
+            "y": 64,
+            "s": 1.3
+          },
+          {
+            "e": "🏒",
+            "x": 57,
+            "y": 70
+          },
+          {
+            "e": "🥅",
+            "x": 70,
+            "y": 62,
+            "s": 1.2
+          },
+          {
+            "e": "🧑‍🍳",
+            "x": 85,
+            "y": 60,
+            "s": 1.2,
+            "flip": true
+          },
+          {
+            "e": "☕",
+            "x": 79,
+            "y": 64,
+            "s": 0.8
+          },
+          {
+            "e": "👵",
+            "x": 15,
+            "y": 80,
+            "s": 1.5
+          },
+          {
+            "e": "⛸️",
+            "x": 22,
+            "y": 86,
+            "s": 0.8
+          },
+          {
+            "e": "👩",
+            "x": 62,
+            "y": 82,
+            "s": 1.5
+          },
+          {
+            "e": "📸",
+            "x": 68,
+            "y": 80,
+            "s": 0.7
+          }
+        ],
+        "description": "An outdoor skating rink in a snowy park, framed by two tall evergreen trees. On the left, a father holds his little daughter's hands as she learns to skate. In the middle, a boy with a hockey stick shoots a puck toward a small net, and a snowman stands behind them at the edge of the rink. On the right, a vendor sells hot drinks from a stand. In front, an elderly woman on a bench laces her skates and a young woman takes a photo."
+      },
+      "checks": [
+        "describes the setting as a winter skating rink in a park",
+        "describes at least five people or groups and where they are",
+        "mentions the father teaching his daughter and the boy shooting at the net",
+        "uses precise verbs (lacing, shooting, holding) rather than \"doing\""
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t3-03",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "kitchen",
+        "items": [
+          {
+            "e": "🕓",
+            "x": 50,
+            "y": 18,
+            "s": 0.9
+          },
+          {
+            "e": "📌",
+            "x": 72,
+            "y": 22,
+            "s": 0.8
+          },
+          {
+            "e": "🧑‍💼",
+            "x": 16,
+            "y": 62,
+            "s": 1.4
+          },
+          {
+            "e": "☕",
+            "x": 24,
+            "y": 58,
+            "s": 0.8
+          },
+          {
+            "e": "👩‍💻",
+            "x": 38,
+            "y": 66,
+            "s": 1.4
+          },
+          {
+            "e": "🍕",
+            "x": 50,
+            "y": 70,
+            "s": 1.1
+          },
+          {
+            "e": "🧑",
+            "x": 61,
+            "y": 66,
+            "s": 1.4,
+            "flip": true
+          },
+          {
+            "e": "🎂",
+            "x": 75,
+            "y": 66
+          },
+          {
+            "e": "🎈",
+            "x": 76,
+            "y": 36
+          },
+          {
+            "e": "🚰",
+            "x": 90,
+            "y": 56,
+            "s": 0.8
+          },
+          {
+            "e": "👨‍🔧",
+            "x": 86,
+            "y": 72,
+            "s": 1.4,
+            "flip": true
+          },
+          {
+            "e": "👩",
+            "x": 28,
+            "y": 84,
+            "s": 1.5
+          },
+          {
+            "e": "🧹",
+            "x": 35,
+            "y": 86,
+            "s": 0.9
+          }
+        ],
+        "description": "A busy office kitchen at lunchtime, with a clock and a pinned notice on the back wall. On the left, a man in a suit pours himself a cup of coffee. At the table in the middle, a woman works on her laptop while a co-worker eats a slice of pizza from an open box. A birthday cake sits at the end of the table with a balloon tied above it. On the right, a plumber kneels to repair the sink. In the foreground, a cleaner sweeps the floor."
+      },
+      "checks": [
+        "identifies the place as an office kitchen or break room at lunchtime",
+        "describes at least five people or objects with their location",
+        "mentions the plumber fixing the sink and the birthday cake with the balloon",
+        "adds an inference about the mood (busy, a celebration being prepared)"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t3-04",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "station",
+        "items": [
+          {
+            "e": "✈️",
+            "x": 60,
+            "y": 20,
+            "s": 1.2
+          },
+          {
+            "e": "🪧",
+            "x": 20,
+            "y": 22,
+            "s": 0.9
+          },
+          {
+            "e": "💁",
+            "x": 74,
+            "y": 58,
+            "s": 1.2
+          },
+          {
+            "e": "👩‍✈️",
+            "x": 84,
+            "y": 62,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "🧳",
+            "x": 91,
+            "y": 70,
+            "s": 0.8
+          },
+          {
+            "e": "😴",
+            "x": 30,
+            "y": 64,
+            "s": 1.2
+          },
+          {
+            "e": "🥤",
+            "x": 36,
+            "y": 72,
+            "s": 0.7
+          },
+          {
+            "e": "👨‍👩‍👧",
+            "x": 48,
+            "y": 70,
+            "s": 1.5
+          },
+          {
+            "e": "🏃",
+            "x": 14,
+            "y": 80,
+            "s": 1.5
+          },
+          {
+            "e": "🧑‍💻",
+            "x": 56,
+            "y": 84,
+            "s": 1.4
+          },
+          {
+            "e": "🔌",
+            "x": 63,
+            "y": 87,
+            "s": 0.7
+          },
+          {
+            "e": "🧑‍🦽",
+            "x": 74,
+            "y": 78,
+            "s": 1.4
+          }
+        ],
+        "description": "An airport departure gate, with a plane visible through the window and a gate sign on the wall. On the right, a gate agent stands at the counter while a pilot walks past pulling a small suitcase. On the left, a passenger dozes in a seat beside a drink. In the centre, a family of three waits together. In the front left, a late passenger runs toward the gate. A young man sits on the floor charging his laptop, and a woman in a wheelchair waits near the counter."
+      },
+      "checks": [
+        "describes the setting as an airport departure gate",
+        "describes at least five people with their location and action",
+        "mentions the late passenger running and the man charging his laptop on the floor",
+        "uses spatial language (in the foreground, near the counter, through the window)"
+      ],
+      "topic": "travel"
+    },
+    {
+      "id": "S-t3-05",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "yard",
+        "items": [
+          {
+            "e": "☀️",
+            "x": 85,
+            "y": 10
+          },
+          {
+            "e": "🐦",
+            "x": 30,
+            "y": 15,
+            "s": 0.7
+          },
+          {
+            "e": "🌻",
+            "x": 8,
+            "y": 55,
+            "s": 1.2
+          },
+          {
+            "e": "🌻",
+            "x": 14,
+            "y": 58,
+            "s": 1.2
+          },
+          {
+            "e": "👩‍🌾",
+            "x": 22,
+            "y": 66,
+            "s": 1.4
+          },
+          {
+            "e": "🧓",
+            "x": 44,
+            "y": 62,
+            "s": 1.3
+          },
+          {
+            "e": "🪣",
+            "x": 50,
+            "y": 68,
+            "s": 0.8
+          },
+          {
+            "e": "🐝",
+            "x": 66,
+            "y": 48,
+            "s": 0.6
+          },
+          {
+            "e": "🍅",
+            "x": 70,
+            "y": 62,
+            "s": 0.9
+          },
+          {
+            "e": "🥬",
+            "x": 76,
+            "y": 66,
+            "s": 0.9
+          },
+          {
+            "e": "🧑‍🌾",
+            "x": 85,
+            "y": 66,
+            "s": 1.4,
+            "flip": true
+          },
+          {
+            "e": "🧺",
+            "x": 90,
+            "y": 78,
+            "s": 0.8
+          },
+          {
+            "e": "🧒",
+            "x": 58,
+            "y": 78,
+            "s": 1.3
+          },
+          {
+            "e": "🪱",
+            "x": 63,
+            "y": 84,
+            "s": 0.6
+          },
+          {
+            "e": "🐈",
+            "x": 35,
+            "y": 84
+          }
+        ],
+        "description": "A community garden on a sunny day with a bird flying overhead. On the far left, tall sunflowers grow beside a woman who is kneeling and pulling weeds. In the middle, an older man carries a bucket of water to his plot. On the right, a gardener picks ripe tomatoes and lettuce and puts them in a basket, while a bee buzzes near the plants. In the foreground, a small child crouches to look at a worm, and a cat walks along the path."
+      },
+      "checks": [
+        "identifies the place as a community garden",
+        "describes at least five people or animals with what they are doing",
+        "mentions the child looking at the worm and the gardener picking tomatoes",
+        "describes in a clear order rather than listing nouns"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t3-06",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "classroom",
+        "items": [
+          {
+            "e": "🏆",
+            "x": 50,
+            "y": 20
+          },
+          {
+            "e": "🌋",
+            "x": 20,
+            "y": 60,
+            "s": 1.2
+          },
+          {
+            "e": "🧒",
+            "x": 10,
+            "y": 70,
+            "s": 1.3
+          },
+          {
+            "e": "🧑‍🔬",
+            "x": 34,
+            "y": 66,
+            "s": 1.3
+          },
+          {
+            "e": "🧪",
+            "x": 40,
+            "y": 60,
+            "s": 0.8
+          },
+          {
+            "e": "🧑‍🏫",
+            "x": 50,
+            "y": 64,
+            "s": 1.4
+          },
+          {
+            "e": "📋",
+            "x": 56,
+            "y": 62,
+            "s": 0.7
+          },
+          {
+            "e": "🤖",
+            "x": 68,
+            "y": 62
+          },
+          {
+            "e": "👧",
+            "x": 76,
+            "y": 68,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "🌱",
+            "x": 86,
+            "y": 60,
+            "s": 0.9
+          },
+          {
+            "e": "👦",
+            "x": 92,
+            "y": 72,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "👨‍👩‍👦",
+            "x": 28,
+            "y": 84,
+            "s": 1.6
+          },
+          {
+            "e": "📷",
+            "x": 37,
+            "y": 82,
+            "s": 0.7
+          }
+        ],
+        "description": "A school gym set up for a science fair, with a trophy displayed on the back wall. On the far left, a boy stands proudly beside a model volcano. Next to him, a student wearing safety goggles pours liquid from a test tube. In the centre, a judge writes notes on a clipboard. On the right, a girl shows off a small robot she built, and a boy explains his plant-growing experiment. In the foreground, a family takes a photo with a camera."
+      },
+      "checks": [
+        "identifies the event as a school science fair",
+        "describes at least four projects or students with their location",
+        "mentions the judge with the clipboard and the family taking a photo",
+        "describes feelings (proud, nervous, curious) as well as actions"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t3-07",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "street",
+        "items": [
+          {
+            "e": "☁️",
+            "x": 60,
+            "y": 12,
+            "s": 0.9
+          },
+          {
+            "e": "🌳",
+            "x": 6,
+            "y": 48,
+            "s": 1.4
+          },
+          {
+            "e": "🚚",
+            "x": 20,
+            "y": 62,
+            "s": 2
+          },
+          {
+            "e": "🧍",
+            "x": 38,
+            "y": 66,
+            "s": 1.3
+          },
+          {
+            "e": "🛋️",
+            "x": 46,
+            "y": 66,
+            "s": 1.5
+          },
+          {
+            "e": "🧍",
+            "x": 54,
+            "y": 66,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "📦",
+            "x": 70,
+            "y": 72
+          },
+          {
+            "e": "📦",
+            "x": 73,
+            "y": 65,
+            "s": 0.8
+          },
+          {
+            "e": "👩",
+            "x": 80,
+            "y": 70,
+            "s": 1.4
+          },
+          {
+            "e": "📋",
+            "x": 86,
+            "y": 68,
+            "s": 0.7
+          },
+          {
+            "e": "👴",
+            "x": 92,
+            "y": 58,
+            "s": 1.1,
+            "flip": true
+          },
+          {
+            "e": "🧒",
+            "x": 30,
+            "y": 82,
+            "s": 1.3
+          },
+          {
+            "e": "🐈",
+            "x": 36,
+            "y": 84,
+            "s": 0.9
+          },
+          {
+            "e": "🪴",
+            "x": 62,
+            "y": 84,
+            "s": 0.9
+          }
+        ],
+        "description": "Moving day on a residential street. On the left, a large moving truck is parked under a tree with its back open. In the centre, two movers carry a sofa between them toward the truck. To their right, cardboard boxes are stacked on the sidewalk, and a woman checks a list on a clipboard. An elderly neighbour waves from the far right. In the foreground, a child holds the family cat, and a potted plant waits to be loaded."
+      },
+      "checks": [
+        "explains that a family is moving out on a residential street",
+        "describes at least five people or objects with location (truck, movers with sofa, boxes, woman with clipboard, neighbour)",
+        "mentions the child holding the cat",
+        "uses present continuous and reduced clauses (a woman holding a clipboard)"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t3-08",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "beach",
+        "items": [
+          {
+            "e": "☀️",
+            "x": 88,
+            "y": 10
+          },
+          {
+            "e": "⛵",
+            "x": 40,
+            "y": 36,
+            "s": 0.8
+          },
+          {
+            "e": "🏊",
+            "x": 20,
+            "y": 46
+          },
+          {
+            "e": "🏄",
+            "x": 70,
+            "y": 46,
+            "s": 1.1
+          },
+          {
+            "e": "⛱️",
+            "x": 12,
+            "y": 62,
+            "s": 1.6
+          },
+          {
+            "e": "🧘",
+            "x": 28,
+            "y": 68,
+            "s": 1.4
+          },
+          {
+            "e": "🧑",
+            "x": 45,
+            "y": 64,
+            "s": 1.3
+          },
+          {
+            "e": "🏐",
+            "x": 51,
+            "y": 56,
+            "s": 0.8
+          },
+          {
+            "e": "🧑",
+            "x": 58,
+            "y": 64,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "🏰",
+            "x": 72,
+            "y": 78
+          },
+          {
+            "e": "🧒",
+            "x": 66,
+            "y": 80,
+            "s": 1.3
+          },
+          {
+            "e": "👨",
+            "x": 86,
+            "y": 72,
+            "s": 1.4,
+            "flip": true
+          },
+          {
+            "e": "🍦",
+            "x": 92,
+            "y": 70,
+            "s": 0.7
+          },
+          {
+            "e": "🐕",
+            "x": 40,
+            "y": 84,
+            "s": 1.1
+          },
+          {
+            "e": "🥏",
+            "x": 47,
+            "y": 80,
+            "s": 0.7
+          }
+        ],
+        "description": "A crowded beach on a hot, sunny day. Out on the water, a sailboat glides near the horizon, a swimmer is doing laps on the left and a surfer rides a wave on the right. On the sand at the left, a woman does yoga beside a striped umbrella. In the middle, two people play volleyball. On the right, a child builds a sandcastle, and a man holds an ice-cream cone. In the foreground, a dog leaps to catch a flying disc."
+      },
+      "checks": [
+        "describes the weather and the beach setting in an opening statement",
+        "describes activities both in the water and on the sand",
+        "mentions at least five activities with their location (yoga, volleyball, sandcastle, surfing, dog with disc)",
+        "uses a clear route through the picture"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t3-09",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "park",
+        "items": [
+          {
+            "e": "☁️",
+            "x": 25,
+            "y": 12
+          },
+          {
+            "e": "🌲",
+            "x": 8,
+            "y": 46,
+            "s": 1.6
+          },
+          {
+            "e": "⛺",
+            "x": 22,
+            "y": 60,
+            "s": 1.6
+          },
+          {
+            "e": "🧑‍🍳",
+            "x": 42,
+            "y": 66,
+            "s": 1.3
+          },
+          {
+            "e": "🔥",
+            "x": 50,
+            "y": 70
+          },
+          {
+            "e": "🌭",
+            "x": 57,
+            "y": 64,
+            "s": 0.7
+          },
+          {
+            "e": "👨",
+            "x": 76,
+            "y": 62,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "🪵",
+            "x": 82,
+            "y": 68,
+            "s": 0.8
+          },
+          {
+            "e": "👩",
+            "x": 14,
+            "y": 78,
+            "s": 1.4
+          },
+          {
+            "e": "🎸",
+            "x": 21,
+            "y": 80,
+            "s": 0.8
+          },
+          {
+            "e": "🧒",
+            "x": 32,
+            "y": 84,
+            "s": 1.3
+          },
+          {
+            "e": "🗺️",
+            "x": 38,
+            "y": 84,
+            "s": 0.7
+          },
+          {
+            "e": "🦝",
+            "x": 64,
+            "y": 84,
+            "s": 0.9
+          },
+          {
+            "e": "🎒",
+            "x": 70,
+            "y": 86,
+            "s": 0.8
+          },
+          {
+            "e": "🛶",
+            "x": 88,
+            "y": 82,
+            "s": 1.4
+          }
+        ],
+        "description": "A campground in a forest clearing. On the left stands a tent beside a tall pine tree. In the centre, a man grills hot dogs over a campfire. On the right, another man chops logs for firewood. In the front left, a woman sits playing the guitar, and a child studies a trail map. In the foreground, a raccoon sneaks toward an open backpack, and a canoe lies on the ground at the far right."
+      },
+      "checks": [
+        "identifies the setting as a campground",
+        "describes at least five people or objects with location (tent, cook, man chopping wood, guitarist, child with map)",
+        "mentions the raccoon near the backpack",
+        "uses precise vocabulary (campfire, firewood, canoe, trail map)"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t3-10",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "station",
+        "items": [
+          {
+            "e": "🕘",
+            "x": 50,
+            "y": 18
+          },
+          {
+            "e": "🚌",
+            "x": 86,
+            "y": 56,
+            "s": 1.6
+          },
+          {
+            "e": "💁",
+            "x": 16,
+            "y": 58,
+            "s": 1.2
+          },
+          {
+            "e": "🧑",
+            "x": 25,
+            "y": 64,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "🧳",
+            "x": 32,
+            "y": 70,
+            "s": 0.8
+          },
+          {
+            "e": "👩‍👦",
+            "x": 48,
+            "y": 66,
+            "s": 1.4
+          },
+          {
+            "e": "🧑‍🦯",
+            "x": 62,
+            "y": 66,
+            "s": 1.3
+          },
+          {
+            "e": "👮",
+            "x": 72,
+            "y": 70,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "🧑‍🎓",
+            "x": 40,
+            "y": 82,
+            "s": 1.4
+          },
+          {
+            "e": "📖",
+            "x": 46,
+            "y": 82,
+            "s": 0.7
+          },
+          {
+            "e": "👨",
+            "x": 12,
+            "y": 84,
+            "s": 1.5
+          },
+          {
+            "e": "🧹",
+            "x": 19,
+            "y": 86,
+            "s": 0.8
+          },
+          {
+            "e": "🧔",
+            "x": 80,
+            "y": 82,
+            "s": 1.4
+          },
+          {
+            "e": "🥤",
+            "x": 87,
+            "y": 82,
+            "s": 0.7
+          }
+        ],
+        "description": "The waiting hall of an intercity bus station, with a large clock on the back wall. On the left, a passenger buys a ticket from a clerk at the counter, with a suitcase at his feet. In the middle, a mother holds her son's hand, and a man with a white cane walks toward the exit. A security officer stands nearby. On the right, a bus waits at the loading door. In the foreground, a janitor sweeps, a student reads a book, and a man drinks a soda."
+      },
+      "checks": [
+        "identifies the place as a bus station waiting area",
+        "describes at least five people with location and action",
+        "mentions the ticket purchase at the counter and the bus waiting at the door",
+        "uses at least three different spatial expressions"
+      ],
+      "topic": "travel"
+    },
+    {
+      "id": "S-t3-11",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "restaurant",
+        "items": [
+          {
+            "e": "🖼️",
+            "x": 30,
+            "y": 20,
+            "s": 0.9
+          },
+          {
+            "e": "🧑‍🍳",
+            "x": 80,
+            "y": 38,
+            "s": 1.1
+          },
+          {
+            "e": "👫",
+            "x": 22,
+            "y": 64,
+            "s": 1.4
+          },
+          {
+            "e": "🍷",
+            "x": 30,
+            "y": 62,
+            "s": 0.6
+          },
+          {
+            "e": "🤵",
+            "x": 58,
+            "y": 60,
+            "s": 1.4
+          },
+          {
+            "e": "🍝",
+            "x": 64,
+            "y": 54,
+            "s": 0.8
+          },
+          {
+            "e": "👶",
+            "x": 10,
+            "y": 76,
+            "s": 1.1
+          },
+          {
+            "e": "🥄",
+            "x": 15,
+            "y": 69,
+            "s": 0.6
+          },
+          {
+            "e": "👨‍👩‍👧‍👦",
+            "x": 42,
+            "y": 80,
+            "s": 1.6
+          },
+          {
+            "e": "🎂",
+            "x": 50,
+            "y": 78,
+            "s": 0.9
+          },
+          {
+            "e": "🧑",
+            "x": 66,
+            "y": 84,
+            "s": 1.3
+          },
+          {
+            "e": "🎻",
+            "x": 72,
+            "y": 84,
+            "s": 0.8
+          },
+          {
+            "e": "🧔",
+            "x": 86,
+            "y": 72,
+            "s": 1.4,
+            "flip": true
+          },
+          {
+            "e": "💳",
+            "x": 92,
+            "y": 70,
+            "s": 0.6
+          }
+        ],
+        "description": "A busy family restaurant in the evening, with a painting on the wall and the chef visible through the kitchen window on the right. On the left, a couple shares a glass of wine. In the centre, a waiter carries a plate of pasta. At a table in the front, a family of four celebrates a birthday with a cake. At the far left, a baby in a high chair throws a spoon. A violinist plays near the family, and on the right a man pays with a credit card."
+      },
+      "checks": [
+        "identifies the place as a busy restaurant in the evening",
+        "describes at least five people or groups with location",
+        "mentions the birthday cake, the baby throwing a spoon and the violinist",
+        "includes an inference about atmosphere or feelings"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t3-12",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "office",
+        "items": [
+          {
+            "e": "📚",
+            "x": 15,
+            "y": 30,
+            "s": 1.4
+          },
+          {
+            "e": "🕰️",
+            "x": 50,
+            "y": 16,
+            "s": 0.9
+          },
+          {
+            "e": "📚",
+            "x": 85,
+            "y": 30,
+            "s": 1.4
+          },
+          {
+            "e": "👩‍💼",
+            "x": 50,
+            "y": 60,
+            "s": 1.3
+          },
+          {
+            "e": "🧑‍💻",
+            "x": 24,
+            "y": 66,
+            "s": 1.3
+          },
+          {
+            "e": "💻",
+            "x": 30,
+            "y": 63,
+            "s": 0.7
+          },
+          {
+            "e": "👵",
+            "x": 72,
+            "y": 64,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "📖",
+            "x": 78,
+            "y": 62,
+            "s": 0.7
+          },
+          {
+            "e": "🧒",
+            "x": 66,
+            "y": 80,
+            "s": 1.2
+          },
+          {
+            "e": "👧",
+            "x": 78,
+            "y": 82,
+            "s": 1.2
+          },
+          {
+            "e": "🧑‍🎓",
+            "x": 10,
+            "y": 82,
+            "s": 1.4
+          },
+          {
+            "e": "📝",
+            "x": 16,
+            "y": 84,
+            "s": 0.7
+          },
+          {
+            "e": "🧔",
+            "x": 40,
+            "y": 84,
+            "s": 1.4
+          },
+          {
+            "e": "📱",
+            "x": 45,
+            "y": 80,
+            "s": 0.6
+          },
+          {
+            "e": "🧑‍🦽",
+            "x": 90,
+            "y": 72,
+            "s": 1.3,
+            "flip": true
+          }
+        ],
+        "description": "Inside a public library, with tall bookshelves along the back wall and a clock in the middle. A librarian works at the front desk in the centre. On the left, a man uses a computer, and a student takes notes. On the right, an older woman reads a picture book aloud to two young children sitting on the floor. A woman in a wheelchair returns books. In the foreground, a man talks on his cellphone, which seems out of place in the quiet room."
+      },
+      "checks": [
+        "identifies the place as a public library",
+        "describes at least five people with location and action",
+        "mentions the story time on the right and the man on his phone",
+        "adds an inference (e.g. the phone call is disturbing others)"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t3-13",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "yard",
+        "items": [
+          {
+            "e": "🏠",
+            "x": 82,
+            "y": 34,
+            "s": 2
+          },
+          {
+            "e": "🪧",
+            "x": 12,
+            "y": 52
+          },
+          {
+            "e": "🧸",
+            "x": 24,
+            "y": 66,
+            "s": 0.8
+          },
+          {
+            "e": "🚲",
+            "x": 40,
+            "y": 62,
+            "s": 1.3
+          },
+          {
+            "e": "🧑",
+            "x": 46,
+            "y": 74,
+            "s": 1.4
+          },
+          {
+            "e": "👴",
+            "x": 58,
+            "y": 62,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "💵",
+            "x": 63,
+            "y": 64,
+            "s": 0.6
+          },
+          {
+            "e": "📻",
+            "x": 70,
+            "y": 66,
+            "s": 0.8
+          },
+          {
+            "e": "👩",
+            "x": 30,
+            "y": 76,
+            "s": 1.4
+          },
+          {
+            "e": "🧒",
+            "x": 76,
+            "y": 80,
+            "s": 1.3
+          },
+          {
+            "e": "🎩",
+            "x": 76,
+            "y": 70,
+            "s": 0.6
+          },
+          {
+            "e": "👟",
+            "x": 88,
+            "y": 78,
+            "s": 0.8
+          },
+          {
+            "e": "🐕",
+            "x": 14,
+            "y": 84
+          }
+        ],
+        "description": "A garage sale on the front lawn of a house, with a hand-painted sign on the left. Tables hold a teddy bear, an old radio and other used items. In the middle, a young man inspects a second-hand bicycle while an elderly seller sits nearby counting cash. A woman on the left examines the toys. On the right, a child tries on a tall black hat beside a box of running shoes. In the foreground, a dog wanders across the grass."
+      },
+      "checks": [
+        "identifies the scene as a garage sale in front of a house",
+        "describes at least five people or items with location",
+        "mentions the man checking the bicycle and the child trying on the hat",
+        "uses precise words (seller, second-hand, bargain, inspecting)"
+      ],
+      "topic": "consumer"
+    },
+    {
+      "id": "S-t3-14",
+      "task": 3,
+      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "scene": {
+        "bg": "park",
+        "items": [
+          {
+            "e": "☁️",
+            "x": 15,
+            "y": 12
+          },
+          {
+            "e": "🪁",
+            "x": 75,
+            "y": 15
+          },
+          {
+            "e": "🌳",
+            "x": 8,
+            "y": 46,
+            "s": 1.6
+          },
+          {
+            "e": "🤸",
+            "x": 30,
+            "y": 62,
+            "s": 1.3
+          },
+          {
+            "e": "👦",
+            "x": 44,
+            "y": 70,
+            "s": 1.3
+          },
+          {
+            "e": "⚽",
+            "x": 50,
+            "y": 74,
+            "s": 0.8
+          },
+          {
+            "e": "🧒",
+            "x": 18,
+            "y": 80,
+            "s": 1.2
+          },
+          {
+            "e": "🪣",
+            "x": 24,
+            "y": 82,
+            "s": 0.7
+          },
+          {
+            "e": "👩‍🍼",
+            "x": 64,
+            "y": 62,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "👨",
+            "x": 80,
+            "y": 68,
+            "s": 1.4,
+            "flip": true
+          },
+          {
+            "e": "🐕",
+            "x": 88,
+            "y": 74
+          },
+          {
+            "e": "🧑‍🦼",
+            "x": 92,
+            "y": 56,
+            "s": 1.1,
+            "flip": true
+          },
+          {
+            "e": "👧",
+            "x": 56,
+            "y": 82,
+            "s": 1.3
+          },
+          {
+            "e": "🍦",
+            "x": 61,
+            "y": 88,
+            "s": 0.6
+          },
+          {
+            "e": "🚴",
+            "x": 36,
+            "y": 86,
+            "s": 1.3
+          }
+        ],
+        "description": "A city playground on a breezy afternoon, with a kite high in the sky. On the left, a girl does a cartwheel near a large tree, and a toddler plays in the sandbox with a bucket. In the centre, a boy kicks a soccer ball. On the right, a mother on a bench bottle-feeds her baby, while a man walks his dog and an older woman rides past in a motorized wheelchair. In the foreground, a girl drops her ice-cream cone and a child rides a bike."
+      },
+      "checks": [
+        "describes the playground setting and the weather",
+        "describes at least five children or adults with location and action",
+        "mentions the girl dropping her ice cream and the mother feeding her baby",
+        "includes at least one feeling inferred from the picture"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t4-01",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "kitchen",
+        "items": [
+          {
+            "e": "🎈",
+            "x": 60,
+            "y": 25
+          },
+          {
+            "e": "💨",
+            "x": 28,
+            "y": 44,
+            "s": 0.7
+          },
+          {
+            "e": "🍳",
+            "x": 28,
+            "y": 56,
+            "s": 0.8
+          },
+          {
+            "e": "👩",
+            "x": 14,
+            "y": 64,
+            "s": 1.4
+          },
+          {
+            "e": "📱",
+            "x": 21,
+            "y": 58,
+            "s": 0.6
+          },
+          {
+            "e": "🎂",
+            "x": 52,
+            "y": 62,
+            "s": 1.1
+          },
+          {
+            "e": "🧒",
+            "x": 44,
+            "y": 70,
+            "s": 1.3
+          },
+          {
+            "e": "🐈",
+            "x": 72,
+            "y": 58
+          },
+          {
+            "e": "🐠",
+            "x": 82,
+            "y": 56,
+            "s": 0.8
+          }
+        ],
+        "description": "A kitchen decorated for a child's birthday party, with a balloon near the ceiling. On the left, a mother is chatting on her phone with her back to the stove, where a frying pan has started to smoke. In the middle, a birthday cake sits right at the edge of the table, and a small boy is stretching up on his toes to grab it. On the right, a cat crouches on the counter, staring at a goldfish bowl."
+      },
+      "checks": [
+        "predicts what happens to the cake, using the table edge and the reaching child as evidence",
+        "predicts the result of the smoking pan while the mother is on the phone",
+        "makes a prediction about the cat and the goldfish",
+        "uses varied future forms and degrees of certainty (is about to, will probably, might)"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t4-02",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "park",
+        "items": [
+          {
+            "e": "⛈️",
+            "x": 25,
+            "y": 12,
+            "s": 1.3
+          },
+          {
+            "e": "☁️",
+            "x": 42,
+            "y": 14,
+            "s": 1.1
+          },
+          {
+            "e": "🪁",
+            "x": 78,
+            "y": 22
+          },
+          {
+            "e": "🌳",
+            "x": 88,
+            "y": 46,
+            "s": 1.6
+          },
+          {
+            "e": "👨‍👩‍👧",
+            "x": 28,
+            "y": 66,
+            "s": 1.5
+          },
+          {
+            "e": "🧺",
+            "x": 46,
+            "y": 72,
+            "s": 0.9
+          },
+          {
+            "e": "🥪",
+            "x": 53,
+            "y": 74,
+            "s": 0.7
+          },
+          {
+            "e": "🐕",
+            "x": 68,
+            "y": 74,
+            "s": 1.2,
+            "flip": true
+          }
+        ],
+        "description": "A family is having a picnic in a park. They are all looking at photos on a phone and are not watching their food. A dog off its leash stands just behind the picnic basket and is staring at the sandwiches. Dark storm clouds are rolling in from the left. Up in the sky, a kite has lost the wind and is drifting down toward a tall tree on the right."
+      },
+      "checks": [
+        "predicts that the dog will take the sandwiches and how the family will react",
+        "predicts the effect of the storm clouds on the picnic",
+        "predicts what happens to the kite and the tree",
+        "gives a reason from the picture for each prediction"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t4-03",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "street",
+        "items": [
+          {
+            "e": "☁️",
+            "x": 40,
+            "y": 12
+          },
+          {
+            "e": "🚴",
+            "x": 18,
+            "y": 72,
+            "s": 1.4
+          },
+          {
+            "e": "💦",
+            "x": 52,
+            "y": 80,
+            "s": 0.9
+          },
+          {
+            "e": "👩‍👧",
+            "x": 64,
+            "y": 74,
+            "s": 1.4
+          },
+          {
+            "e": "🪜",
+            "x": 82,
+            "y": 58,
+            "s": 1.6
+          },
+          {
+            "e": "🧑‍🎨",
+            "x": 82,
+            "y": 46,
+            "s": 1.1
+          },
+          {
+            "e": "🪣",
+            "x": 88,
+            "y": 40,
+            "s": 0.6
+          },
+          {
+            "e": "🧔",
+            "x": 92,
+            "y": 72,
+            "s": 1.2,
+            "flip": true
+          }
+        ],
+        "description": "A city street just after rain. On the left, a cyclist is riding fast toward a large puddle at the side of the road, and a mother and her daughter are walking on the sidewalk right next to the puddle. On the right, a painter stands on a ladder above a shop door, with an open paint can balanced on the top step, while a man is stepping out of the shop directly underneath."
+      },
+      "checks": [
+        "predicts that the cyclist will splash the mother and daughter, citing the puddle",
+        "predicts what happens with the paint can and the man leaving the shop",
+        "describes likely reactions or consequences, not just the event",
+        "uses conditionals or time clauses (if, unless, as soon as)"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t4-04",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "restaurant",
+        "items": [
+          {
+            "e": "🧑",
+            "x": 16,
+            "y": 70,
+            "s": 1.3
+          },
+          {
+            "e": "📜",
+            "x": 24,
+            "y": 62,
+            "s": 0.7
+          },
+          {
+            "e": "🕯️",
+            "x": 26,
+            "y": 70,
+            "s": 0.7
+          },
+          {
+            "e": "🍝",
+            "x": 42,
+            "y": 52,
+            "s": 0.7
+          },
+          {
+            "e": "🍲",
+            "x": 50,
+            "y": 50,
+            "s": 0.7
+          },
+          {
+            "e": "🍰",
+            "x": 58,
+            "y": 52,
+            "s": 0.7
+          },
+          {
+            "e": "🤵",
+            "x": 50,
+            "y": 64,
+            "s": 1.4
+          },
+          {
+            "e": "🧒",
+            "x": 70,
+            "y": 78,
+            "s": 1.2,
+            "flip": true
+          },
+          {
+            "e": "👨‍👩‍👦",
+            "x": 86,
+            "y": 66,
+            "s": 1.4,
+            "flip": true
+          }
+        ],
+        "description": "A busy restaurant. In the centre, a waiter is carrying three plates at once, balancing pasta, soup and cake on his arms. A toddler is running straight toward him from the right, while the child's parents are busy looking at their phones. On the left, a diner holds a paper menu low over a lit candle on his table."
+      },
+      "checks": [
+        "predicts the collision between the toddler and the waiter and its result",
+        "predicts that the menu might catch fire, using the candle as evidence",
+        "predicts the reactions of the parents or staff",
+        "varies certainty rather than repeating \"will\""
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t4-05",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "park",
+        "items": [
+          {
+            "e": "⛈️",
+            "x": 20,
+            "y": 10,
+            "s": 1.4
+          },
+          {
+            "e": "☁️",
+            "x": 42,
+            "y": 12,
+            "s": 1.2
+          },
+          {
+            "e": "🪑",
+            "x": 28,
+            "y": 64,
+            "s": 0.9
+          },
+          {
+            "e": "👰",
+            "x": 45,
+            "y": 62,
+            "s": 1.4
+          },
+          {
+            "e": "🤵",
+            "x": 55,
+            "y": 62,
+            "s": 1.4,
+            "flip": true
+          },
+          {
+            "e": "🎂",
+            "x": 82,
+            "y": 64,
+            "s": 1.2
+          },
+          {
+            "e": "🧒",
+            "x": 74,
+            "y": 76,
+            "s": 1.1
+          },
+          {
+            "e": "🐿️",
+            "x": 12,
+            "y": 84,
+            "s": 0.8
+          },
+          {
+            "e": "🐕",
+            "x": 28,
+            "y": 82,
+            "s": 1.1
+          },
+          {
+            "e": "💍",
+            "x": 33,
+            "y": 78,
+            "s": 0.6
+          }
+        ],
+        "description": "An outdoor wedding ceremony in a park. The bride and groom stand facing each other in the centre, while very dark clouds gather overhead. The ring-bearer is a dog carrying the rings on a small cushion, but it has turned to stare at a squirrel at the edge of the lawn. On the right, a tall wedding cake stands on a small, wobbly table, and a young boy is running toward it."
+      },
+      "checks": [
+        "predicts the effect of the dark clouds on the outdoor ceremony",
+        "predicts that the dog will chase the squirrel with the rings",
+        "predicts what happens to the wobbly cake table and the running boy",
+        "links each prediction to evidence in the picture"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t4-06",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "store",
+        "items": [
+          {
+            "e": "📦",
+            "x": 30,
+            "y": 58,
+            "s": 0.9
+          },
+          {
+            "e": "🧑",
+            "x": 24,
+            "y": 70,
+            "s": 1.4
+          },
+          {
+            "e": "🥛",
+            "x": 22,
+            "y": 84,
+            "s": 0.8
+          },
+          {
+            "e": "🧒",
+            "x": 38,
+            "y": 72,
+            "s": 1.2
+          },
+          {
+            "e": "🛒",
+            "x": 47,
+            "y": 72,
+            "s": 1.2
+          },
+          {
+            "e": "🥫",
+            "x": 60,
+            "y": 60
+          },
+          {
+            "e": "🥫",
+            "x": 66,
+            "y": 60
+          },
+          {
+            "e": "🥫",
+            "x": 63,
+            "y": 52
+          },
+          {
+            "e": "👩",
+            "x": 85,
+            "y": 66,
+            "s": 1.4,
+            "flip": true
+          }
+        ],
+        "description": "A supermarket aisle. On the left, a store worker is carrying a tall stack of boxes that blocks his view, and he is about to step into a puddle of spilled milk on the floor. In the centre, a young child is pushing a shopping cart quickly toward a tall pyramid of soup cans. The child's mother is on the right, talking on her phone and not watching."
+      },
+      "checks": [
+        "predicts that the worker will slip on the spilled milk, citing the boxes blocking his view",
+        "predicts that the cart will knock over the pyramid of cans",
+        "predicts the mother's or staff's reaction",
+        "uses a range of future forms and reasons"
+      ],
+      "topic": "consumer"
+    },
+    {
+      "id": "S-t4-07",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "beach",
+        "items": [
+          {
+            "e": "☀️",
+            "x": 88,
+            "y": 10
+          },
+          {
+            "e": "🐦",
+            "x": 70,
+            "y": 24,
+            "s": 0.9
+          },
+          {
+            "e": "🌊",
+            "x": 22,
+            "y": 42,
+            "s": 1.6
+          },
+          {
+            "e": "🏰",
+            "x": 32,
+            "y": 62
+          },
+          {
+            "e": "🧒",
+            "x": 42,
+            "y": 64,
+            "s": 1.2,
+            "flip": true
+          },
+          {
+            "e": "👨",
+            "x": 62,
+            "y": 72,
+            "s": 1.4
+          },
+          {
+            "e": "🍟",
+            "x": 69,
+            "y": 70,
+            "s": 0.8
+          },
+          {
+            "e": "😴",
+            "x": 84,
+            "y": 78,
+            "s": 1.2
+          },
+          {
+            "e": "🧴",
+            "x": 90,
+            "y": 82,
+            "s": 0.7
+          }
+        ],
+        "description": "A beach on a very hot, sunny afternoon. On the left, a child is building a large sandcastle close to the water with his back to the sea, and a big wave is rolling in. In the centre, a man holds a box of fries while looking at his phone, and a seagull is swooping down toward the fries. On the right, a man has fallen asleep in the sun next to an unopened bottle of sunscreen."
+      },
+      "checks": [
+        "predicts that the wave will wash away the sandcastle",
+        "predicts that the seagull will grab the fries",
+        "predicts the sleeping man will get a sunburn, using the unopened sunscreen as evidence",
+        "chains a consequence to at least one prediction"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t4-08",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "office",
+        "items": [
+          {
+            "e": "🕔",
+            "x": 50,
+            "y": 16,
+            "s": 0.9
+          },
+          {
+            "e": "🚪",
+            "x": 7,
+            "y": 40,
+            "s": 1.4
+          },
+          {
+            "e": "👩‍💼",
+            "x": 12,
+            "y": 62,
+            "s": 1.3
+          },
+          {
+            "e": "😴",
+            "x": 28,
+            "y": 66,
+            "s": 1.2
+          },
+          {
+            "e": "☕",
+            "x": 42,
+            "y": 62,
+            "s": 0.7
+          },
+          {
+            "e": "💻",
+            "x": 50,
+            "y": 62,
+            "s": 0.9
+          },
+          {
+            "e": "🧑‍💼",
+            "x": 60,
+            "y": 66,
+            "s": 1.4,
+            "flip": true
+          },
+          {
+            "e": "🗂️",
+            "x": 80,
+            "y": 60
+          },
+          {
+            "e": "👩",
+            "x": 88,
+            "y": 70,
+            "s": 1.3,
+            "flip": true
+          }
+        ],
+        "description": "An open-plan office in the late afternoon. On the left, the manager is opening the door and walking in, while an employee at the nearest desk is asleep. In the centre, a man is waving his arms as he talks, and his elbow is very close to a full cup of coffee beside his laptop. On the right, a woman is pulling a folder out from the bottom of a tall, leaning stack of files."
+      },
+      "checks": [
+        "predicts that the manager will notice the sleeping employee and how she will react",
+        "predicts that the coffee will spill onto the laptop",
+        "predicts that the stack of files will fall",
+        "supports each prediction with a detail from the picture"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t4-09",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "yard",
+        "items": [
+          {
+            "e": "🏠",
+            "x": 80,
+            "y": 34,
+            "s": 1.8
+          },
+          {
+            "e": "👨",
+            "x": 70,
+            "y": 44,
+            "s": 1.1
+          },
+          {
+            "e": "🪜",
+            "x": 70,
+            "y": 58,
+            "s": 1.6
+          },
+          {
+            "e": "🪨",
+            "x": 75,
+            "y": 72,
+            "s": 0.6
+          },
+          {
+            "e": "🌷",
+            "x": 18,
+            "y": 70,
+            "s": 0.9
+          },
+          {
+            "e": "🐕",
+            "x": 25,
+            "y": 74,
+            "s": 1.2
+          },
+          {
+            "e": "🌷",
+            "x": 32,
+            "y": 70,
+            "s": 0.9
+          },
+          {
+            "e": "💦",
+            "x": 44,
+            "y": 72,
+            "s": 0.8
+          },
+          {
+            "e": "👵",
+            "x": 54,
+            "y": 80,
+            "s": 1.4
+          }
+        ],
+        "description": "A suburban backyard on a summer morning. On the right, a man is cleaning the gutters of the house from a ladder that is leaning on a rock, so it is tilted on uneven ground. On the left, the family dog is digging up a bed of freshly planted tulips. In the centre, a lawn sprinkler is slowly turning toward an older woman who is reading a book in a lawn chair."
+      },
+      "checks": [
+        "predicts what might happen to the man on the unstable ladder, citing the rock",
+        "predicts the damage to the tulips and the owner's reaction",
+        "predicts that the sprinkler will soak the woman reading",
+        "uses degrees of certainty (almost certainly, might)"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t4-10",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "station",
+        "items": [
+          {
+            "e": "🕐",
+            "x": 30,
+            "y": 16,
+            "s": 0.9
+          },
+          {
+            "e": "🚆",
+            "x": 80,
+            "y": 52,
+            "s": 2
+          },
+          {
+            "e": "🧑‍✈️",
+            "x": 64,
+            "y": 64,
+            "s": 1.2,
+            "flip": true
+          },
+          {
+            "e": "🏃",
+            "x": 36,
+            "y": 68,
+            "s": 1.5
+          },
+          {
+            "e": "📄",
+            "x": 28,
+            "y": 74,
+            "s": 0.7
+          },
+          {
+            "e": "👩",
+            "x": 48,
+            "y": 82,
+            "s": 1.3
+          },
+          {
+            "e": "📱",
+            "x": 54,
+            "y": 78,
+            "s": 0.6
+          },
+          {
+            "e": "🧳",
+            "x": 62,
+            "y": 86
+          }
+        ],
+        "description": "A train platform inside a station. On the right, a train is about to leave and the conductor is blowing his whistle. In the centre, a businessman is running toward the train, dropping papers from his briefcase behind him. In the foreground, a woman is texting on her phone and has let go of her suitcase, which is rolling away from her toward the edge of the platform."
+      },
+      "checks": [
+        "predicts whether the running man will catch the train, using the conductor and the dropped papers as evidence",
+        "predicts what happens to the rolling suitcase",
+        "gives an alternative outcome for at least one situation (unless, or)",
+        "uses a range of future forms"
+      ],
+      "topic": "travel"
+    },
+    {
+      "id": "S-t4-11",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "classroom",
+        "items": [
+          {
+            "e": "🕒",
+            "x": 50,
+            "y": 16,
+            "s": 0.9
+          },
+          {
+            "e": "🧑‍🏫",
+            "x": 18,
+            "y": 58,
+            "s": 1.3
+          },
+          {
+            "e": "🧒",
+            "x": 34,
+            "y": 80,
+            "s": 1.3
+          },
+          {
+            "e": "🎒",
+            "x": 40,
+            "y": 84,
+            "s": 0.7
+          },
+          {
+            "e": "👦",
+            "x": 52,
+            "y": 64,
+            "s": 1.3
+          },
+          {
+            "e": "🪑",
+            "x": 52,
+            "y": 74,
+            "s": 1.1
+          },
+          {
+            "e": "🐠",
+            "x": 76,
+            "y": 60,
+            "s": 0.9
+          },
+          {
+            "e": "💧",
+            "x": 76,
+            "y": 52,
+            "s": 0.6
+          },
+          {
+            "e": "👧",
+            "x": 86,
+            "y": 64,
+            "s": 1.2,
+            "flip": true
+          }
+        ],
+        "description": "A classroom a minute before the bell. On the left, the teacher has her back to the class while she writes homework on the board. In the centre, a boy is leaning back on two legs of his chair, which is tipping further and further. On the right, a girl is pouring a big jug of water into the fish tank, which is already full to the top. In front, a student is already packing his backpack."
+      },
+      "checks": [
+        "predicts that the boy will fall when the chair tips over",
+        "predicts that the fish tank will overflow",
+        "predicts what the teacher will do when she turns around or the bell rings",
+        "links each prediction to a visible detail"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t4-12",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "livingroom",
+        "items": [
+          {
+            "e": "🖼️",
+            "x": 20,
+            "y": 24,
+            "s": 0.9
+          },
+          {
+            "e": "📺",
+            "x": 70,
+            "y": 40,
+            "s": 1.4
+          },
+          {
+            "e": "🛋️",
+            "x": 52,
+            "y": 66,
+            "s": 1.8
+          },
+          {
+            "e": "😴",
+            "x": 52,
+            "y": 58,
+            "s": 0.9
+          },
+          {
+            "e": "🏺",
+            "x": 34,
+            "y": 60,
+            "s": 0.9
+          },
+          {
+            "e": "🧒",
+            "x": 28,
+            "y": 76,
+            "s": 1.2
+          },
+          {
+            "e": "🐕",
+            "x": 72,
+            "y": 80
+          },
+          {
+            "e": "🔌",
+            "x": 78,
+            "y": 82,
+            "s": 0.6
+          }
+        ],
+        "description": "A living room on a Sunday afternoon. The father is fast asleep on the sofa in the centre while the TV is on. On the left, a toddler is pulling on the tablecloth of a side table that has a heavy vase on it. On the right, a puppy is chewing on the TV's power cord, which is plugged into the wall."
+      },
+      "checks": [
+        "predicts that the vase will fall when the toddler pulls the tablecloth",
+        "predicts the consequence of the puppy chewing the power cord",
+        "predicts how the sleeping father will react",
+        "states predictions with reasons and varied certainty"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t4-13",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "market",
+        "items": [
+          {
+            "e": "🧑‍🌾",
+            "x": 18,
+            "y": 62,
+            "s": 1.3
+          },
+          {
+            "e": "🍎",
+            "x": 30,
+            "y": 62,
+            "s": 1.2
+          },
+          {
+            "e": "🍎",
+            "x": 37,
+            "y": 62,
+            "s": 1.2
+          },
+          {
+            "e": "🍎",
+            "x": 34,
+            "y": 55,
+            "s": 1.2
+          },
+          {
+            "e": "🛴",
+            "x": 55,
+            "y": 74,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "👦",
+            "x": 55,
+            "y": 66,
+            "s": 1.3,
+            "flip": true
+          },
+          {
+            "e": "🐝",
+            "x": 84,
+            "y": 58,
+            "s": 0.6
+          },
+          {
+            "e": "🍦",
+            "x": 80,
+            "y": 66,
+            "s": 0.6
+          },
+          {
+            "e": "👧",
+            "x": 74,
+            "y": 72,
+            "s": 1.3
+          }
+        ],
+        "description": "An outdoor market on a warm day. On the left, a fruit vendor stands beside a high pyramid of apples piled on a crate. In the middle, a boy on a kick scooter is speeding straight toward the apple display and is looking back over his shoulder. On the right, a girl is happily holding an ice-cream cone while a wasp hovers right next to it."
+      },
+      "checks": [
+        "predicts that the scooter will hit the apple display, citing that the boy is looking backward",
+        "predicts the vendor's reaction",
+        "predicts what happens with the wasp and the girl's ice cream",
+        "uses varied future forms"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t4-14",
+      "task": 4,
+      "prompt": "In this picture, what do you think will most probably happen next?",
+      "scene": {
+        "bg": "street",
+        "items": [
+          {
+            "e": "❄️",
+            "x": 30,
+            "y": 12,
+            "s": 0.8
+          },
+          {
+            "e": "❄️",
+            "x": 70,
+            "y": 18,
+            "s": 0.7
+          },
+          {
+            "e": "🏠",
+            "x": 22,
+            "y": 32,
+            "s": 1.8
+          },
+          {
+            "e": "🚗",
+            "x": 22,
+            "y": 58,
+            "s": 1.4
+          },
+          {
+            "e": "⛄",
+            "x": 45,
+            "y": 60
+          },
+          {
+            "e": "🧓",
+            "x": 58,
+            "y": 70,
+            "s": 1.3
+          },
+          {
+            "e": "🧊",
+            "x": 68,
+            "y": 82,
+            "s": 0.8
+          },
+          {
+            "e": "👦",
+            "x": 76,
+            "y": 64,
+            "s": 1.1
+          },
+          {
+            "e": "👧",
+            "x": 88,
+            "y": 70,
+            "s": 1.2,
+            "flip": true
+          }
+        ],
+        "description": "A snowy street in winter. On the left, a thick layer of snow on a house roof has started to slide toward the edge, right above a parked car. In the centre, an elderly man with a cane is about to step onto a patch of ice on the sidewalk. On the right, a girl is winding up to throw a snowball at a boy who is standing in front of the bakery's window."
+      },
+      "checks": [
+        "predicts that the snow will slide off the roof onto the car",
+        "predicts the danger for the elderly man on the ice and what others might do",
+        "predicts that the snowball might miss the boy and hit the window",
+        "gives a reason from the picture for each prediction"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t5-01",
+      "task": 5,
+      "prompt": "You and your partner are choosing a rental apartment in Halifax.",
+      "listener": "your partner",
+      "compare": {
+        "intro": "You and your partner are moving to Halifax for new jobs downtown and need a rental apartment. Choose one of the two options.",
+        "a": {
+          "title": "Downtown one-bedroom",
+          "emoji": "🏙️",
+          "facts": [
+            "$1,950 a month",
+            "1 bedroom, 1 bathroom, 620 sq. ft.",
+            "5-minute walk to both of your workplaces",
+            "no parking; shared laundry in the basement"
+          ]
+        },
+        "b": {
+          "title": "Suburban two-bedroom",
+          "emoji": "🏘️",
+          "facts": [
+            "$1,700 a month",
+            "2 bedrooms, 1 bathroom, 900 sq. ft.",
+            "35 minutes to downtown by bus",
+            "1 parking spot; in-suite laundry"
+          ]
+        },
+        "twist": "Your partner prefers a different apartment. Persuade your partner that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Basement suite in Dartmouth",
+          "emoji": "🏠",
+          "facts": [
+            "$1,400 a month, utilities included",
+            "1 bedroom plus den, 750 sq. ft.",
+            "25 minutes to downtown by ferry",
+            "shared backyard; low ceilings and small windows"
+          ]
+        }
+      },
+      "checks": [
+        "compares the chosen apartment with the NEW basement suite, not the rejected option",
+        "uses at least two figures (rent, size, travel time) and explains what they mean for the couple",
+        "acknowledges at least one advantage of the basement suite",
+        "ends with a clear recommendation in a warm, persuasive tone"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t5-02",
+      "task": 5,
+      "prompt": "You are choosing a used car for a long daily commute.",
+      "listener": "your father",
+      "compare": {
+        "intro": "You have a new job and will drive 60 km a day to get there and back. Your father has offered to help pay for a used car. Choose one of the two options.",
+        "a": {
+          "title": "Compact sedan",
+          "emoji": "🚗",
+          "facts": [
+            "$11,500",
+            "2017 model, 98,000 km",
+            "uses 6.8 L/100 km",
+            "no warranty; new winter tires included"
+          ]
+        },
+        "b": {
+          "title": "Small SUV",
+          "emoji": "🚙",
+          "facts": [
+            "$16,900",
+            "2019 model, 64,000 km",
+            "uses 8.9 L/100 km",
+            "all-wheel drive; 1-year dealer warranty"
+          ]
+        },
+        "twist": "Your father prefers a different car. Persuade your father that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Hybrid hatchback",
+          "emoji": "🚘",
+          "facts": [
+            "$14,200",
+            "2015 model, 142,000 km",
+            "uses 4.5 L/100 km",
+            "6-month warranty; battery may need replacing within 3 years (about $3,000)"
+          ]
+        }
+      },
+      "checks": [
+        "argues against the NEW hybrid hatchback, not the rejected option",
+        "compares the cars on at least two attributes such as price, mileage, fuel use or warranty",
+        "turns a number into a consequence (e.g. yearly fuel cost or repair risk)",
+        "concedes a strength of the hybrid before countering it"
+      ],
+      "topic": "consumer"
+    },
+    {
+      "id": "S-t5-03",
+      "task": 5,
+      "prompt": "You and your spouse are choosing a one-week winter getaway.",
+      "listener": "your spouse",
+      "compare": {
+        "intro": "You and your spouse have one week off in February and about $3,000 to spend on a trip. Choose one of the two options.",
+        "a": {
+          "title": "All-inclusive beach resort in Cuba",
+          "emoji": "🏖️",
+          "facts": [
+            "$2,800 for two, flights included",
+            "4-hour direct flight from Toronto",
+            "7 nights; all meals and drinks included",
+            "pool, beach and evening shows"
+          ]
+        },
+        "b": {
+          "title": "Ski chalet at Mont-Tremblant",
+          "emoji": "⛷️",
+          "facts": [
+            "$2,400 for two",
+            "6-hour drive from Toronto",
+            "5 nights; full kitchen, no meals included",
+            "lift passes included for 4 days"
+          ]
+        },
+        "twist": "Your spouse would rather go somewhere else. Persuade your spouse that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "City break in Vancouver",
+          "emoji": "🌆",
+          "facts": [
+            "$2,100 for two, flights included",
+            "5-hour flight from Toronto",
+            "6 nights in a downtown hotel with breakfast",
+            "museums and nearby hiking; rain expected most days"
+          ]
+        }
+      },
+      "checks": [
+        "compares the chosen trip with the NEW Vancouver option on at least two attributes",
+        "uses figures such as price, nights or travel time",
+        "considers what the spouse would enjoy, beyond the listed facts",
+        "uses a friendly, persuasive tone and finishes with a recommendation"
+      ],
+      "topic": "travel"
+    },
+    {
+      "id": "S-t5-04",
+      "task": 5,
+      "prompt": "You are booking a venue for a team-building day.",
+      "listener": "your manager",
+      "compare": {
+        "intro": "Your manager has asked you to book a venue for a team-building day for 25 employees. Choose one of the two options.",
+        "a": {
+          "title": "Escape room centre",
+          "emoji": "🔐",
+          "facts": [
+            "$45 per person",
+            "10 minutes from the office",
+            "3 hours; teams of 5 solve puzzles",
+            "pizza lunch included"
+          ]
+        },
+        "b": {
+          "title": "Lakeside park pavilion",
+          "emoji": "🌲",
+          "facts": [
+            "$600 flat rate for the whole day",
+            "50 minutes away; chartered bus costs $400",
+            "games equipment provided; full day",
+            "outdoors, so weather is a risk; bring your own food"
+          ]
+        },
+        "twist": "Your manager is suggesting a different venue. Persuade your manager that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Cooking class studio",
+          "emoji": "🧑‍🍳",
+          "facts": [
+            "$70 per person",
+            "20 minutes from the office",
+            "2.5 hours; teams cook a three-course meal together",
+            "maximum of 20 participants"
+          ]
+        }
+      },
+      "checks": [
+        "compares the chosen venue with the NEW cooking studio, not the rejected option",
+        "calculates or compares total cost for 25 people",
+        "points out that the studio only holds 20 people",
+        "uses a polite, professional register suitable for a manager"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t5-05",
+      "task": 5,
+      "prompt": "You and your husband are choosing full-time daycare for your toddler.",
+      "listener": "your husband",
+      "compare": {
+        "intro": "You and your husband both work full time and need daycare for your two-year-old daughter starting next month. Choose one of the two options.",
+        "a": {
+          "title": "Licensed daycare centre",
+          "emoji": "🏫",
+          "facts": [
+            "$1,100 a month after the provincial subsidy",
+            "open 7 a.m. to 6 p.m.",
+            "1 educator for every 5 toddlers",
+            "2 km from home; 3-month waiting list"
+          ]
+        },
+        "b": {
+          "title": "Home daycare",
+          "emoji": "🏡",
+          "facts": [
+            "$950 a month",
+            "open 7:30 a.m. to 5:30 p.m.",
+            "6 children of mixed ages, 1 to 5",
+            "on your street; space available next week"
+          ]
+        },
+        "twist": "Your husband prefers a different option. Persuade your husband that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Daycare at your husband's workplace",
+          "emoji": "🏢",
+          "facts": [
+            "$1,250 a month",
+            "open 6:30 a.m. to 6:30 p.m.",
+            "1 educator for every 4 toddlers",
+            "25 km from home; only usable on days he works at the office"
+          ]
+        }
+      },
+      "checks": [
+        "argues against the NEW workplace daycare, not the rejected option",
+        "compares at least two attributes such as cost, hours, ratio or distance",
+        "explains how the difference affects the family's daily routine",
+        "acknowledges a benefit of the workplace daycare"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t5-06",
+      "task": 5,
+      "prompt": "You and a co-worker are choosing a gym to join together.",
+      "listener": "your co-worker",
+      "compare": {
+        "intro": "You and a co-worker want to start exercising together after work. Choose one of the two gyms.",
+        "a": {
+          "title": "Big-box fitness club",
+          "emoji": "🏋️",
+          "facts": [
+            "$29 a month plus a $99 sign-up fee",
+            "15-minute drive from work",
+            "open 24 hours; pool and sauna",
+            "group classes cost $10 extra each"
+          ]
+        },
+        "b": {
+          "title": "Community recreation centre",
+          "emoji": "🏊",
+          "facts": [
+            "$38 a month, no sign-up fee",
+            "8-minute walk from work",
+            "open 6 a.m. to 10 p.m.",
+            "all fitness classes included"
+          ]
+        },
+        "twist": "Your co-worker suggests a different gym. Persuade your co-worker that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Boutique cycling studio",
+          "emoji": "🚴",
+          "facts": [
+            "$120 a month",
+            "across the street from work",
+            "45-minute spin classes five times a day",
+            "monthly check-in with a coach; no weights or pool"
+          ]
+        }
+      },
+      "checks": [
+        "compares the chosen gym with the NEW cycling studio on at least two attributes",
+        "uses the monthly cost difference to make a point about a year of membership",
+        "mentions what each offers beyond cycling",
+        "uses a friendly but persuasive tone suitable for a co-worker"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t5-07",
+      "task": 5,
+      "prompt": "You are choosing a laptop for your daughter starting university.",
+      "listener": "your daughter",
+      "compare": {
+        "intro": "Your daughter is starting university in September, and you have offered to buy her a laptop. Choose one of the two options.",
+        "a": {
+          "title": "Lightweight ultrabook",
+          "emoji": "💻",
+          "facts": [
+            "$1,150",
+            "1.1 kg; 14-inch screen",
+            "14-hour battery life",
+            "8 GB memory, 512 GB storage"
+          ]
+        },
+        "b": {
+          "title": "Gaming laptop",
+          "emoji": "🎮",
+          "facts": [
+            "$1,400",
+            "2.4 kg; 16-inch screen",
+            "5-hour battery life",
+            "16 GB memory, 1 TB storage, powerful graphics card"
+          ]
+        },
+        "twist": "Your daughter prefers a different device. Persuade your daughter that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Tablet with keyboard case",
+          "emoji": "📱",
+          "facts": [
+            "$900",
+            "0.7 kg; 11-inch screen",
+            "10-hour battery life",
+            "8 GB memory, 256 GB storage; some university software will not run on it"
+          ]
+        }
+      },
+      "checks": [
+        "argues against the NEW tablet, not the rejected laptop",
+        "compares at least two attributes such as price, weight, screen, battery or software",
+        "connects the facts to a student's daily life on campus",
+        "concedes an advantage of the tablet before countering it"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t5-08",
+      "task": 5,
+      "prompt": "You and your brother are buying a 40th anniversary gift for your parents.",
+      "listener": "your brother",
+      "compare": {
+        "intro": "You and your brother are buying your parents a gift for their 40th wedding anniversary, with a budget of about $600. Choose one of the two options.",
+        "a": {
+          "title": "Weekend at a country inn",
+          "emoji": "🏨",
+          "facts": [
+            "$560",
+            "2 nights, a 90-minute drive away",
+            "dinner and spa treatments included",
+            "must be used within 6 months"
+          ]
+        },
+        "b": {
+          "title": "Professional family photo session",
+          "emoji": "📷",
+          "facts": [
+            "$480",
+            "2-hour session at a park or studio",
+            "20 edited photos and a printed album",
+            "the whole family must attend on the same day"
+          ]
+        },
+        "twist": "Your brother has a different idea. Persuade your brother that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "New patio furniture set",
+          "emoji": "🪑",
+          "facts": [
+            "$620",
+            "table and 4 chairs, weather-resistant",
+            "free delivery and assembly",
+            "5-year warranty"
+          ]
+        }
+      },
+      "checks": [
+        "compares the chosen gift with the NEW patio set on at least two attributes",
+        "refers to the budget and the price difference",
+        "argues about sentimental value versus practicality for the parents",
+        "uses an informal but persuasive tone suitable for a sibling"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t5-09",
+      "task": 5,
+      "prompt": "You are choosing a summer program for your 11-year-old son.",
+      "listener": "your mother",
+      "compare": {
+        "intro": "Your 11-year-old son needs a program for two weeks in July while you work. Your mother has offered to pay half. Choose one of the two options.",
+        "a": {
+          "title": "Overnight camp in Muskoka",
+          "emoji": "🏕️",
+          "facts": [
+            "$1,600 for 2 weeks",
+            "3-hour drive north",
+            "canoeing, swimming and hiking",
+            "no phones allowed"
+          ]
+        },
+        "b": {
+          "title": "City day camp: coding and robotics",
+          "emoji": "🤖",
+          "facts": [
+            "$700 for 2 weeks",
+            "9 a.m. to 4 p.m., 15 minutes from home",
+            "each child builds and programs a robot",
+            "before- and after-care $15 a day"
+          ]
+        },
+        "twist": "Your mother prefers a different program. Persuade your mother that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Sports day camp at the local university",
+          "emoji": "⚽",
+          "facts": [
+            "$550 for 2 weeks",
+            "9 a.m. to 3 p.m., 30 minutes away by bus",
+            "soccer, basketball and track",
+            "no after-care; coaches are university athletes"
+          ]
+        }
+      },
+      "checks": [
+        "argues against the NEW sports camp, not the rejected option",
+        "compares cost and schedule, including how the 3 p.m. finish fits a work day",
+        "relates the activities to the son's interests or needs",
+        "acknowledges a strength of the sports camp politely"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t5-10",
+      "task": 5,
+      "prompt": "You and your roommate are choosing how to move across town.",
+      "listener": "your roommate",
+      "compare": {
+        "intro": "You and your roommate are moving from a two-bedroom apartment to a new place across town. Choose one of the two moving options.",
+        "a": {
+          "title": "Full-service movers",
+          "emoji": "🚚",
+          "facts": [
+            "$1,450",
+            "packing and unpacking included",
+            "3 movers; finished in 1 day",
+            "insured up to $10,000"
+          ]
+        },
+        "b": {
+          "title": "Rent a truck and do it yourselves",
+          "emoji": "🛻",
+          "facts": [
+            "$280 for the truck and gas",
+            "friends help in exchange for pizza",
+            "takes a full weekend",
+            "no insurance for anything broken"
+          ]
+        },
+        "twist": "Your roommate suggests a different option. Persuade your roommate that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Moving container delivered to your door",
+          "emoji": "📦",
+          "facts": [
+            "$690",
+            "you pack and load; the company drives it",
+            "container stays for 3 days",
+            "basic insurance up to $2,000"
+          ]
+        }
+      },
+      "checks": [
+        "compares the chosen option with the NEW container option, not the rejected one",
+        "uses at least two attributes such as cost, time, effort or insurance",
+        "splits or interprets the cost for two people",
+        "ends with a clear suggestion in a friendly tone"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t5-11",
+      "task": 5,
+      "prompt": "You are choosing a venue for a colleague's retirement dinner.",
+      "listener": "your co-worker on the planning committee",
+      "compare": {
+        "intro": "Your office is organizing a retirement dinner for a colleague who has worked there for 30 years. About 30 guests will attend. Choose one of the two options.",
+        "a": {
+          "title": "Italian restaurant downtown",
+          "emoji": "🍝",
+          "facts": [
+            "$55 per person, three-course menu",
+            "private room for 35 people",
+            "next to a subway station",
+            "no speeches or music after 9 p.m."
+          ]
+        },
+        "b": {
+          "title": "Golf club banquet hall",
+          "emoji": "⛳",
+          "facts": [
+            "$70 per person, buffet",
+            "seats 80; stage and microphone",
+            "30 minutes by car; free parking",
+            "view over the golf course"
+          ]
+        },
+        "twist": "Your co-worker on the planning committee prefers a different option. Persuade your co-worker that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Food-truck party in the office courtyard",
+          "emoji": "🌮",
+          "facts": [
+            "$30 per person",
+            "on site, no travel needed",
+            "casual, with standing tables",
+            "outdoors; a tent costs $250 extra if it rains"
+          ]
+        }
+      },
+      "checks": [
+        "argues against the NEW food-truck party, not the rejected option",
+        "compares cost and setting using the figures",
+        "explains why the choice suits an important send-off after 30 years",
+        "acknowledges the food truck's low cost or convenience"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t5-12",
+      "task": 5,
+      "prompt": "You are choosing a first cellphone plan for your 15-year-old son.",
+      "listener": "your teenage son",
+      "compare": {
+        "intro": "Your 15-year-old son is getting his first cellphone plan, and you will pay for it. Choose one of the two options.",
+        "a": {
+          "title": "Basic prepaid plan",
+          "emoji": "📱",
+          "facts": [
+            "$25 a month",
+            "5 GB of data",
+            "unlimited calls and texts across Canada",
+            "no contract; uses his old phone"
+          ]
+        },
+        "b": {
+          "title": "Two-year contract with a new phone",
+          "emoji": "📲",
+          "facts": [
+            "$65 a month",
+            "20 GB of data",
+            "new phone included",
+            "$300 fee to cancel early"
+          ]
+        },
+        "twist": "Your son wants a different plan. Persuade your son that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Extra line on the family plan",
+          "emoji": "👨‍👩‍👦",
+          "facts": [
+            "$40 a month",
+            "shares a 50 GB pool with the whole family",
+            "uses an older family phone",
+            "parental controls included"
+          ]
+        }
+      },
+      "checks": [
+        "argues against the NEW family-plan line, not the rejected option",
+        "compares at least two attributes such as monthly cost, data or phone",
+        "gives reasons that would appeal to a teenager",
+        "keeps a parental but persuasive tone"
+      ],
+      "topic": "consumer"
+    },
+    {
+      "id": "S-t5-13",
+      "task": 5,
+      "prompt": "You are choosing a bicycle to commute to work.",
+      "listener": "your friend who works at a bike shop",
+      "compare": {
+        "intro": "You want a bike to ride 8 km to work from April to October. Your friend who works at a bike shop has offered advice. Choose one of the two options.",
+        "a": {
+          "title": "Hybrid commuter bike",
+          "emoji": "🚲",
+          "facts": [
+            "$750",
+            "12 kg; 21 gears",
+            "fenders and rear rack included",
+            "free tune-ups for 1 year"
+          ]
+        },
+        "b": {
+          "title": "Electric bike",
+          "emoji": "🔋",
+          "facts": [
+            "$2,300",
+            "25 kg; motor assists up to 32 km/h",
+            "battery range of 60 km",
+            "2-year warranty"
+          ]
+        },
+        "twist": "Your friend suggests a different bike. Persuade your friend that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Used road bike",
+          "emoji": "🚴",
+          "facts": [
+            "$400",
+            "9 kg; 18 gears",
+            "no fenders or rack",
+            "5 years old; tires need replacing for about $80"
+          ]
+        }
+      },
+      "checks": [
+        "argues against the NEW used road bike, not the rejected option",
+        "compares at least two attributes such as price, weight, accessories or condition",
+        "relates the facts to a daily 8 km commute in rain or with a bag",
+        "acknowledges the road bike's lower price or weight"
+      ],
+      "topic": "consumer"
+    },
+    {
+      "id": "S-t5-14",
+      "task": 5,
+      "prompt": "You are choosing a professional development course your employer will pay for.",
+      "listener": "your manager",
+      "compare": {
+        "intro": "Your employer will pay for one course to improve your skills this fall. Choose one of the two options.",
+        "a": {
+          "title": "Evening project-management certificate",
+          "emoji": "📊",
+          "facts": [
+            "$1,200",
+            "12 weeks, Tuesday evenings, in person",
+            "nationally recognized certificate",
+            "20-minute drive from the office"
+          ]
+        },
+        "b": {
+          "title": "Online data analysis course",
+          "emoji": "💻",
+          "facts": [
+            "$650",
+            "8 weeks, self-paced",
+            "about 5 hours of work a week",
+            "certificate of completion"
+          ]
+        },
+        "twist": "Your manager is suggesting a different course. Persuade your manager that your choice is more suitable by comparing the two.",
+        "c": {
+          "title": "Weekend leadership workshop",
+          "emoji": "🎤",
+          "facts": [
+            "$900",
+            "2 full Saturdays",
+            "small group of 12 with a personal coach",
+            "held at a hotel 1 hour away"
+          ]
+        }
+      },
+      "checks": [
+        "argues against the NEW leadership workshop, not the rejected option",
+        "compares cost, time commitment and format using the figures",
+        "explains the benefit to the team or company, not only to themselves",
+        "uses a formal, respectful register suitable for a manager"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t8-01",
+      "task": 8,
+      "prompt": "You are at a furniture store and see a very unusual lamp. Photos are not allowed in the store. Phone your sister, describe the lamp fully and clearly, and ask whether you should buy it for her new apartment.",
+      "listener": "your sister",
+      "scene": {
+        "bg": "store",
+        "items": [
+          {
+            "e": "🛋️",
+            "x": 18,
+            "y": 72,
+            "s": 1.4
+          },
+          {
+            "e": "💡",
+            "x": 50,
+            "y": 30,
+            "s": 1.2
+          },
+          {
+            "e": "🦩",
+            "x": 50,
+            "y": 58,
+            "s": 2.6
+          },
+          {
+            "e": "🏷️",
+            "x": 66,
+            "y": 50,
+            "s": 0.8
+          },
+          {
+            "e": "🪴",
+            "x": 86,
+            "y": 72,
+            "s": 1.1
+          }
+        ],
+        "description": "A furniture showroom with an ordinary sofa on the left and a potted plant on the right. In the middle stands a floor lamp shaped like a pink flamingo, about as tall as an adult. The flamingo stands on one thin leg, and instead of a head it has a large glowing light bulb. A price tag hangs from its curved neck. The lamp is strange because it looks like a real bird rather than furniture."
+      },
+      "checks": [
+        "opens the call and says why they are calling",
+        "describes the flamingo shape, the single leg, the bulb in place of its head and its height",
+        "compares the lamp to something familiar",
+        "asks whether to buy it for the new apartment"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t8-02",
+      "task": 8,
+      "prompt": "You are walking downtown and see a very strange bicycle parked outside a shop. Phone your friend who loves cycling, describe the bicycle fully and clearly, and ask whether she wants to come and see it before the owner rides away.",
+      "listener": "a friend who loves cycling",
+      "scene": {
+        "bg": "street",
+        "items": [
+          {
+            "e": "🌳",
+            "x": 10,
+            "y": 48,
+            "s": 1.4
+          },
+          {
+            "e": "☂️",
+            "x": 48,
+            "y": 42,
+            "s": 1.6
+          },
+          {
+            "e": "🚲",
+            "x": 50,
+            "y": 70,
+            "s": 2.4
+          },
+          {
+            "e": "🐠",
+            "x": 66,
+            "y": 62
+          },
+          {
+            "e": "🏪",
+            "x": 88,
+            "y": 36,
+            "s": 1.6
+          }
+        ],
+        "description": "A bicycle is parked on the sidewalk outside a shop, near a tree. It looks like a normal city bike, but a large open umbrella is fixed above the seat like a roof. On the front, where a basket would normally be, there is a glass fish tank full of water with a bright orange fish swimming inside. The strange part is that someone rides around town with a live fish and an umbrella attached to the bike."
+      },
+      "checks": [
+        "greets the friend and explains why they are calling",
+        "describes the umbrella above the seat and the fish tank on the front",
+        "uses comparison or circumlocution for parts they cannot name",
+        "asks whether the friend wants to come and see it before it leaves"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t8-03",
+      "task": 8,
+      "prompt": "You arrive at your office building for an important client meeting and find a cow standing in the lobby. Phone your manager, describe the situation clearly, and ask whether the meeting should be moved to another floor or postponed.",
+      "listener": "your manager",
+      "scene": {
+        "bg": "office",
+        "items": [
+          {
+            "e": "🪴",
+            "x": 20,
+            "y": 66,
+            "s": 1.2
+          },
+          {
+            "e": "🐄",
+            "x": 44,
+            "y": 68,
+            "s": 2.4
+          },
+          {
+            "e": "🔔",
+            "x": 50,
+            "y": 66,
+            "s": 0.6
+          },
+          {
+            "e": "🛗",
+            "x": 80,
+            "y": 46,
+            "s": 1.6
+          },
+          {
+            "e": "💁",
+            "x": 88,
+            "y": 72,
+            "s": 1.2,
+            "flip": true
+          }
+        ],
+        "description": "An office building lobby with elevators on the back wall and a receptionist at the right. In the middle of the polished floor stands a full-sized black-and-white cow wearing a bell around its neck. It is calmly chewing the leaves of a potted plant beside the entrance and is blocking the way to the elevators. A cow inside a business lobby is completely out of place."
+      },
+      "checks": [
+        "uses a polite, professional opening suitable for a manager",
+        "describes the cow, where it is standing and that it blocks the elevators",
+        "explains how the situation affects the meeting",
+        "asks whether to move the meeting to another floor or postpone it"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t8-04",
+      "task": 8,
+      "prompt": "You are waiting for a friend at the entrance of a park neither of you has visited before. Next to you is an old car with a tree growing straight through it. Phone your friend, describe the car and the tree clearly so she can recognize the spot, and tell her where to park.",
+      "listener": "a friend who is driving to meet you",
+      "scene": {
+        "bg": "park",
+        "items": [
+          {
+            "e": "🌳",
+            "x": 50,
+            "y": 44,
+            "s": 2.6
+          },
+          {
+            "e": "🚗",
+            "x": 50,
+            "y": 72,
+            "s": 2.2
+          },
+          {
+            "e": "🌼",
+            "x": 28,
+            "y": 84,
+            "s": 0.8
+          },
+          {
+            "e": "🌼",
+            "x": 72,
+            "y": 84,
+            "s": 0.8
+          },
+          {
+            "e": "🪧",
+            "x": 88,
+            "y": 66
+          }
+        ],
+        "description": "At a park entrance, an old red car sits on the grass with flowers growing around it. A large leafy tree grows straight up through the middle of the car, out through its roof, as if the car had been parked there decades ago and the tree had grown through it. A park sign stands to the right. The tree and the car are joined in a way that seems impossible."
+      },
+      "checks": [
+        "opens the call and explains why they are calling",
+        "describes the car, the tree coming through its roof and the flowers around it",
+        "compares the size or look to familiar things so the friend can recognize it",
+        "tells the friend where to park and meet"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t8-05",
+      "task": 8,
+      "prompt": "You are at a garden centre and see a garden shed built in the shape of a giant teapot. Phone your father, describe the shed fully and clearly, and ask whether he would like you to order one for his backyard.",
+      "listener": "your father",
+      "scene": {
+        "bg": "yard",
+        "items": [
+          {
+            "e": "🌷",
+            "x": 18,
+            "y": 80,
+            "s": 0.8
+          },
+          {
+            "e": "🫖",
+            "x": 48,
+            "y": 58,
+            "s": 3
+          },
+          {
+            "e": "🚪",
+            "x": 48,
+            "y": 70,
+            "s": 0.9
+          },
+          {
+            "e": "🏷️",
+            "x": 70,
+            "y": 52,
+            "s": 0.7
+          },
+          {
+            "e": "🧑‍🌾",
+            "x": 84,
+            "y": 70,
+            "s": 1.3,
+            "flip": true
+          }
+        ],
+        "description": "In the display area of a garden centre stands a garden shed shaped like a giant teapot, taller than the staff member standing beside it. It has a curved spout on one side and a big handle on the other, and the lid on top is the roof. A small wooden door has been cut into the round body so you can walk in and store tools. A price tag hangs on the spout. A shed that looks like a teapot is very unusual."
+      },
+      "checks": [
+        "greets the father and says why they are calling",
+        "describes the teapot shape, the spout, the handle, the lid roof and the door",
+        "compares its size with something familiar",
+        "asks whether he wants one ordered for his backyard"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t8-06",
+      "task": 8,
+      "prompt": "You are shopping for a used couch and find a sofa shaped like a giant hamburger. Phone your roommate, describe the sofa fully and clearly, and ask whether you should buy it for your shared living room.",
+      "listener": "your roommate",
+      "scene": {
+        "bg": "store",
+        "items": [
+          {
+            "e": "🛋️",
+            "x": 15,
+            "y": 72,
+            "s": 1.2
+          },
+          {
+            "e": "🍔",
+            "x": 50,
+            "y": 66,
+            "s": 3
+          },
+          {
+            "e": "🏷️",
+            "x": 74,
+            "y": 50,
+            "s": 0.7
+          },
+          {
+            "e": "🧍",
+            "x": 86,
+            "y": 66,
+            "s": 1.3,
+            "flip": true
+          }
+        ],
+        "description": "In a second-hand furniture shop, next to an ordinary grey sofa, sits a large round couch shaped like a hamburger. The bottom bun is the base, the brown patty and green lettuce form the seat cushions, and the top bun is a huge round backrest. It is wide enough for three people. A shop assistant stands nearby, and a price tag is attached to the top bun. A couch that looks like fast food is very unusual."
+      },
+      "checks": [
+        "opens the call naturally and explains the purpose",
+        "describes each layer of the hamburger sofa and what it is used for",
+        "compares its size with the ordinary sofa or something familiar",
+        "asks whether to buy it for the shared living room"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t8-07",
+      "task": 8,
+      "prompt": "You are at a lake beach and see people playing an unusual sport. Phone your friend, describe what the sport is like and what each player is doing, and ask whether she would like to try it with you next weekend.",
+      "listener": "your friend",
+      "scene": {
+        "bg": "beach",
+        "items": [
+          {
+            "e": "☀️",
+            "x": 86,
+            "y": 10
+          },
+          {
+            "e": "🏄",
+            "x": 30,
+            "y": 46,
+            "s": 1.2
+          },
+          {
+            "e": "🏓",
+            "x": 50,
+            "y": 44,
+            "s": 1.2
+          },
+          {
+            "e": "🏄",
+            "x": 70,
+            "y": 46,
+            "s": 1.2,
+            "flip": true
+          },
+          {
+            "e": "⛱️",
+            "x": 14,
+            "y": 70,
+            "s": 1.4
+          }
+        ],
+        "description": "On a calm lake near the beach, two players are playing table tennis while each one stands on a surfboard floating in the water. Between them, a small ping-pong table floats on the lake. They hit the ball back and forth with paddles while trying to keep their balance. If a player falls off the board, the other one wins the point. Ping-pong on the water is a very unusual sport."
+      },
+      "checks": [
+        "opens the call and says why they are calling",
+        "explains how the game works and what each player is doing",
+        "compares it with familiar sports (table tennis, surfing)",
+        "asks whether the friend would like to try it next weekend"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t8-08",
+      "task": 8,
+      "prompt": "You are at a children's furniture store and see a very unusual bookshelf. Phone your friend who teaches Grade 2, describe the bookshelf fully and clearly, and ask whether she would like one for her classroom reading corner.",
+      "listener": "your friend who teaches Grade 2",
+      "scene": {
+        "bg": "store",
+        "items": [
+          {
+            "e": "🧒",
+            "x": 24,
+            "y": 72,
+            "s": 1.1
+          },
+          {
+            "e": "🐋",
+            "x": 50,
+            "y": 60,
+            "s": 3
+          },
+          {
+            "e": "📚",
+            "x": 44,
+            "y": 62
+          },
+          {
+            "e": "📚",
+            "x": 60,
+            "y": 64
+          },
+          {
+            "e": "🏷️",
+            "x": 84,
+            "y": 50,
+            "s": 0.7
+          }
+        ],
+        "description": "In a children's furniture store stands a bookshelf shaped like a huge blue whale, longer than a sofa. Its open mouth forms a cushioned seat, and a small child is sitting inside it reading. Along the whale's body there are shelves filled with colourful books. A price tag hangs from its tail. It is unusual because it is a bookshelf, a reading seat and a giant whale all at once."
+      },
+      "checks": [
+        "greets the friend and explains why they are calling",
+        "describes the whale shape, the seat in its mouth and the shelves along its body",
+        "compares its size or parts with familiar things",
+        "asks whether she would like one for her reading corner"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t8-09",
+      "task": 8,
+      "prompt": "You are in a kitchen store and see a very strange wall clock. Phone your mother, who is redecorating her kitchen, describe the clock fully and clearly, and ask whether she would like it for her birthday.",
+      "listener": "your mother",
+      "scene": {
+        "bg": "kitchen",
+        "items": [
+          {
+            "e": "🍳",
+            "x": 50,
+            "y": 28,
+            "s": 2
+          },
+          {
+            "e": "🥓",
+            "x": 50,
+            "y": 28,
+            "s": 0.8
+          },
+          {
+            "e": "🧂",
+            "x": 50,
+            "y": 52,
+            "s": 0.8
+          },
+          {
+            "e": "🍞",
+            "x": 82,
+            "y": 64,
+            "s": 0.9
+          }
+        ],
+        "description": "On the wall of a kitchen store hangs a large clock that looks like a frying pan. The round face is a fried egg with a yellow yolk in the centre, and the two clock hands are strips of bacon. Instead of a normal pendulum, a salt shaker swings back and forth below it. A toaster sits on the counter underneath. A clock made to look like breakfast is very unusual."
+      },
+      "checks": [
+        "opens the call and explains why they are calling",
+        "describes the frying-pan body, the fried-egg face, the bacon hands and the salt-shaker pendulum",
+        "uses comparison with familiar objects",
+        "asks whether the mother would like it for her birthday"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t8-10",
+      "task": 8,
+      "prompt": "You are waiting to meet a friend who is visiting your town for the first time, and you are standing at a very unusual bus shelter. Phone your friend, describe the shelter clearly so she will recognize it from the bus, and ask what time she expects to arrive.",
+      "listener": "a friend visiting your town",
+      "scene": {
+        "bg": "street",
+        "items": [
+          {
+            "e": "🚌",
+            "x": 14,
+            "y": 66,
+            "s": 1.4
+          },
+          {
+            "e": "🍍",
+            "x": 50,
+            "y": 56,
+            "s": 3
+          },
+          {
+            "e": "🪑",
+            "x": 50,
+            "y": 72,
+            "s": 0.8
+          },
+          {
+            "e": "🚏",
+            "x": 80,
+            "y": 64,
+            "s": 1.4
+          }
+        ],
+        "description": "On a town street there is a bus shelter shaped like a giant pineapple, taller than the bus parked nearby. Its body is yellow with a criss-cross pattern, and spiky green leaves stick out of the top like a roof. A doorway is cut into the front, and inside there is a bench where people wait. A normal bus-stop sign stands beside it. A bus shelter that looks like a fruit is very unusual."
+      },
+      "checks": [
+        "opens the call and explains where they are waiting",
+        "describes the pineapple shape, colours, leaves and the bench inside",
+        "gives details that help the friend recognize it from the bus",
+        "asks what time the friend expects to arrive"
+      ],
+      "topic": "travel"
+    },
+    {
+      "id": "S-t8-11",
+      "task": 8,
+      "prompt": "While jogging in the park, you see a robot walking several dogs at once. Phone your neighbour, who has been looking for a dog walker, describe what you are seeing, and ask whether she would like you to get the company's contact information.",
+      "listener": "your neighbour",
+      "scene": {
+        "bg": "park",
+        "items": [
+          {
+            "e": "🐕",
+            "x": 18,
+            "y": 76
+          },
+          {
+            "e": "🐩",
+            "x": 30,
+            "y": 80
+          },
+          {
+            "e": "🤖",
+            "x": 45,
+            "y": 62,
+            "s": 2
+          },
+          {
+            "e": "🐕‍🦺",
+            "x": 62,
+            "y": 80
+          },
+          {
+            "e": "🐕",
+            "x": 76,
+            "y": 76,
+            "flip": true
+          },
+          {
+            "e": "🌳",
+            "x": 90,
+            "y": 46,
+            "s": 1.6
+          }
+        ],
+        "description": "On a park path, a silver robot about the height of an adult is walking four dogs at the same time. It holds a separate leash in each of its metal hands, and the dogs include a poodle, a large working dog in a vest and two mixed-breed dogs. The robot walks calmly while the dogs pull in different directions. A robot working as a dog walker is very unusual."
+      },
+      "checks": [
+        "greets the neighbour and explains why they are calling",
+        "describes the robot, the leashes and each of the dogs",
+        "explains why this matters to the neighbour",
+        "asks whether she wants the company's contact information"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t8-12",
+      "task": 8,
+      "prompt": "You are having lunch at a new restaurant where the tables and seats are very unusual. Phone your friend who is organizing a birthday dinner, describe the restaurant fully and clearly, and ask whether she wants you to book a table there for Saturday.",
+      "listener": "a friend planning a birthday dinner",
+      "scene": {
+        "bg": "restaurant",
+        "items": [
+          {
+            "e": "🛁",
+            "x": 30,
+            "y": 70,
+            "s": 1.8
+          },
+          {
+            "e": "🍝",
+            "x": 30,
+            "y": 62,
+            "s": 0.7
+          },
+          {
+            "e": "🦆",
+            "x": 50,
+            "y": 80,
+            "s": 0.7
+          },
+          {
+            "e": "🛁",
+            "x": 70,
+            "y": 70,
+            "s": 1.8
+          },
+          {
+            "e": "🍕",
+            "x": 70,
+            "y": 62,
+            "s": 0.7
+          }
+        ],
+        "description": "Inside a restaurant, the customers sit in old white bathtubs instead of booths. Each bathtub has cushions inside it for seating and a wooden board across the top that serves as the table. One table has a plate of pasta on it and the other has a pizza. A yellow rubber duck is used as decoration. Eating a meal while sitting in a bathtub is very unusual."
+      },
+      "checks": [
+        "opens the call and says why they are calling",
+        "describes how the bathtubs are used as seats and tables, including the cushions and wooden boards",
+        "explains why it might suit the birthday group",
+        "asks whether to book a table for Saturday"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t8-13",
+      "task": 8,
+      "prompt": "You are visiting a university open house and see students working at very unusual desks. Phone your brother, who is the principal of a high school, describe one of the desks fully and clearly, and suggest that his school try them.",
+      "listener": "your brother, who is a high-school principal",
+      "scene": {
+        "bg": "classroom",
+        "items": [
+          {
+            "e": "💡",
+            "x": 64,
+            "y": 52,
+            "s": 0.8
+          },
+          {
+            "e": "🧑‍🎓",
+            "x": 42,
+            "y": 62,
+            "s": 1.3
+          },
+          {
+            "e": "💻",
+            "x": 50,
+            "y": 58
+          },
+          {
+            "e": "🚲",
+            "x": 50,
+            "y": 76,
+            "s": 1.8
+          },
+          {
+            "e": "🔋",
+            "x": 66,
+            "y": 84,
+            "s": 0.7
+          }
+        ],
+        "description": "In a university classroom, a student sits at a desk that has bicycle pedals and a frame underneath it. As she types on her laptop, she pedals with her feet. The pedalling charges a battery under the desk, which powers the laptop and a small desk lamp that lights up. A desk that is also an exercise bike and a power generator is very unusual."
+      },
+      "checks": [
+        "opens the call naturally and explains the reason",
+        "describes the desk, the pedals underneath and how the pedalling powers the laptop and lamp",
+        "gives a reason this would benefit his students",
+        "makes a clear suggestion that his school try the desks"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t8-14",
+      "task": 8,
+      "prompt": "At a car show, you see a small car shaped like a giant running shoe. Phone your brother, who owns a sporting-goods store, describe the car fully and clearly, and ask whether he would like to rent it to advertise his store.",
+      "listener": "your brother, who owns a sporting-goods store",
+      "scene": {
+        "bg": "street",
+        "items": [
+          {
+            "e": "🏁",
+            "x": 86,
+            "y": 26
+          },
+          {
+            "e": "🚗",
+            "x": 16,
+            "y": 62,
+            "s": 1.2
+          },
+          {
+            "e": "👟",
+            "x": 50,
+            "y": 66,
+            "s": 3
+          },
+          {
+            "e": "🧍",
+            "x": 84,
+            "y": 70,
+            "s": 1.3,
+            "flip": true
+          }
+        ],
+        "description": "At an outdoor car show, beside an ordinary small car, stands a vehicle shaped like a giant running shoe, about the same length as a car. The driver sits inside the opening where your foot would go, the laces run across the roof, and the thick rubber sole hides the wheels. A man stands next to it, and a chequered racing flag flies above. A car that looks exactly like a sneaker is very unusual."
+      },
+      "checks": [
+        "greets the brother and explains why they are calling",
+        "describes the shoe shape, the driver's seat in the opening, the laces and the sole",
+        "compares its size with the ordinary car",
+        "asks whether he wants to rent it to advertise his store"
+      ],
+      "topic": "consumer"
+    }
+  ]
+}

@@ -13,6 +13,8 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
+    "@capacitor-community/keep-awake": "^7.1.0",
+    "@capacitor-community/text-to-speech": "^6.1.0",
     "@capacitor/android": "^7.6.11",
     "@capacitor/core": "^7.6.11",
     "@google/genai": "^3.7.0",

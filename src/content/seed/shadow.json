@@ -1,0 +1,404 @@
+{
+  "shadow": [
+    {
+      "id": "SH-001",
+      "text": "If I were in your shoes, I'd talk to the landlord before the lease renewal, not after you've already signed it.",
+      "focus": "second conditional; pause after 'shoes'; contrastive stress on 'before' and 'after'"
+    },
+    {
+      "id": "SH-002",
+      "text": "If you've never driven on black ice, take the winter driving course first; it costs less than a single fender bender.",
+      "focus": "first conditional with present perfect; pause at the semicolon; stress 'less'"
+    },
+    {
+      "id": "SH-003",
+      "text": "Had I known the ferry was cancelled, I would've booked a hotel in Nanaimo instead of sleeping in the car.",
+      "focus": "inverted third conditional; linking 'would've'; stress 'instead'"
+    },
+    {
+      "id": "SH-004",
+      "text": "If I hadn't taken that night course in bookkeeping, I wouldn't be running my own business today.",
+      "focus": "mixed conditional (past cause, present result); falling pitch on 'today'"
+    },
+    {
+      "id": "SH-005",
+      "text": "Whenever the wind comes off the lake, the whole patio turns into a wind tunnel, so we eat inside.",
+      "focus": "zero conditional with 'whenever'; pause after 'lake'; stress 'wind tunnel'"
+    },
+    {
+      "id": "SH-006",
+      "text": "Should the vote pass on Tuesday, the new library hours would start in the first week of March.",
+      "focus": "inverted first conditional with 'should'; even rhythm through the date phrase"
+    },
+    {
+      "id": "SH-007",
+      "text": "Unless the city adds more buses on that route, I'd expect ridership to keep dropping through the winter.",
+      "focus": "conditional with 'unless'; stress 'more' and 'dropping'"
+    },
+    {
+      "id": "SH-008",
+      "text": "What surprised me most about my first Canadian winter wasn't the cold, it was how early it got dark.",
+      "focus": "pseudo-cleft for emphasis; rising pitch on 'cold', falling on 'dark'"
+    },
+    {
+      "id": "SH-009",
+      "text": "It was my neighbour, not the property manager, who finally got the broken elevator fixed.",
+      "focus": "it-cleft; set off 'not the property manager' with short pauses"
+    },
+    {
+      "id": "SH-010",
+      "text": "Never have I seen a farmers' market so packed on a rainy Tuesday morning in October.",
+      "focus": "negative inversion; strong stress on 'Never' and 'packed'"
+    },
+    {
+      "id": "SH-011",
+      "text": "Not only did the moving truck arrive three hours late, but the driver also brought the wrong size of dolly.",
+      "focus": "'not only... but also' inversion; rising pitch on first half, falling on the second"
+    },
+    {
+      "id": "SH-012",
+      "text": "Only after the second inspection did we realize the basement had been leaking for years.",
+      "focus": "inversion after 'only after'; pause before 'did'"
+    },
+    {
+      "id": "SH-013",
+      "text": "Although the commute is longer, the new job gives me Fridays off, which matters more to me than the drive.",
+      "focus": "concession then main point; dip in pitch on 'longer', rise on 'Fridays off'"
+    },
+    {
+      "id": "SH-014",
+      "text": "I see why you'd want the cheaper gym, but the one near your office is the one you'll actually go to.",
+      "focus": "concede-then-counter; stress 'actually'; linking 'want_the'"
+    },
+    {
+      "id": "SH-015",
+      "text": "Granted, the downtown condo is smaller, but you'd be trading a two-hour commute for a ten-minute walk.",
+      "focus": "'Granted' as concession marker; pause after it; contrast 'two-hour' versus 'ten-minute'"
+    },
+    {
+      "id": "SH-016",
+      "text": "While I appreciate you thinking of me for the committee, I'm afraid I just can't take on anything else this term.",
+      "focus": "polite refusal; soft falling tone on 'I'm afraid'; stress 'can't'"
+    },
+    {
+      "id": "SH-017",
+      "text": "I'd love to help you move on Saturday, but I promised my sister I'd drive her to the airport that morning.",
+      "focus": "declining politely; reported promise; linking 'promised_my'"
+    },
+    {
+      "id": "SH-018",
+      "text": "Unfortunately I won't be able to cover your shift on the weekend, though I could probably take Wednesday evening.",
+      "focus": "refusal plus alternative; rising pitch on 'though'"
+    },
+    {
+      "id": "SH-019",
+      "text": "The woman on the left, who seems to be holding a leash with no dog attached, is looking around in a panic.",
+      "focus": "non-defining relative clause; pause before and after the 'who' clause"
+    },
+    {
+      "id": "SH-020",
+      "text": "In the middle of the picture, there's a man balancing three pizza boxes while trying to open a door with his elbow.",
+      "focus": "describing a scene; 'there's' linking; stress 'three' and 'elbow'"
+    },
+    {
+      "id": "SH-021",
+      "text": "Standing on a ladder in the rain, the man is stringing lights along the gutter with a very determined look.",
+      "focus": "participle clause opener; pause after 'rain'"
+    },
+    {
+      "id": "SH-022",
+      "text": "Judging by the empty boxes everywhere, I'd say the family has only just moved in.",
+      "focus": "participle clause for inference; hedged 'I'd say'; stress 'just'"
+    },
+    {
+      "id": "SH-023",
+      "text": "Off in the far corner, a toddler has climbed into a shopping cart and is reaching for the cereal.",
+      "focus": "fronted place phrase; present perfect plus present continuous"
+    },
+    {
+      "id": "SH-024",
+      "text": "The couple at the table near the window, both of whom are staring at their phones, haven't touched their food.",
+      "focus": "'both of whom' relative clause; keep the subject-verb link clear across the pause"
+    },
+    {
+      "id": "SH-025",
+      "text": "I think the dog is about to grab the sandwich, and the boy is going to be pretty upset when he turns around.",
+      "focus": "prediction with 'about to' and 'going to'; linking 'going_to' as 'gonna' acceptable"
+    },
+    {
+      "id": "SH-026",
+      "text": "My guess is that the cyclist won't see the open car door in time, so someone's likely to get hurt.",
+      "focus": "hedged prediction; stress 'won't' and 'likely'"
+    },
+    {
+      "id": "SH-027",
+      "text": "By the time the bus pulls away, the man running down the street will have missed it by a few seconds.",
+      "focus": "future perfect; rising pitch through the time clause, fall on 'seconds'"
+    },
+    {
+      "id": "SH-028",
+      "text": "Chances are the woman will end up buying both lamps, since she can't seem to decide between them.",
+      "focus": "'chances are' hedge; linking 'end_up'; stress 'both'"
+    },
+    {
+      "id": "SH-029",
+      "text": "The cake, which was meant to be a surprise, is going to be ruined if that cat jumps onto the counter.",
+      "focus": "relative clause inside a prediction; first conditional; pause around 'which' clause"
+    },
+    {
+      "id": "SH-030",
+      "text": "The new rec centre was built with money raised entirely by local families over about six years.",
+      "focus": "passive with agent; stress 'entirely'; even rhythm on 'over about six years'"
+    },
+    {
+      "id": "SH-031",
+      "text": "Our street was plowed before seven, which is pretty much unheard of in this neighbourhood.",
+      "focus": "passive plus sentential 'which'; linking 'pretty_much'; falling tone at the end"
+    },
+    {
+      "id": "SH-032",
+      "text": "The festival is being moved to the waterfront this year because the park is still being repaired.",
+      "focus": "present continuous passive twice; stress 'waterfront' and 'still'"
+    },
+    {
+      "id": "SH-033",
+      "text": "My first apartment had been rented to five students before me, and you could tell from the walls.",
+      "focus": "past perfect passive; light humorous rise on 'you could tell'"
+    },
+    {
+      "id": "SH-034",
+      "text": "My manager told me that the project would be extended, but she didn't say for how long.",
+      "focus": "reported speech with backshift; stress 'didn't'; rising then falling on 'how long'"
+    },
+    {
+      "id": "SH-035",
+      "text": "The pharmacist asked whether I'd taken anything else that day, and I realized I'd forgotten about the cold medicine.",
+      "focus": "reported question; two past perfects; pause after 'day'"
+    },
+    {
+      "id": "SH-036",
+      "text": "My grandfather always said that a good neighbour is worth more than a big house, and I've come to agree.",
+      "focus": "reported saying in present tense (general truth); stress 'worth more'"
+    },
+    {
+      "id": "SH-037",
+      "text": "The mechanic warned me not to drive more than a hundred kilometres before getting the brakes checked.",
+      "focus": "reported warning with 'not to'; even beats on 'a hundred kilometres'"
+    },
+    {
+      "id": "SH-038",
+      "text": "Taking the train to Montreal is far more relaxing than flying, especially once you factor in airport security.",
+      "focus": "comparison with 'far more'; pause after 'flying'; stress 'security'"
+    },
+    {
+      "id": "SH-039",
+      "text": "The used hybrid isn't quite as cheap as the gas model, but it'll cost you a lot less to run.",
+      "focus": "'not quite as... as' comparison; contrast stress 'cheap' versus 'run'"
+    },
+    {
+      "id": "SH-040",
+      "text": "The more often you practise parallel parking in an empty lot, the less nervous you'll be on test day.",
+      "focus": "'the more... the less' correlative; balanced rhythm across both halves"
+    },
+    {
+      "id": "SH-041",
+      "text": "Of all the trails we hiked in Jasper, the one along the canyon was by far the most memorable.",
+      "focus": "superlative with 'by far'; pause after 'Jasper'"
+    },
+    {
+      "id": "SH-042",
+      "text": "It seems to me that the school could probably solve the parking problem by staggering pick-up times.",
+      "focus": "hedging with 'it seems to me' and 'probably'; stress 'staggering'"
+    },
+    {
+      "id": "SH-043",
+      "text": "I might be wrong, but I suspect most people who oppose the bike lane have never actually tried cycling downtown.",
+      "focus": "hedged opinion; linking 'might_be'; stress 'never actually'"
+    },
+    {
+      "id": "SH-044",
+      "text": "It's fair to say the new recycling rules have confused a lot of people, at least in my building.",
+      "focus": "hedge plus limiting tag 'at least'; falling pitch at the end"
+    },
+    {
+      "id": "SH-045",
+      "text": "To be honest, the strongest argument for a four-day week is that people burn out less, not that they work less.",
+      "focus": "'not X but Y' contrast; stress 'burn out' and 'work'"
+    },
+    {
+      "id": "SH-046",
+      "text": "There's no question that public libraries are worth funding, since they're often the only free indoor space in town.",
+      "focus": "opinion with justification; stress 'only free'"
+    },
+    {
+      "id": "SH-047",
+      "text": "Even though I grew up in the city, I'd argue that small towns offer kids a kind of freedom that suburbs don't.",
+      "focus": "concession plus opinion; linking 'kind_of_a'; stress 'freedom'"
+    },
+    {
+      "id": "SH-048",
+      "text": "Admittedly, working from home saves time, but I'd still say new employees learn faster when they're in the office.",
+      "focus": "'admittedly' concession; pause after it; stress 'new' and 'faster'"
+    },
+    {
+      "id": "SH-049",
+      "text": "What we really need in this neighbourhood is a decent grocery store, not another coffee shop.",
+      "focus": "pseudo-cleft for opinion; rising on 'grocery store', falling on 'coffee shop'"
+    },
+    {
+      "id": "SH-050",
+      "text": "The thing that worries me about online-only banking is what happens to seniors who don't use smartphones.",
+      "focus": "'the thing that' cleft; relative clause at the end; stress 'seniors'"
+    },
+    {
+      "id": "SH-051",
+      "text": "The other day, I was halfway through a job interview over video when my cat walked across the keyboard.",
+      "focus": "story opener; 'was... when' interruption; pause before 'when'"
+    },
+    {
+      "id": "SH-052",
+      "text": "I'll never forget the moment the power came back after four days without heat during the ice storm.",
+      "focus": "'I'll never forget' story frame; stress 'four days'"
+    },
+    {
+      "id": "SH-053",
+      "text": "We'd been driving for about six hours when we realized we'd left the passports on the kitchen table.",
+      "focus": "past perfect continuous plus past simple; falling pitch on 'kitchen table'"
+    },
+    {
+      "id": "SH-054",
+      "text": "Looking back, I'm actually glad I failed my first road test, because it made me a far more careful driver.",
+      "focus": "participle opener for reflection; stress 'glad' and 'careful'"
+    },
+    {
+      "id": "SH-055",
+      "text": "It turned out the stranger who'd helped me change my tire was my daughter's new soccer coach.",
+      "focus": "'it turned out' reveal; relative clause with past perfect; rising pitch before the reveal"
+    },
+    {
+      "id": "SH-056",
+      "text": "You'd think a bank would answer the phone on a Monday, but I was on hold for almost ninety minutes.",
+      "focus": "ironic 'you'd think'; stress 'ninety'"
+    },
+    {
+      "id": "SH-057",
+      "text": "If your coworker keeps taking credit for your ideas, try sending a short recap email after every meeting.",
+      "focus": "first conditional advice; imperative; pause after 'ideas'"
+    },
+    {
+      "id": "SH-058",
+      "text": "Rather than buying a brand-new laptop, you might look at a refurbished one; the warranty is usually the same.",
+      "focus": "'rather than' plus gerund; soft advice with 'might'; pause at semicolon"
+    },
+    {
+      "id": "SH-059",
+      "text": "The best thing you can do before the job fair is to research three companies and prepare a question for each.",
+      "focus": "superlative advice frame; even rhythm on the list"
+    },
+    {
+      "id": "SH-060",
+      "text": "Whatever you decide about the apartment, make sure you get the landlord's promises in writing.",
+      "focus": "'whatever' clause; stress 'in writing'"
+    },
+    {
+      "id": "SH-061",
+      "text": "You'd be better off taking the bus to the game, because parking around the stadium is a nightmare on weekends.",
+      "focus": "'better off' advice; linking 'better_off'; stress 'nightmare'"
+    },
+    {
+      "id": "SH-062",
+      "text": "It looks like some sort of kitchen tool, about the size of a hairbrush, with a crank on one side.",
+      "focus": "describing an odd object; linking 'sort_of'; pause around the size phrase"
+    },
+    {
+      "id": "SH-063",
+      "text": "The object is shaped like a teardrop, made of smooth green glass, and it hums faintly when you tap it.",
+      "focus": "three-part description; list intonation, rise, rise, fall"
+    },
+    {
+      "id": "SH-064",
+      "text": "It's roughly as tall as a fridge but no wider than a shoebox, so I'm not sure how it stays upright.",
+      "focus": "comparison of size; contrast 'tall' versus 'wider'"
+    },
+    {
+      "id": "SH-065",
+      "text": "What makes this chair strange is that the seat is tilted backwards, so you'd slide right off if you sat on it.",
+      "focus": "pseudo-cleft plus second conditional; stress 'backwards'"
+    },
+    {
+      "id": "SH-066",
+      "text": "Imagine a backpack with wheels on the bottom and a small solar panel stitched into the front flap.",
+      "focus": "imperative 'imagine' frame; stress on the unusual features"
+    },
+    {
+      "id": "SH-067",
+      "text": "Since the clinic only takes walk-ins before ten, you'd need to line up by about eight-thirty to get seen.",
+      "focus": "reason clause with 'since'; second conditional; stress 'eight-thirty'"
+    },
+    {
+      "id": "SH-068",
+      "text": "So that the kids can get to school safely, I'd urge council to put a crossing guard at that intersection.",
+      "focus": "purpose clause fronted; persuasive 'I'd urge'; pause after 'safely'"
+    },
+    {
+      "id": "SH-069",
+      "text": "Option A might look cheaper on paper, but once you add the delivery fee, the two cost almost exactly the same.",
+      "focus": "persuading by comparison; stress 'on paper' and 'exactly'"
+    },
+    {
+      "id": "SH-070",
+      "text": "I know the cabin seems remote, but that's exactly why it would be perfect for a family that needs a break.",
+      "focus": "persuasion turning a weakness into a strength; stress 'exactly'"
+    },
+    {
+      "id": "SH-071",
+      "text": "If we pick the community hall over the restaurant, we'd have the whole evening and could bring our own food.",
+      "focus": "second conditional in persuasion; even rhythm through the benefits"
+    },
+    {
+      "id": "SH-072",
+      "text": "Considering that half the team takes transit, holding the retreat out in the country seems a bit impractical.",
+      "focus": "'considering that' clause; softened criticism 'a bit'"
+    },
+    {
+      "id": "SH-073",
+      "text": "I'd rather we postponed the barbecue than have twenty people standing under one small tent in the rain.",
+      "focus": "'would rather' plus past subjunctive; stress 'postponed'"
+    },
+    {
+      "id": "SH-074",
+      "text": "It's high time the building replaced those washing machines; two out of three have been broken since spring.",
+      "focus": "'it's high time' plus past; stress 'two out of three'"
+    },
+    {
+      "id": "SH-075",
+      "text": "I wish I had asked more questions before I signed up for the gym membership with the cancellation fee.",
+      "focus": "'wish' plus past perfect regret; stress 'more'"
+    },
+    {
+      "id": "SH-076",
+      "text": "Having lived in both Calgary and Vancouver, I'd say the winters are easier here but the housing is much harder.",
+      "focus": "perfect participle clause; contrast 'easier' versus 'harder'"
+    },
+    {
+      "id": "SH-077",
+      "text": "Not until the bill arrived did I notice the hotel had charged us for two extra nights.",
+      "focus": "inversion after 'not until'; stress 'two extra'"
+    },
+    {
+      "id": "SH-078",
+      "text": "So crowded was the waiting room that people were sitting on the floor along the hallway.",
+      "focus": "'so... that' inversion for emphasis; stress 'so crowded'"
+    },
+    {
+      "id": "SH-079",
+      "text": "Were the province to cancel the subsidy, a lot of small daycares would probably have to close their doors.",
+      "focus": "formal inverted conditional with 'were... to'; hedge 'probably'"
+    },
+    {
+      "id": "SH-080",
+      "text": "Despite having grown up by the ocean, my son had never been on a fishing boat until last summer.",
+      "focus": "'despite' plus perfect gerund; past perfect with 'until'"
+    }
+  ]
+}

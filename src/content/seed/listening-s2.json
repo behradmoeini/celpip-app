@@ -1,0 +1,1097 @@
+{
+  "listening": [
+    {
+      "id": "L-s2-p1",
+      "set": "s2",
+      "part": 1,
+      "tier": 2,
+      "title": "The Leaking Dishwasher",
+      "context": "A tenant, Nadia, talks to her building's superintendent, Gord, about a problem in her apartment. You will hear three short conversations.",
+      "speakers": [
+        {
+          "id": "W",
+          "name": "Nadia",
+          "gender": "f"
+        },
+        {
+          "id": "M",
+          "name": "Gord",
+          "gender": "m"
+        }
+      ],
+      "sections": [
+        {
+          "turns": [
+            {
+              "s": "W",
+              "text": "Oh, Gord, hi. Have you got a minute?"
+            },
+            {
+              "s": "M",
+              "text": "Sure, what's up? Not the buzzer again, I hope."
+            },
+            {
+              "s": "W",
+              "text": "No, no, the buzzer's fine. It's my dishwasher. Every time I run it, there's this puddle spreading across the kitchen floor, and last night it got right under the baseboard. I've got about six towels down."
+            },
+            {
+              "s": "M",
+              "text": "Okay, first thing: there's a little valve under your sink, on the left. Turn that one off, just that one, not the main. That stops water going to the dishwasher."
+            },
+            {
+              "s": "W",
+              "text": "Got it. Can you come and take a look?"
+            },
+            {
+              "s": "M",
+              "text": "I can, but not right now. I'm stuck with the elevator inspector till about four. They don't let me leave while they're testing. The plumber's in on Thursday for the whole building anyway, but I don't want you waiting that long."
+            },
+            {
+              "s": "W",
+              "text": "Hmm, four's tricky. I work at the clinic until five-thirty."
+            },
+            {
+              "s": "M",
+              "text": "Well, I could let myself in with the master key if you sign an entry form, and..."
+            },
+            {
+              "s": "W",
+              "text": "Honestly, I'd rather be there. Could you do six?"
+            },
+            {
+              "s": "M",
+              "text": "Six works. I'll see you then."
+            }
+          ],
+          "questions": [
+            {
+              "id": "L-s2-p1-q1",
+              "stem": "What problem does the woman report to the superintendent?",
+              "options": [
+                "Her door buzzer has stopped working.",
+                "Water from an appliance is getting onto her floor.",
+                "The valve under her kitchen sink is broken.",
+                "A baseboard in her kitchen is coming loose."
+              ],
+              "answer": 1,
+              "explain": "She says that every time she runs the dishwasher \"there's this puddle spreading across the kitchen floor\". The baseboard option echoes her words, but she only says the water got under it, not that it is loose; the buzzer is mentioned only to be ruled out (\"the buzzer's fine\").",
+              "qtype": "detail",
+              "trap": "echo"
+            },
+            {
+              "id": "L-s2-p1-q2",
+              "stem": "Why can't the superintendent go to her apartment before four o'clock?",
+              "options": [
+                "He has to meet the building's plumber.",
+                "He needs her to sign an entry form first.",
+                "He wants her to shut off the main water first.",
+                "He must stay on site while equipment is being checked."
+              ],
+              "answer": 3,
+              "explain": "\"I'm stuck with the elevator inspector till about four. They don't let me leave while they're testing.\" The plumber is coming on Thursday, not today, and the entry form is only mentioned as a way to get in later; he tells her not to turn off the main.",
+              "qtype": "reason",
+              "trap": "merged"
+            },
+            {
+              "id": "L-s2-p1-q3",
+              "stem": "What do they finally agree on?",
+              "options": [
+                "He will come by once she gets home from work.",
+                "He will let himself in with his master key.",
+                "She will turn off the water to the whole building.",
+                "The plumber will look at it on Thursday."
+              ],
+              "answer": 0,
+              "explain": "She works at the clinic \"until five-thirty\", asks \"Could you do six?\" and he answers \"Six works.\" The master-key plan is proposed and then rejected (\"Honestly, I'd rather be there\"); the Thursday plumber is mentioned but he does not want her to wait that long.",
+              "qtype": "detail",
+              "trap": "rejected"
+            }
+          ]
+        },
+        {
+          "turns": [
+            {
+              "s": "W",
+              "text": "There you are. I thought the inspector had kept you all evening."
+            },
+            {
+              "s": "M",
+              "text": "No, no, he was gone by three-thirty. Sorry, Nadia. I went straight up to 504, knocked, knocked again... Turns out somebody flipped the numbers on the work order. You're 405."
+            },
+            {
+              "s": "W",
+              "text": "Yeah, 405. Well, at least you didn't forget about me."
+            },
+            {
+              "s": "M",
+              "text": "Never. Okay, let's look. See this rubber strip around the door? That's the gasket, the seal. It's cracked here at the bottom, so water sneaks out every cycle. The drain hose behind was kinked too, but I've straightened that out. It's fine now."
+            },
+            {
+              "s": "W",
+              "text": "So can you just swap the seal?"
+            },
+            {
+              "s": "M",
+              "text": "I have to order one from the manufacturer. Usually takes about a week."
+            },
+            {
+              "s": "W",
+              "text": "A week? Couldn't the owner just replace the whole dishwasher?"
+            },
+            {
+              "s": "M",
+              "text": "He won't approve a new one unless the old one's actually dead. So, until the part comes, best not to use it at all."
+            },
+            {
+              "s": "W",
+              "text": "Ugh. Well... I guess it's only a week. Washing by hand it is. I'll survive."
+            },
+            {
+              "s": "M",
+              "text": "And your floor's still damp under here. I'll bring a fan up tomorrow to dry it out."
+            }
+          ],
+          "questions": [
+            {
+              "id": "L-s2-p1-q4",
+              "stem": "Why was the superintendent late?",
+              "options": [
+                "The elevator inspection took longer than expected.",
+                "He forgot the time they had agreed on.",
+                "He had been given the wrong apartment number.",
+                "He stopped to fix a drain hose on the way."
+              ],
+              "answer": 2,
+              "explain": "\"Somebody flipped the numbers on the work order. You're 405\", so he went to 504. She guesses the inspector kept him, but he rejects that (\"he was gone by three-thirty\"); the hose was straightened after he arrived.",
+              "qtype": "reason",
+              "trap": "rejected"
+            },
+            {
+              "id": "L-s2-p1-q5",
+              "stem": "What does the superintendent need to order?",
+              "options": [
+                "A part that stops water escaping around the door",
+                "A new hose to carry water out of the machine",
+                "A fan to dry out the kitchen floor",
+                "A completely new dishwasher for her unit"
+              ],
+              "answer": 0,
+              "explain": "The gasket \"around the door\" is cracked and he has \"to order one from the manufacturer\". The hose was kinked but is \"fine now\"; the fan is something he will bring, not order; the owner \"won't approve a new one\".",
+              "qtype": "detail",
+              "trap": "attribute-swap"
+            },
+            {
+              "id": "L-s2-p1-q6",
+              "stem": "How does the woman feel about not using her dishwasher for a week?",
+              "options": [
+                "Relieved",
+                "Outraged",
+                "Indifferent",
+                "Resigned"
+              ],
+              "answer": 3,
+              "explain": "She groans (\"Ugh\") but accepts it: \"I guess it's only a week... I'll survive.\" \"Outraged\" is too strong; she complains briefly but does not protest further.",
+              "qtype": "attitude",
+              "trap": "too-strong"
+            }
+          ]
+        },
+        {
+          "turns": [
+            {
+              "s": "M",
+              "text": "Hi Nadia, it's Gord. Bad news and good news. The seal came Tuesday, but it was for some other model. Wouldn't go on at all. I've reordered, and the proper one should be here Friday."
+            },
+            {
+              "s": "W",
+              "text": "Oh, for goodness' sake. Should I just order it online myself?"
+            },
+            {
+              "s": "M",
+              "text": "Please don't. The supplier's already sending it. Now, the good news: the fan did its job, but a couple of the floorboards by the dishwasher have warped. The owner's agreed the building will cover new ones. The flooring guy can come Monday, between nine and noon."
+            },
+            {
+              "s": "W",
+              "text": "Monday morning... I was going to say I'd take the morning off, but I've got back-to-back patients. Honestly, I can't."
+            },
+            {
+              "s": "M",
+              "text": "No problem. Same as before, I can let him in with the master key. You'd just need to sign the entry form."
+            },
+            {
+              "s": "W",
+              "text": "You know what, after all this, I trust you. Slide the form under my door and I'll sign it tonight."
+            },
+            {
+              "s": "M",
+              "text": "Will do. Thanks, Nadia."
+            }
+          ],
+          "questions": [
+            {
+              "id": "L-s2-p1-q7",
+              "stem": "Which statement is true?",
+              "options": [
+                "The woman will have to pay for the new floorboards.",
+                "The part that arrived first was meant for a different machine.",
+                "The fan did not manage to dry the kitchen floor.",
+                "The plumber repaired the dishwasher on Thursday."
+              ],
+              "answer": 1,
+              "explain": "\"The seal came Tuesday, but it was for some other model. Wouldn't go on at all.\" The building, not Nadia, \"will cover\" the floor; the fan \"did its job\"; the plumber visit was mentioned in section 1 but never linked to the repair.",
+              "qtype": "true-statement",
+              "trap": "opposite"
+            },
+            {
+              "id": "L-s2-p1-q8",
+              "stem": "What will the woman probably do next?",
+              "options": [
+                "Take Monday morning off work",
+                "Order the correct part on the internet",
+                "Give written permission for someone to enter her unit",
+                "Wait at home for the flooring worker"
+              ],
+              "answer": 2,
+              "explain": "He needs her to \"sign the entry form\" so he can let the worker in, and she says \"Slide the form under my door and I'll sign it tonight.\" Taking the morning off is considered and rejected (\"honestly, I can't\"), and he asks her not to order the part.",
+              "qtype": "prediction",
+              "trap": "rejected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s2-p2",
+      "set": "s2",
+      "part": 2,
+      "tier": 2,
+      "title": "Planning Bev's Retirement Lunch",
+      "context": "Two co-workers, Marcus and Lena, are talking at work about a lunch for their supervisor, who is retiring.",
+      "speakers": [
+        {
+          "id": "M",
+          "name": "Marcus",
+          "gender": "m"
+        },
+        {
+          "id": "W",
+          "name": "Lena",
+          "gender": "f"
+        }
+      ],
+      "sections": [
+        {
+          "turns": [
+            {
+              "s": "M",
+              "text": "Lena, got a sec? I need to talk about Bev's lunch before I lose my mind."
+            },
+            {
+              "s": "W",
+              "text": "Ha, sure. How bad is it? On a scale of one to ten?"
+            },
+            {
+              "s": "M",
+              "text": "So, we've got three hundred and forty in the envelope. Seventeen people at twenty bucks each. I called Trattoria Bella, since she always raves about their gnocchi, and the private room's free that Friday, but..."
+            },
+            {
+              "s": "W",
+              "text": "Okay, great."
+            },
+            {
+              "s": "M",
+              "text": "...there's a six-hundred-dollar minimum. Even if all of us ordered mains and dessert, we'd never get close."
+            },
+            {
+              "s": "W",
+              "text": "Yeah, no. What about just doing sandwiches in the boardroom? Platters are maybe two-fifty."
+            },
+            {
+              "s": "M",
+              "text": "I thought about it, but a retirement lunch in the same room where she's sat through twenty years of budget meetings? Feels a bit sad."
+            },
+            {
+              "s": "W",
+              "text": "Fair enough. She deserves better than egg salad under fluorescent lights. Okay, what about asking everyone for another five?"
+            },
+            {
+              "s": "M",
+              "text": "Mm, I don't think so. Remember the look Tarek gave you when you asked for twenty?"
+            },
+            {
+              "s": "W",
+              "text": "Oh, I remember. And Shauna paid me in loonies and dimes, a whole sandwich bag of coins, like she was making a point. No, you're right, we can't go back to the well."
+            },
+            {
+              "s": "M",
+              "text": "So here's my idea. You know the pho place on Wellington, the one she goes to every Thursday? They do a set lunch for eighteen dollars a head."
+            },
+            {
+              "s": "W",
+              "text": "Oh, she'd love that. She talks about their soup like it's medicine. But isn't it tiny?"
+            },
+            {
+              "s": "M",
+              "text": "Fourteen seats inside. But the owner said if the weather's decent, he'll put tables out on the patio for us."
+            },
+            {
+              "s": "W",
+              "text": "And eighteen of us at eighteen dollars, plus tax and tip... we're over, right?"
+            },
+            {
+              "s": "M",
+              "text": "A little. But, and this is the good part, Anita, the deputy director, says the department social fund can chip in a hundred, as long as we hand in the receipts."
+            },
+            {
+              "s": "W",
+              "text": "Perfect. And whatever's left goes toward a gift?"
+            },
+            {
+              "s": "M",
+              "text": "Exactly. Something small for her birdwatching, maybe."
+            },
+            {
+              "s": "W",
+              "text": "Love it. Okay, I'll call the restaurant this afternoon and lock in the patio. Can you email Anita and confirm the hundred?"
+            },
+            {
+              "s": "M",
+              "text": "On it."
+            }
+          ],
+          "questions": [
+            {
+              "id": "L-s2-p2-q1",
+              "stem": "What are the speakers mainly trying to do?",
+              "options": [
+                "Choose a retirement gift for their supervisor",
+                "Persuade colleagues to contribute more money",
+                "Plan an affordable meal to honour their boss",
+                "Organize a party in the office boardroom"
+              ],
+              "answer": 2,
+              "explain": "The whole conversation weighs places for \"Bev's lunch\" against the $340 they have. The gift comes up only at the end (\"whatever's left goes toward a gift\"), and both the boardroom and asking for more money are rejected.",
+              "qtype": "gist",
+              "trap": "partly-true"
+            },
+            {
+              "id": "L-s2-p2-q2",
+              "stem": "Why does Marcus decide against the Italian restaurant?",
+              "options": [
+                "They could not spend enough to meet its requirement.",
+                "Its private room was already reserved that day.",
+                "Their supervisor does not enjoy Italian food.",
+                "It does not have enough seats for the group."
+              ],
+              "answer": 0,
+              "explain": "\"There's a six-hundred-dollar minimum... we'd never get close.\" The room is in fact \"free that Friday\", Bev \"always raves about their gnocchi\", and the shortage of seats belongs to the pho place (\"Fourteen seats inside\").",
+              "qtype": "reason",
+              "trap": "attribute-swap"
+            },
+            {
+              "id": "L-s2-p2-q3",
+              "stem": "What has the deputy director offered?",
+              "options": [
+                "To cover the full cost of the lunch",
+                "To phone the restaurant and book the patio",
+                "To buy a birdwatching gift for Bev",
+                "Some extra money, provided they show what they spent"
+              ],
+              "answer": 3,
+              "explain": "Anita says the social fund \"can chip in a hundred, as long as we hand in the receipts\". Covering the whole cost overstates the offer; Lena, not Anita, will call the restaurant.",
+              "qtype": "detail",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s2-p2-q4",
+              "stem": "What can be inferred about their co-workers?",
+              "options": [
+                "Most would rather have lunch in the boardroom.",
+                "Some felt the first contribution was already a lot.",
+                "Several of them refused to give any money.",
+                "Many of them have pho with Bev on Thursdays."
+              ],
+              "answer": 1,
+              "explain": "Two clues: Tarek gave Lena \"the look\" when she asked for twenty, and Shauna paid in coins \"like she was making a point\". Refusing to pay is too strong, since seventeen people each gave twenty; Bev, not the co-workers, goes for pho on Thursdays.",
+              "qtype": "inference",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s2-p2-q5",
+              "stem": "What will the woman do next?",
+              "options": [
+                "Email the deputy director to confirm the money",
+                "Collect another five dollars from each person",
+                "Phone the restaurant to reserve outdoor seating",
+                "Order sandwich platters for the boardroom"
+              ],
+              "answer": 2,
+              "explain": "Lena says, \"I'll call the restaurant this afternoon and lock in the patio.\" Emailing Anita is the task she gives to Marcus.",
+              "qtype": "prediction",
+              "trap": "wrong-speaker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s2-p3",
+      "set": "s2",
+      "part": 3,
+      "tier": 2,
+      "title": "Choosing Mulch at the Garden Centre",
+      "context": "A customer, Hamid, asks an employee at a garden centre, Corinne, for advice about products for his yard.",
+      "speakers": [
+        {
+          "id": "M",
+          "name": "Hamid",
+          "gender": "m"
+        },
+        {
+          "id": "W",
+          "name": "Corinne",
+          "gender": "f"
+        }
+      ],
+      "sections": [
+        {
+          "turns": [
+            {
+              "s": "W",
+              "text": "Hi there, finding everything okay?"
+            },
+            {
+              "s": "M",
+              "text": "Sort of. I'm staring at all these bags and I honestly don't know where to start. I've got two areas to cover. There's a flower bed out front that slopes down toward the driveway. Every time it rains, half the mulch ends up on the asphalt. And in the back there's a vegetable garden the kids help with."
+            },
+            {
+              "s": "W",
+              "text": "Okay, two pretty different jobs, so you might want two different products. Let me walk you through the main ones. This first one's shredded cedar. Eight dollars a bag, the cheapest we carry, and it breaks down slowly, so you'll get two, maybe three seasons out of it. People love the smell. The catch is it starts off this nice reddish colour and goes silvery-grey after a summer in the sun."
+            },
+            {
+              "s": "M",
+              "text": "Hm, the red might actually look good with our brick."
+            },
+            {
+              "s": "W",
+              "text": "It would, for a while. Next to it is leaf compost, eleven dollars. It's basically rotted leaves, so as it breaks down it actually feeds your soil. That's why I'd use it in a vegetable bed. But it disappears fast. You'd be adding a fresh layer every spring."
+            },
+            {
+              "s": "M",
+              "text": "And these big chunks?"
+            },
+            {
+              "s": "W",
+              "text": "Pine bark nuggets, ten a bag. For your slope, that's what I'd go with. The pieces are heavy enough that rain won't carry them off. The downside is there are gaps between them, so weeds poke through more than with the shredded stuff. Some people put landscape fabric underneath."
+            },
+            {
+              "s": "M",
+              "text": "And the rubber one? Fifteen dollars, but if it never breaks down, isn't that the best deal in the long run?"
+            },
+            {
+              "s": "W",
+              "text": "That's what the bag wants you to think. It's recycled tires. It's great under a swing set, but on a sunny day it gets really hot, and honestly, I wouldn't put it anywhere near food you're going to eat. For gardens, I just don't recommend it."
+            },
+            {
+              "s": "M",
+              "text": "Okay, so nuggets out front and compost in the back. Do you deliver?"
+            },
+            {
+              "s": "W",
+              "text": "We do, free on orders over a hundred and fifty. And our bulk sale starts Saturday, twenty percent off."
+            },
+            {
+              "s": "M",
+              "text": "Right. Then I'd better go home and measure both beds properly tonight before I figure out how many bags. I'll phone the order in after that."
+            },
+            {
+              "s": "W",
+              "text": "Sounds like a plan."
+            }
+          ],
+          "questions": [
+            {
+              "id": "L-s2-p3-q1",
+              "stem": "What does the man want help with?",
+              "options": [
+                "Repairing a driveway damaged by heavy rain",
+                "Picking ground covers for two separate parts of his yard",
+                "Finding a safe surface for a children's play area",
+                "Choosing new plants for a sloping flower bed"
+              ],
+              "answer": 1,
+              "explain": "\"I've got two areas to cover\": a sloping front bed and a vegetable garden. The swing set is the employee's example for rubber mulch, and the rain only washes mulch onto the driveway; he never says it is damaged.",
+              "qtype": "purpose",
+              "trap": "echo"
+            },
+            {
+              "id": "L-s2-p3-q2",
+              "stem": "Which product does the woman say improves the soil?",
+              "options": [
+                "The shredded cedar",
+                "The pine bark nuggets",
+                "The rubber mulch",
+                "The leaf compost"
+              ],
+              "answer": 3,
+              "explain": "Of the leaf compost she says \"as it breaks down it actually feeds your soil\". Cedar also \"breaks down slowly\", which makes it tempting, but she says nothing about it feeding the soil.",
+              "qtype": "detail",
+              "trap": "attribute-swap"
+            },
+            {
+              "id": "L-s2-p3-q3",
+              "stem": "What does the woman say about the shredded cedar?",
+              "options": [
+                "Its colour changes after some time outdoors.",
+                "It is the most expensive of the four products.",
+                "It stays in place well on a slope.",
+                "It needs a fresh layer every year."
+              ],
+              "answer": 0,
+              "explain": "It \"starts off this nice reddish colour and goes silvery-grey after a summer in the sun\". The other options belong to other products: rubber is the dearest, pine nuggets suit the slope, and compost must be topped up \"every spring\".",
+              "qtype": "detail",
+              "trap": "attribute-swap"
+            },
+            {
+              "id": "L-s2-p3-q4",
+              "stem": "Why does the woman recommend pine bark nuggets for the front bed?",
+              "options": [
+                "They keep weeds out better than the other products.",
+                "Their colour would go well with the man's brick house.",
+                "Rain is unlikely to move the pieces down the slope.",
+                "They are the cheapest product in the store."
+              ],
+              "answer": 2,
+              "explain": "\"The pieces are heavy enough that rain won't carry them off.\" Weeds actually \"poke through more\" with the nuggets, and the brick colour and the low price both belong to the cedar.",
+              "qtype": "reason",
+              "trap": "attribute-swap"
+            },
+            {
+              "id": "L-s2-p3-q5",
+              "stem": "What is the woman's opinion of rubber mulch?",
+              "options": [
+                "It offers the best value over many years.",
+                "It is better suited to play areas than to gardens.",
+                "It should be taken off the store's shelves.",
+                "It works well when laid over landscape fabric."
+              ],
+              "answer": 1,
+              "explain": "She says it is \"great under a swing set\" but \"for gardens, I just don't recommend it\". \"Best value\" is the man's idea, which she rejects (\"That's what the bag wants you to think\"); removing it from sale goes further than anything she says.",
+              "qtype": "attitude",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s2-p3-q6",
+              "stem": "What will the man probably do next?",
+              "options": [
+                "Buy pine bark nuggets before he leaves the store",
+                "Come back on Saturday to shop in person",
+                "Lay landscape fabric under his vegetables",
+                "Work out the size of the areas he needs to cover"
+              ],
+              "answer": 3,
+              "explain": "\"I'd better go home and measure both beds properly tonight before I figure out how many bags.\" He plans to phone the order in, so coming back in person on sale day is not what he says.",
+              "qtype": "prediction",
+              "trap": "partly-true"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s2-p4",
+      "set": "s2",
+      "part": 4,
+      "tier": 2,
+      "title": "Fog Strands a Wedding Party",
+      "context": "You will hear a local news report.",
+      "speakers": [
+        {
+          "id": "N",
+          "name": "Newsreader",
+          "gender": "f"
+        }
+      ],
+      "sections": [
+        {
+          "turns": [
+            {
+              "s": "N",
+              "text": "Fog doesn't usually make the evening news, but on Saturday it rewrote one couple's wedding day. Thick fog rolled into Marten Bay early Saturday morning, and by eight a.m. visibility on the water had dropped well below the five-hundred-metre minimum the Arden Island ferry needs to sail. Every crossing that day was cancelled, the first full-day cancellation on the route in six years."
+            },
+            {
+              "s": "N",
+              "text": "That left Tessa Moreau, her fiancé Jordan Lake and thirty-two guests stuck at the mainland terminal, while the inn, the flowers and the officiant waited on the island. \"We had about ten minutes of panic,\" Moreau said. \"Then we just decided: we're getting married today, wherever we are.\" The couple exchanged vows in the terminal waiting room, with the officiant joining by video call on a borrowed tablet, and the terminal café supplying a sheet cake."
+            },
+            {
+              "s": "N",
+              "text": "Ferry corporation spokesperson Dana Whitcombe said staff hated making the call, but added that the visibility rule exists for good reason and won't be relaxed for anyone. The ship's radar was working perfectly, she noted, and the water was calm, but neither makes fog any safer."
+            },
+            {
+              "s": "N",
+              "text": "The newlyweds now plan to hold their reception at the island inn next month, and the ferry corporation has offered every guest free passage to attend."
+            }
+          ],
+          "questions": [
+            {
+              "id": "L-s2-p4-q1",
+              "stem": "The news item is mainly about",
+              "options": [
+                "a ferry operator's new rules for sailing in fog",
+                "a couple who adapted their wedding after a cancellation",
+                "an island inn that lost a large booking",
+                "the worst fog the coast has seen in many years"
+              ],
+              "answer": 1,
+              "explain": "Most of the report follows Moreau and Lake marrying at the terminal after the crossings were cancelled. The rule is not new (\"exists for good reason\"), and \"six years\" refers to the last full-day cancellation, not to the worst fog ever seen.",
+              "qtype": "gist",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s2-p4-q2",
+              "stem": "The ferry did not sail because",
+              "options": [
+                "the water was too rough to cross safely",
+                "a new safety rule had just come into force",
+                "it was impossible to see the required distance",
+                "its radar equipment had stopped working"
+              ],
+              "answer": 2,
+              "explain": "\"Visibility on the water had dropped well below the five-hundred-metre minimum.\" The spokesperson says the radar \"was working perfectly\" and the water \"was calm\", so those options are the opposite of what was reported.",
+              "qtype": "reason",
+              "trap": "opposite"
+            },
+            {
+              "id": "L-s2-p4-q3",
+              "stem": "The couple's reception",
+              "options": [
+                "will take place on the island at a later date",
+                "was held in the terminal café that afternoon",
+                "has been cancelled because of the extra cost",
+                "was shown to the guests by video call"
+              ],
+              "answer": 0,
+              "explain": "\"The newlyweds now plan to hold their reception at the island inn next month.\" The café only supplied a cake, and the video call was how the officiant took part in the ceremony.",
+              "qtype": "detail",
+              "trap": "merged"
+            },
+            {
+              "id": "L-s2-p4-q4",
+              "stem": "Dana Whitcombe's comments suggest that she is",
+              "options": [
+                "embarrassed that the crossings were cancelled",
+                "prepared to review the visibility rule",
+                "unconcerned about the couple's situation",
+                "sympathetic but unwilling to make exceptions"
+              ],
+              "answer": 3,
+              "explain": "Two clues: staff \"hated making the call\" (sympathy), and the rule \"won't be relaxed for anyone\" (firmness). Being ready to review the rule is the opposite of the second clue.",
+              "qtype": "inference",
+              "trap": "opposite"
+            },
+            {
+              "id": "L-s2-p4-q5",
+              "stem": "The news item ends with",
+              "options": [
+                "an offer made to the wedding guests",
+                "a warning to other travellers about fog",
+                "the bride's reaction to the cancellation",
+                "an explanation of the visibility rule"
+              ],
+              "answer": 0,
+              "explain": "The last sentence: the corporation \"has offered every guest free passage\". The bride's reaction and the visibility rule both appear, but earlier in the report.",
+              "qtype": "function",
+              "trap": "partly-true"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s2-p5",
+      "set": "s2",
+      "part": 5,
+      "tier": 2,
+      "title": "Hockey Fees or Fundraising?",
+      "context": "Three members of a minor-hockey parents' committee, Sandra, Kevin and Raj, are meeting in the arena lobby to discuss next season's budget.",
+      "speakers": [
+        {
+          "id": "S",
+          "name": "Sandra",
+          "gender": "f",
+          "emoji": "👩",
+          "tag": "the woman in the red team jacket (centre)"
+        },
+        {
+          "id": "K",
+          "name": "Kevin",
+          "gender": "m",
+          "emoji": "👨",
+          "tag": "the man in the grey hoodie (left)"
+        },
+        {
+          "id": "R",
+          "name": "Raj",
+          "gender": "m",
+          "emoji": "🧔",
+          "tag": "the bearded man in the ball cap (right)"
+        }
+      ],
+      "sections": [
+        {
+          "turns": [
+            {
+              "s": "S",
+              "text": "Okay, I'll just say it, and nobody's going to like it. Ice rental went up twelve percent this year. If we don't raise registration by forty dollars a player, we're in the red by January."
+            },
+            {
+              "s": "K",
+              "text": "Forty? Sandra, come on. You know how many families are already stretching to cover skates and gas for away games..."
+            },
+            {
+              "s": "S",
+              "text": "I know, I know, but the numbers are the numbers."
+            },
+            {
+              "s": "K",
+              "text": "...and some of those kids just won't come back. I'd rather we fundraise. Bottle drive in the fall, fifty-fifty draws at home games..."
+            },
+            {
+              "s": "S",
+              "text": "A bottle drive? Kevin, at ten cents a bottle we'd need, what, forty thousand bottles?"
+            },
+            {
+              "s": "K",
+              "text": "We've got two hundred families, Sandra. Everybody's got a garage full of empties. It adds up!"
+            },
+            {
+              "s": "R",
+              "text": "Can I jump in? I'm with Kevin that forty's steep. But fundraising isn't free either. Every time we do it, it's the same six parents running everything. Denise ran the raffle for three years by herself, and she quit the committee over it."
+            },
+            {
+              "s": "K",
+              "text": "That's not fair, people help..."
+            },
+            {
+              "s": "R",
+              "text": "Some do, sure. Most buy a ticket, grab a coffee and go home. Look, what if we meet in the middle? Twenty dollars more per player, and one big fundraiser instead of five little ones."
+            },
+            {
+              "s": "S",
+              "text": "Twenty only covers half the gap, Raj. Half."
+            },
+            {
+              "s": "R",
+              "text": "Right, so the fundraiser covers the other half. And we keep the sibling rate where it is, no increase at all for second kids. Families with two or three players are the ones getting hammered."
+            },
+            {
+              "s": "S",
+              "text": "Hmm. Okay. I could live with that, I suppose, if, and it's a big if, we can trim the ice bill. The arena has early-morning weekend slots that are cheaper. Nobody likes six a.m. practices, but..."
+            },
+            {
+              "s": "K",
+              "text": "The under-nine kids are up at five anyway, honestly. Mine's been up since four-thirty every Saturday since she was born."
+            },
+            {
+              "s": "R",
+              "text": "Ha. True."
+            },
+            {
+              "s": "K",
+              "text": "Okay. One fundraiser. But I want it to be the bottle drive. Everyone's got bottles, nobody has to sell anything."
+            },
+            {
+              "s": "S",
+              "text": "Fine, if you're running it."
+            },
+            {
+              "s": "K",
+              "text": "I'll run it. I'll need bodies, though."
+            },
+            {
+              "s": "R",
+              "text": "I'll get you bodies. I'll lean on the under-thirteen parents."
+            },
+            {
+              "s": "S",
+              "text": "And I'll call the arena about the early slots tomorrow. Before I get my hopes up."
+            },
+            {
+              "s": "K",
+              "text": "Look, whatever we decide, nobody misses a season because of money. Not one kid. That's the line for me."
+            },
+            {
+              "s": "S",
+              "text": "Nobody wants that, Kevin."
+            },
+            {
+              "s": "R",
+              "text": "Agreed. A hundred percent."
+            },
+            {
+              "s": "K",
+              "text": "Oh, and what about the jerseys, though? Half of them are literally falling apart at the seams. Somebody said the hardware store on Main might sponsor a set."
+            },
+            {
+              "s": "S",
+              "text": "Let's not open that tonight. Put it on the agenda for next month."
+            },
+            {
+              "s": "R",
+              "text": "Yeah, I'm fried. Next meeting."
+            }
+          ],
+          "questions": [
+            {
+              "id": "L-s2-p5-q1",
+              "stem": "What is the main topic of the discussion?",
+              "options": [
+                "How to pay for the association's rising costs",
+                "Whether to buy new jerseys for the teams",
+                "Why a former member left the committee",
+                "How to schedule early-morning practices"
+              ],
+              "answer": 0,
+              "explain": "Sandra opens with the twelve percent rise in ice rental, and the rest of the meeting weighs fees against fundraising. Jerseys, Denise's departure and early slots each come up only briefly.",
+              "qtype": "gist",
+              "trap": "partly-true"
+            },
+            {
+              "id": "L-s2-p5-q2",
+              "stem": "What does the man in the grey hoodie (left) believe?",
+              "options": [
+                "Fundraising always depends on the same few parents.",
+                "The association will run out of money by January.",
+                "A large fee increase could cause some players to drop out.",
+                "The association should never raise its fees."
+              ],
+              "answer": 2,
+              "explain": "Kevin (grey hoodie) says families are \"already stretching\" and \"some of those kids just won't come back\". The volunteer point is Raj's and the January deficit is Sandra's; \"never raise its fees\" is too strong, as Kevin accepts the $20 compromise.",
+              "qtype": "attribution",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s2-p5-q3",
+              "stem": "Why does the bearded man in the ball cap (right) doubt that fundraising alone is enough?",
+              "options": [
+                "Earlier raffles brought in very little money.",
+                "The work tends to fall on a small group of volunteers.",
+                "Families would not have enough bottles to collect.",
+                "Most parents refuse to buy tickets at all."
+              ],
+              "answer": 1,
+              "explain": "Raj: \"it's the same six parents running everything\", and Denise \"ran the raffle... by herself\". He never says the raffle earned little; the bottle count is Sandra's objection; and he says most parents do \"buy a ticket\", so \"refuse\" is the opposite.",
+              "qtype": "reason",
+              "trap": "added-cause"
+            },
+            {
+              "id": "L-s2-p5-q4",
+              "stem": "How does Sandra react when Kevin suggests a bottle drive?",
+              "options": [
+                "Hopeful",
+                "Puzzled",
+                "Hostile",
+                "Doubtful"
+              ],
+              "answer": 3,
+              "explain": "She works out that they would need \"forty thousand bottles\", showing she doubts it can raise enough. Later she accepts it (\"Fine, if you're running it\"), so \"hostile\" is too strong.",
+              "qtype": "attitude",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s2-p5-q5",
+              "stem": "What do all three speakers agree on?",
+              "options": [
+                "No child should have to quit because of the cost.",
+                "Registration fees should not go up at all.",
+                "Fundraising is fairer than raising fees.",
+                "The committee's volunteers are overworked."
+              ],
+              "answer": 0,
+              "explain": "Kevin: \"nobody misses a season because of money\"; Sandra: \"Nobody wants that\"; Raj: \"Agreed. A hundred percent.\" The overworked-volunteer view is Raj's alone, and Kevin disputes it (\"people help\").",
+              "qtype": "attribution",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s2-p5-q6",
+              "stem": "Under the plan they settle on, how much more will a family with two players pay in registration?",
+              "options": [
+                "Nothing",
+                "$20",
+                "$40",
+                "$80"
+              ],
+              "answer": 1,
+              "explain": "The compromise is \"Twenty dollars more per player\" with \"no increase at all for second kids\", so only the first child costs $20 more. $40 doubles the $20 and is also Sandra's first per-player figure; $80 is her figure for two children.",
+              "qtype": "computed",
+              "trap": "merged"
+            },
+            {
+              "id": "L-s2-p5-q7",
+              "stem": "What does the woman in the red team jacket (centre) agree to do?",
+              "options": [
+                "Organize the fall bottle drive",
+                "Recruit parents from an older team to help",
+                "Contact a local store about sponsorship",
+                "Ask the arena whether cheaper ice times are available"
+              ],
+              "answer": 3,
+              "explain": "Sandra (red jacket): \"I'll call the arena about the early slots tomorrow.\" Kevin will run the bottle drive, Raj will \"lean on the under-thirteen parents\", and the sponsor idea is put off.",
+              "qtype": "attribution",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s2-p5-q8",
+              "stem": "What issue is left for a later meeting?",
+              "options": [
+                "How much fees will rise for each player",
+                "Who will be in charge of the fundraiser",
+                "Whether a business might pay for new uniforms",
+                "Whether to keep the lower rate for siblings"
+              ],
+              "answer": 2,
+              "explain": "On the hardware store sponsoring jerseys, Sandra says, \"Put it on the agenda for next month.\" The fee rise, the sibling rate and who runs the fundraiser (Kevin) were all settled.",
+              "qtype": "detail",
+              "trap": "partly-true"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s2-p6",
+      "set": "s2",
+      "part": 6,
+      "tier": 2,
+      "title": "A Shorter Summer Break?",
+      "context": "You will hear a report about a proposal to change the school calendar in a Canadian province.",
+      "speakers": [
+        {
+          "id": "P",
+          "name": "Presenter",
+          "gender": "m"
+        }
+      ],
+      "sections": [
+        {
+          "turns": [
+            {
+              "s": "P",
+              "text": "Good evening. Tonight we look at a proposal that has parents, teachers and business owners talking: the province's plan to reshape the school calendar."
+            },
+            {
+              "s": "P",
+              "text": "Under a draft plan released this week by Education Minister Carla Fenwick, classes would begin in the third week of August instead of in September, after the Labour Day long weekend. In exchange, students would get a new one-week break in early November. The minister stresses that the total number of instructional days would not change; the year would simply be divided differently."
+            },
+            {
+              "s": "P",
+              "text": "Fenwick says the goal is to shrink what educators call the \"summer slide\", the skills, particularly in math and reading, that students lose over a long break. \"Ten weeks is a long time for a nine-year-old to go without practising fractions,\" she told reporters. She also argues that a November pause would give students and staff a chance to recharge during what she called \"the long grind between Thanksgiving and the winter holidays.\""
+            },
+            {
+              "s": "P",
+              "text": "Not everyone is convinced. Mark Oduya, president of the provincial teachers' federation, says his members aren't opposed to the idea in principle, and he's quick to add that this isn't about protecting teachers' vacations. His concern is heat. Many older schools have no air conditioning, and he says classrooms in late August regularly climb above thirty degrees. \"Until every classroom can be kept at a safe temperature, we can't support an August start, pilot or no pilot,\" he said."
+            },
+            {
+              "s": "P",
+              "text": "For Lise Bergeron, executive director of the Northern Tourism Operators Association, the issue is staffing. Summer camps, lodges and campgrounds rely heavily on high school and university students, and August is often their busiest month. \"Take away the last two weeks of summer and some smaller operators may not make it,\" she warned. The minister has suggested a fall break could bring families to resorts in the quieter season, but Bergeron dismisses that, saying a single week in November won't replace August revenue."
+            },
+            {
+              "s": "P",
+              "text": "Parents, meanwhile, appear divided. Jenna Whitlock, a mother of three who organizes a parents' network in the province's east end, welcomes the November break; she says her kids are \"running on fumes\" by then. But she worries about who will look after children that week when most parents still have to work. She'd like school boards to offer low-cost day camps rather than leave families to scramble for childcare."
+            },
+            {
+              "s": "P",
+              "text": "So what happens next? The ministry has opened an online consultation that runs until the end of March. A final decision is expected in June, and if the plan goes ahead, it would be tested in two school boards before any province-wide change."
+            }
+          ],
+          "questions": [
+            {
+              "id": "L-s2-p6-q1",
+              "stem": "The report is mainly about",
+              "options": [
+                "a plan to add more days to the school year",
+                "a plan to spread students' holidays differently across the year",
+                "a dispute between teachers and the education minister",
+                "the effect of summer jobs on students' learning"
+              ],
+              "answer": 1,
+              "explain": "The report covers the plan to start in August and add a November break, with several groups' reactions. Adding days is the opposite of the minister's point that the total \"would not change\"; the teachers' objection is only one of four views.",
+              "qtype": "gist",
+              "trap": "opposite"
+            },
+            {
+              "id": "L-s2-p6-q2",
+              "stem": "If the proposal is adopted, the number of days students spend in class will",
+              "options": [
+                "remain the same as it is now",
+                "increase by about two weeks",
+                "decrease by one week",
+                "vary from one school board to another"
+              ],
+              "answer": 0,
+              "explain": "\"The total number of instructional days would not change.\" \"Increase\" misreads the earlier August start and \"decrease\" misreads the new November break; the two boards are only where the plan would be tested.",
+              "qtype": "detail",
+              "trap": "echo"
+            },
+            {
+              "id": "L-s2-p6-q3",
+              "stem": "Mark Oduya's main objection is that",
+              "options": [
+                "teachers would lose part of their summer holiday",
+                "students would fall behind in math and reading",
+                "the change should first be tested in a few boards",
+                "some classrooms would be uncomfortably hot in August"
+              ],
+              "answer": 3,
+              "explain": "\"His concern is heat... classrooms in late August regularly climb above thirty degrees.\" He says it \"isn't about protecting teachers' vacations\"; learning loss is the minister's argument; and he rejects testing as a fix (\"pilot or no pilot\").",
+              "qtype": "attribution",
+              "trap": "opposite"
+            },
+            {
+              "id": "L-s2-p6-q4",
+              "stem": "According to Lise Bergeron, shortening the summer would",
+              "options": [
+                "bring more families to resorts in the quieter season",
+                "force every summer camp in the province to close",
+                "put some smaller tourism businesses at risk",
+                "make it harder for parents to find childcare"
+              ],
+              "answer": 2,
+              "explain": "\"Some smaller operators may not make it.\" The off-season visitors are the minister's claim, which Bergeron dismisses; \"every summer camp\" is too strong; childcare is Whitlock's worry.",
+              "qtype": "attribution",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s2-p6-q5",
+              "stem": "Jenna Whitlock's view of the proposal is best described as",
+              "options": [
+                "in favour of the November pause but worried about supervising children",
+                "fully in favour, since her children are exhausted by the fall",
+                "opposed, because day camps would cost families too much",
+                "undecided until the public consultation is finished"
+              ],
+              "answer": 0,
+              "explain": "She \"welcomes the November break\" but \"worries about who will look after children that week\". \"Fully in favour\" ignores that worry, and she asks for \"low-cost day camps\" as a solution, not a reason to oppose the plan.",
+              "qtype": "attitude",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s2-p6-q6",
+              "stem": "Which of the following would most likely persuade Mark Oduya to accept an August start?",
+              "options": [
+                "Testing the new calendar in two school boards first",
+                "Offering low-cost day camps during the fall break",
+                "Paying to cool older school buildings beforehand",
+                "Extending the public consultation period"
+              ],
+              "answer": 2,
+              "explain": "He says he cannot support an August start \"until every classroom can be kept at a safe temperature\", so cooling older schools meets his condition. A trial in two boards is ruled out by \"pilot or no pilot\", and day camps are Whitlock's request, which does nothing about heat.",
+              "qtype": "extrapolation",
+              "trap": "rejected"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

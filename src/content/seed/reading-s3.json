@@ -1,0 +1,408 @@
+{
+  "reading": [
+    {
+      "id": "R-s3-p1",
+      "set": "s3",
+      "part": 1,
+      "title": "A Year at the Bakery",
+      "tier": 3,
+      "passage": "Hi Amara,\n\nI know I've been hopeless at keeping in touch, so consider this my long-overdue confession. It's been exactly a year since Teodor and I opened Rye & Shine on Agricola Street, and I can finally sit still long enough to tell you how it really went.\n\nThe first winter nearly finished us. Our oven, which we'd bought second-hand from a restaurant in Truro to save money, broke down twice in December, our busiest month, and the repairman had to order parts from Montreal. We ended up baking in a church kitchen in Dartmouth at four in the morning and driving the trays across the bridge before opening. I don't think I slept more than five hours a night until February.\n\nThen there was the money. Butter went up nearly thirty percent over the year, and I was too stubborn to raise our prices until October because I was terrified of losing our regulars. Teodor kept saying that customers would notice the quality slipping long before they'd notice an extra fifty cents on a croissant. He was right, of course, and I've had to admit it more than once.\n\nThat said, the good parts have been really good. The café two doors down started ordering our sourdough in the spring, and in August a food writer from the Harbour Weekly included our cardamom buns in a list of the city's best pastries. We had a line-up out the door for a month. Teodor has also finally hired a second baker, Wren, which means one of us can take a day off now and then.\n\nWhich brings me to my favour. We're thinking of adding a small lunch menu in the new year, and you've run a kitchen for longer than anyone I know. Would you be willing to come out for a few days in late January, watch how we work, and tell us honestly whether we're ready? We'll cover your flight from Winnipeg, and you can have the spare room. It's tiny, but it smells permanently of cinnamon.\n\nLove,\nDelphine",
+      "questions": [
+        {
+          "id": "R-s3-p1-q1",
+          "stem": "Delphine's main reason for writing is to",
+          "options": ["apologize for having been out of touch for so long.", "invite Amara to celebrate the bakery's first anniversary.", "persuade Amara to invest in a new lunch menu.", "get an expert's frank opinion before the bakery expands."],
+          "answer": 3,
+          "explain": "The email builds to 'Which brings me to my favour... tell us honestly whether we're ready' for the lunch menu. The apology in paragraph 1 is real but only an opening; the anniversary is mentioned, not celebrated, and no investment is asked for.",
+          "qtype": "purpose",
+          "trap": "partly-true"
+        },
+        {
+          "id": "R-s3-p1-q2",
+          "stem": "In December, much of the bakery's baking was",
+          "options": ["done in a borrowed kitchen and driven to the shop.", "done in an oven bought from a restaurant in Truro.", "handled by Wren while the oven was being repaired.", "sent to the café two doors down to be sold."],
+          "answer": 0,
+          "explain": "'We ended up baking in a church kitchen in Dartmouth... and driving the trays across the bridge before opening.' The Truro oven is the one that broke down; Wren was hired later in the year.",
+          "qtype": "detail",
+          "trap": "echo"
+        },
+        {
+          "id": "R-s3-p1-q3",
+          "stem": "Delphine admits that she",
+          "options": ["should have hired Wren before the busy season.", "paid too much for a second-hand oven.", "misjudged what her customers would object to most.", "was wrong to lower the quality of her ingredients."],
+          "answer": 2,
+          "explain": "Two steps: Teodor said customers 'would notice the quality slipping long before they'd notice an extra fifty cents', and 'He was right... I've had to admit it'. So she was wrong about what customers mind. She never says she actually lowered quality; that was Teodor's warning, so the last option overstates the text.",
+          "qtype": "inference",
+          "trap": "too-strong"
+        },
+        {
+          "id": "R-s3-p1-q4",
+          "stem": "Amara is most likely",
+          "options": ["a food writer who once reviewed the bakery.", "an experienced cook who lives far from Halifax.", "the restaurant owner who sold them their oven.", "a baker who used to work in Dartmouth."],
+          "answer": 1,
+          "explain": "Two clues: 'you've run a kitchen for longer than anyone I know' and 'We'll cover your flight from Winnipeg'. The food writer is a different person from the Harbour Weekly, and the oven came from a restaurant in Truro, which is not linked to Amara.",
+          "qtype": "inference",
+          "trap": "attribute-swap"
+        },
+        {
+          "id": "R-s3-p1-q5",
+          "stem": "The food writer's list",
+          "options": ["led the café nearby to start ordering their sourdough.", "praised the bakery's sourdough above everything else.", "named Rye & Shine the best bakery in the city.", "brought the bakery weeks of unusually heavy demand."],
+          "answer": 3,
+          "explain": "'We had a line-up out the door for a month.' The café began ordering 'in the spring', before the August list; the list featured the cardamom buns, and including them among the 'best pastries' is not naming the whole bakery the best.",
+          "qtype": "paraphrase",
+          "trap": "too-strong"
+        },
+        {
+          "id": "R-s3-p1-q6",
+          "stem": "Delphine offers Amara",
+          "options": ["a role running the new lunch menu.", "her airfare and a place to stay.", "a tour of the church kitchen in Dartmouth.", "a flight to Halifax in time for New Year's."],
+          "answer": 1,
+          "explain": "'We'll cover your flight from Winnipeg, and you can have the spare room.' The visit is for 'late January', not New Year's, and Amara is asked to assess the menu plan, not run it.",
+          "qtype": "detail",
+          "trap": "partly-true"
+        }
+      ],
+      "cloze": {
+        "intro": "Here is Amara's reply to Delphine's email.",
+        "text": "Dear Delphine,\n\nWhat a year! I laughed out loud at the picture of you two racing across the bridge before dawn with {{1}}. I'm so sorry about the oven, though; {{2}}. And Teodor's point about the croissants is one I learned the hard way too: {{3}}.\n\nAs for your favour, I'd be honoured. The only problem is timing. Our restaurant does its annual deep clean the last week of January, so {{4}}. Would the first week of February work instead? One condition, though: {{5}}. I'd rather be useful than polite.\n\nHugs to Teodor, and save me a cardamom bun.\n\nAmara",
+        "blanks": [
+          {
+            "id": "R-s3-p1-b1",
+            "stem": "",
+            "options": ["a fresh order of sourdough for the café next door", "Wren holding everything steady in the back seat", "a car full of bread from a borrowed kitchen", "the replacement oven parts from Montreal"],
+            "answer": 2,
+            "explain": "The bridge trip was 'driving the trays across the bridge' from the church kitchen. The café order began in spring and Wren was hired later, so neither fits the winter trips; the parts came to the repairman.",
+            "qtype": "paraphrase",
+            "trap": "merged"
+          },
+          {
+            "id": "R-s3-p1-b2",
+            "stem": "",
+            "options": ["two breakdowns in your busiest month must have been brutal", "at least it was brand new, so the warranty covered it", "it's lucky it only gave out the one time", "I'd never have bought one from Montreal either"],
+            "answer": 0,
+            "explain": "The oven 'broke down twice in December, our busiest month'. It was second-hand (not new), it failed twice (not once), and it came from Truro; only the parts came from Montreal.",
+            "qtype": "detail",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s3-p1-b3",
+            "stem": "",
+            "options": ["customers always leave when prices go up, however small the rise", "butter is the one ingredient worth cutting back on", "fifty cents is far too much to add to a croissant", "people forgive a higher price far sooner than a drop in quality"],
+            "answer": 3,
+            "explain": "Teodor's point was that customers 'would notice the quality slipping long before they'd notice an extra fifty cents'. The first option is Delphine's old fear, stated in its strongest form, which Teodor proved wrong.",
+            "qtype": "paraphrase",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s3-p1-b4",
+            "stem": "",
+            "options": ["that would be the perfect week for me to visit", "I can't get away until it's finished", "you could come to Winnipeg to help instead", "I'll need you to book me a hotel room"],
+            "answer": 1,
+            "explain": "The deep clean clashes with Delphine's 'late January' request, and the next sentence proposes 'the first week of February... instead', so Amara is unavailable until it is over. A hotel contradicts the offered spare room.",
+            "qtype": "inference",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s3-p1-b5",
+            "stem": "",
+            "options": ["you'll have to raise your prices before I arrive", "you'll need to close the bakery while I'm there", "you have to let me be blunt about what I see", "you must let me run your kitchen for the whole week"],
+            "answer": 2,
+            "explain": "The next sentence, 'I'd rather be useful than polite', and Delphine's request to 'tell us honestly' both point to frankness. Closing the bakery would defeat the purpose of watching 'how we work'; running the kitchen goes far beyond the request.",
+            "qtype": "inference",
+            "trap": "too-strong"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R-s3-p2",
+      "set": "s3",
+      "part": 2,
+      "title": "Choosing a Home Bundle",
+      "tier": 3,
+      "passage": "",
+      "diagram": {
+        "title": "Lakeshore Connect: Home Internet + TV Bundles",
+        "header": "Prices are monthly for the first 12 months. Taxes extra.",
+        "columns": ["Bundle", "Monthly price", "Download speed", "TV", "Contract", "Extras"],
+        "rows": [
+          ["Basic Stream", "$65", "150 Mbps", "Streaming app, 40 channels", "None", "Modem rental $10/month"],
+          ["Family Plus", "$95", "500 Mbps", "120 channels + 1 set-top box", "2 years", "Free installation"],
+          ["Fibre Max", "$110", "1 Gbps", "Streaming app, 75 channels", "1 year", "Modem included; free sports pack for 3 months"],
+          ["Flex Duo", "$85", "300 Mbps", "75 channels + 1 set-top box", "None", "Unlimited data"]
+        ],
+        "footer": "All bundles except Flex Duo include 1 TB of data per month; extra use is billed at $2 per 50 GB. Fibre Max is available only in buildings already wired for fibre; check your address before ordering. Cancelling a contract early costs $20 for each remaining month. Students with valid ID save $10 a month on Basic Stream and Flex Duo."
+      },
+      "questions": [
+        {
+          "id": "R-s3-p2-q1",
+          "stem": "Kenji and Sol are most likely",
+          "options": ["co-workers who are both moving to Calgary.", "a sales agent and a new customer.", "people who live together and share costs.", "a building manager and a tenant."],
+          "answer": 2,
+          "explain": "Sol left the chart 'on the fridge', the bill 'works out to under forty dollars each', and 'if I leave, you're not stuck'. Only Kenji might move to Calgary; the building manager is someone Kenji spoke to, not Sol.",
+          "qtype": "inference",
+          "trap": "merged"
+        },
+        {
+          "id": "R-s3-p2-q2",
+          "stem": "Kenji's main purpose in writing is to",
+          "options": ["make the case for one bundle and get a quick decision.", "ask Sol to compare the four bundles for him.", "explain that he has accepted a job in Calgary.", "complain about how much data Sol uses."],
+          "answer": 0,
+          "explain": "He rules out three bundles, argues for Flex Duo, and ends 'Let me know before Friday, the promo ends then.' He only 'might take' the Calgary job, so 'has accepted' is too strong; the data use is a supporting point, not a complaint.",
+          "qtype": "purpose",
+          "trap": "too-strong"
+        },
+        {
+          "id": "R-s3-p2-q3",
+          "stem": "The tone of Kenji's email is best described as",
+          "options": ["anxious and apologetic.", "sarcastic and dismissive.", "hesitant and confused.", "practical and persuasive."],
+          "answer": 3,
+          "explain": "He works through costs and conditions step by step ('That leaves...', 'which works out to under forty dollars each') and argues for one choice. Nothing suggests he is unsure of his reasoning, so 'hesitant and confused' does not fit.",
+          "qtype": "tone"
+        }
+      ],
+      "cloze": {
+        "intro": "Read the email Kenji sent to his roommate about the bundles.",
+        "text": "Hey Sol,\n\nI went through the bundle chart you left on the fridge. My vote isn't Fibre Max, even though it's the fastest, because {{1}}. Family Plus has way more channels than we'd ever watch, and since I might take that job in Calgary next fall, {{2}}.\n\nThat leaves Basic Stream and Flex Duo. Basic looks cheapest, but once you add {{3}}, the gap between them shrinks to ten dollars. And with your gaming downloads plus my video calls for work, we went over a terabyte twice last winter, so {{4}}.\n\nFlex Duo would come to $75 for us {{5}}, which works out to under forty dollars each. Plus there's no contract, so if I leave, you're not stuck with anything.\n\nLet me know before Friday. The promo ends then.\n\nKenji",
+        "blanks": [
+          {
+            "id": "R-s3-p2-b1",
+            "stem": "",
+            "options": ["it doesn't come with its own modem", "the building manager says we don't have the fibre hookup it requires", "it would lock us in for two full years", "it only offers a handful of TV channels"],
+            "answer": 1,
+            "explain": "Footer: 'Fibre Max is available only in buildings already wired for fibre.' Its modem is included, its contract is 1 year (2 years is Family Plus), and 75 channels is not a handful.",
+            "qtype": "lookup",
+            "trap": "attribute-swap"
+          },
+          {
+            "id": "R-s3-p2-b2",
+            "stem": "",
+            "options": ["the installation fee would be money down the drain", "the student discount wouldn't apply to it", "we'd have to give back two set-top boxes", "getting out of the contract early could cost us a lot"],
+            "answer": 3,
+            "explain": "Family Plus has a '2 years' contract, and the footer charges '$20 for each remaining month' to cancel early, which matters if Kenji leaves next fall. The student discount really does not apply to Family Plus, but it has nothing to do with moving to Calgary.",
+            "qtype": "lookup",
+            "trap": "partly-true"
+          },
+          {
+            "id": "R-s3-p2-b3",
+            "stem": "",
+            "options": ["the monthly modem rental", "the student discount", "the free sports pack", "the charges for extra data"],
+            "answer": 0,
+            "explain": "Basic is $65 against Flex Duo's $85, a $20 gap; the 'Modem rental $10/month' brings it to exactly ten dollars. The student discount cuts both bundles by $10, so it does not change the gap; the sports pack belongs to Fibre Max.",
+            "qtype": "computed",
+            "trap": "attribute-swap"
+          },
+          {
+            "id": "R-s3-p2-b4",
+            "stem": "",
+            "options": ["we'd need the full one-gigabit speed", "unlimited data isn't really worth paying for", "Basic's data limit could end up costing us extra", "we'd be charged two dollars for every extra terabyte"],
+            "answer": 2,
+            "explain": "Basic includes '1 TB of data per month; extra use is billed at $2 per 50 GB', so going over a terabyte would add charges. The fee is per 50 GB, not per terabyte, and nothing about data use requires gigabit speed.",
+            "qtype": "lookup",
+            "trap": "echo"
+          },
+          {
+            "id": "R-s3-p2-b5",
+            "stem": "",
+            "options": ["including free installation", "once my student discount comes off", "after the first-year promotion ends", "plus tax and the sports pack"],
+            "answer": 1,
+            "explain": "Flex Duo is $85; 'Students with valid ID save $10 a month on... Flex Duo', giving $75. Free installation belongs to Family Plus, and the header says the listed prices apply only to the first 12 months, so they would not drop after that.",
+            "qtype": "computed",
+            "trap": "attribute-swap"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R-s3-p3",
+      "set": "s3",
+      "part": 3,
+      "title": "Counting Fish Without Catching Them",
+      "tier": 3,
+      "passage": "A. Every fish sheds traces of itself into the water around it: skin cells, mucus, scales and waste. These fragments carry genetic material known as environmental DNA, or eDNA. To collect it, a researcher filters a few litres of lake water, and a laboratory then compares the captured fragments against reference libraries of known species. Because no nets or electric shocks are involved, the fish are neither handled nor stressed, and a single technician can sample dozens of sites in a day. In Canada, the method first drew wide attention as a way to check whether invasive species had reached new waterways.\n\nB. The technique is at its best when answering a yes-or-no question: is a particular species present? Working out how many fish live in a lake is much harder. The quantity of DNA in a sample depends not only on the size of a population but also on water temperature, currents and how recently the fish swam past, because the fragments break down within days in warm water but persist for weeks in cold. Some teams have found that DNA concentrations track the weight of fish caught in conventional surveys reasonably well; others have found almost no relationship, and researchers still disagree about why results vary so widely.\n\nC. A three-summer study in a group of boreal lakes in northwestern Ontario compared eDNA with traditional gillnet surveys. The water samples detected every species the nets caught, along with two small minnow species that had slipped through the nets' wide mesh. Yet they also signalled lake trout in a lake where none had been recorded for a decade. The team eventually traced the trout DNA to a stream flowing in from a neighbouring lake, and possibly to droppings from fish-eating birds. They now advise that any surprising detection be confirmed with a second sample before management decisions are made.\n\nD. Because collecting water requires little training, several First Nations and cottage associations now gather samples for university laboratories, extending monitoring to remote lakes that scientists rarely visit. Costs have also fallen: an analysis that cost roughly three hundred dollars a decade ago can now be done for under sixty. Even so, researchers caution that eDNA should complement nets rather than replace them. Only a fish in the hand can reveal its age, size and health, information that managers need to judge whether a population is thriving or merely surviving.",
+      "questions": [
+        {
+          "id": "R-s3-p3-q1",
+          "stem": "Some species went unrecorded because the equipment used to catch them was unsuitable.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 2,
+          "explain": "C: two minnow species 'had slipped through the nets' wide mesh'. D also discusses nets, but only their continuing value.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s3-p3-q2",
+          "stem": "The method is more reliable for confirming that a species is there than for estimating its numbers.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 1,
+          "explain": "B: 'at its best when answering a yes-or-no question... Working out how many fish live in a lake is much harder.' C shows detection working well but says nothing about counting.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s3-p3-q3",
+          "stem": "Community volunteers helped confirm that lake trout had returned to a lake in northwestern Ontario.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 4,
+          "explain": "E (merged). Volunteers appear only in D; the lake trout appear only in C, where the signal was traced to an inflowing stream or birds, not a return of the fish. No paragraph links the two.",
+          "qtype": "not-given",
+          "trap": "merged"
+        },
+        {
+          "id": "R-s3-p3-q4",
+          "stem": "Gathering samples does not require the animals to be disturbed.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 0,
+          "explain": "A: 'no nets or electric shocks are involved, the fish are neither handled nor stressed'. D's 'little training' is about the people collecting, not the fish.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s3-p3-q5",
+          "stem": "Older survey methods still supply information that eDNA cannot provide.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 3,
+          "explain": "D: 'Only a fish in the hand can reveal its age, size and health.' C compares eDNA with gillnets, but there eDNA found more, not less.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s3-p3-q6",
+          "stem": "Scientists now agree on why DNA quantities reflect population size so inconsistently.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 4,
+          "explain": "E (contradiction). B says the opposite: 'researchers still disagree about why results vary so widely.'",
+          "qtype": "not-given",
+          "trap": "opposite"
+        },
+        {
+          "id": "R-s3-p3-q7",
+          "stem": "A positive signal can come from material carried into a lake from elsewhere.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 2,
+          "explain": "C: the trout DNA was traced 'to a stream flowing in from a neighbouring lake'. B mentions currents affecting the quantity of DNA, but not DNA arriving from another body of water.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s3-p3-q8",
+          "stem": "Falling prices are mainly the result of automated laboratory equipment.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 4,
+          "explain": "E (plausible extension). D reports that costs fell from about $300 to under $60 but gives no cause; automation is never mentioned.",
+          "qtype": "not-given",
+          "trap": "added-cause"
+        },
+        {
+          "id": "R-s3-p3-q9",
+          "stem": "Genetic traces survive longer under some conditions than under others.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 1,
+          "explain": "B: fragments 'break down within days in warm water but persist for weeks in cold'. A describes what the traces are, not how long they last.",
+          "qtype": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "R-s3-p4",
+      "set": "s3",
+      "part": 4,
+      "title": "Should Libraries Stop Fining Late Returns?",
+      "tier": 3,
+      "passage": "Two years ago, the Riverbend Public Library quietly stopped charging late fines on children's books. Few patrons noticed. Now the library board is considering scrapping fines altogether, and the debate has proved livelier than anyone expected.\n\nChief librarian Odile Marchetti makes no secret of where she stands. Fines bring in about $48,000 a year, less than one percent of the library's budget, and collecting them eats up staff time. Worse, she says, they keep away the very people the library exists to serve. 'We had families who stopped coming because they owed six dollars and were embarrassed to walk in. A six-dollar fine was costing us a reader.' Since children's fines were dropped, she notes, returns of children's books have actually risen slightly, and youth library card registrations are up eighteen percent.\n\nCity councillor Raymond Szabo is not opposed in principle, but he is uneasy about the timing. Council has just postponed road repairs to balance its budget. 'Somebody pays for that $48,000,' he said. 'If it isn't the person who kept a book for three months, it's every taxpayer in Riverbend.' He has suggested replacing daily fines for adults with a single replacement fee, charged only when an item is sixty days overdue.\n\nEconomist Leila Osei-Bonsu, who studies how people respond to incentives, thinks fines are a weaker tool than they look. She points to research on daycares in which a fee for late pickups led more parents to arrive late, because they began treating the fee as a price rather than a penalty. 'A fine can turn a promise into a purchase,' she said. However, she cautions that evidence on libraries specifically is thin, and that the real risk is not lost revenue but lost books. The board, she argues, should track whether items stop coming back.\n\nEncouragingly, early figures from other Canadian library systems that have gone fine-free suggest that most materials are returned. Whether Riverbend's adult borrowers prove as reliable as its youngest ones should become clear after a one-year trial, which the board is expected to approve next month.",
+      "questions": [
+        {
+          "id": "R-s3-p4-q1",
+          "stem": "The article mainly discusses",
+          "options": ["a decision to stop lending books to children.", "a dispute over council's cuts to road repairs.", "a proposal to end overdue penalties and the reactions to it.", "research proving that fines make borrowers return items late."],
+          "answer": 2,
+          "explain": "Paragraph 1 sets up the board 'considering scrapping fines altogether', and paragraphs 2 to 4 give three people's reactions. The daycare research is about daycares, and Ms. Osei-Bonsu says library evidence 'is thin', so 'proving' is too strong.",
+          "qtype": "gist",
+          "trap": "too-strong"
+        },
+        {
+          "id": "R-s3-p4-q2",
+          "stem": "According to Ms. Marchetti, fines",
+          "options": ["make up a significant share of the library's income.", "lead borrowers to treat lateness as something they have paid for.", "should be kept in place for adult borrowers.", "can drive some people away from the library entirely."],
+          "answer": 3,
+          "explain": "'They keep away the very people the library exists to serve... families who stopped coming because they owed six dollars.' The 'paid for' idea is Ms. Osei-Bonsu's ('a promise into a purchase'), and Marchetti calls the revenue 'less than one percent'.",
+          "qtype": "attribution",
+          "trap": "wrong-speaker"
+        },
+        {
+          "id": "R-s3-p4-q3",
+          "stem": "Councillor Szabo's position is best described as",
+          "options": ["willing to drop daily fines if a narrower charge remains.", "firmly opposed to any change in how adults are charged.", "confident that the budget can absorb the lost revenue.", "in favour of charging parents again for children's books."],
+          "answer": 0,
+          "explain": "He is 'not opposed in principle' and suggests 'replacing daily fines for adults with a single replacement fee' at sixty days. 'Firmly opposed to any change' is too strong: his own proposal changes how adults are charged.",
+          "qtype": "attitude",
+          "trap": "too-strong"
+        },
+        {
+          "id": "R-s3-p4-q4",
+          "stem": "Applied to Councillor Szabo's proposal, Ms. Osei-Bonsu's argument suggests that a replacement fee",
+          "options": ["would recover most of the $48,000 the library now collects.", "might be seen by some borrowers as the price of keeping an item.", "would push adults to return books more promptly.", "would be unnecessary because most books come back anyway."],
+          "answer": 1,
+          "explain": "She says a charge can be treated 'as a price rather than a penalty' and 'can turn a promise into a purchase'; a fee charged in place of the book invites exactly that reading. Faster returns is the opposite of her daycare example; 'most materials are returned' is the writer's point about other systems, not her argument.",
+          "qtype": "extrapolation",
+          "trap": "opposite"
+        },
+        {
+          "id": "R-s3-p4-q5",
+          "stem": "The writer's attitude toward going fine-free appears to be",
+          "options": ["openly sceptical.", "strictly neutral.", "unreservedly enthusiastic.", "cautiously optimistic."],
+          "answer": 3,
+          "explain": "'Encouragingly, early figures... suggest that most materials are returned' shows a positive lean, while 'Whether... adult borrowers prove as reliable... should become clear after a one-year trial' holds back judgment. 'Unreservedly enthusiastic' ignores that hedge.",
+          "qtype": "tone",
+          "trap": "too-strong"
+        }
+      ],
+      "cloze": {
+        "intro": "Here is a reader's comment on the article.",
+        "text": "As someone who {{1}}, I find myself torn. Years ago I ran up eleven dollars in fines on my son's picture books and stayed away for nearly a year, exactly the kind of lost reader Ms. Marchetti describes. So I'm glad the children's fines are gone. {{2}}, Councillor Szabo has a point: that money doesn't appear out of thin air. I just doubt his sixty-day fee would {{3}}; anyone who ignores a book for two months is unlikely to rush back because of a bill. Frankly, it is the economist's warning that worries me most, namely that {{4}}. If the trial goes ahead, I hope the board publishes how many items go missing, so that {{5}}.",
+        "blanks": [
+          {
+            "id": "R-s3-p4-b1",
+            "stem": "",
+            "options": ["both borrows from the library and pays for it through taxes", "has always returned books on time", "works behind the desk at the Riverbend library", "sits on the library's board"],
+            "answer": 0,
+            "explain": "'Torn' needs two sides: the commenter is a borrower (her son's books) and later sympathizes with the taxpayer cost Szabo raises. She ran up fines, so 'always on time' is false, and nothing suggests she works for or governs the library.",
+            "qtype": "inference",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s3-p4-b2",
+            "stem": "",
+            "options": ["Therefore", "For instance", "That said", "In other words"],
+            "answer": 2,
+            "explain": "The sentence turns from welcoming the end of children's fines to granting a point on the other side, so a concessive connector is needed. 'Therefore' would wrongly make Szabo's point follow from her gladness.",
+            "qtype": "connector"
+          },
+          {
+            "id": "R-s3-p4-b3",
+            "stem": "",
+            "options": ["be too harsh on adult borrowers", "affect how children use the library", "cost the city more than it brings in", "actually bring many books back"],
+            "answer": 3,
+            "explain": "The reason that follows, 'anyone who ignores a book for two months is unlikely to rush back because of a bill', is about whether the fee gets items returned. Children are not covered by Szabo's adult fee.",
+            "qtype": "inference",
+            "trap": "partly-true"
+          },
+          {
+            "id": "R-s3-p4-b4",
+            "stem": "",
+            "options": ["collecting fines takes up too much staff time", "the bigger danger is books that never come back", "the city may have to delay more road repairs", "youth registrations could start to fall"],
+            "answer": 1,
+            "explain": "Ms. Osei-Bonsu says 'the real risk is not lost revenue but lost books'. Staff time is Ms. Marchetti's point and road repairs are Mr. Szabo's.",
+            "qtype": "attribution",
+            "trap": "wrong-speaker"
+          },
+          {
+            "id": "R-s3-p4-b5",
+            "stem": "",
+            "options": ["everyone can judge whether the experiment paid off", "fines for children could be brought back if needed", "the councillor can finally be proven wrong", "families who owe money no longer feel embarrassed"],
+            "answer": 0,
+            "explain": "Publishing losses would let the public assess the trial, fitting the commenter's balanced stance. 'Proven wrong' is too strong for someone who says Szabo 'has a point', and she is glad children's fines are gone.",
+            "qtype": "inference",
+            "trap": "too-strong"
+          }
+        ]
+      }
+    }
+  ]
+}

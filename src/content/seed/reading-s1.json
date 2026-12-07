@@ -1,0 +1,542 @@
+{
+  "reading": [
+    {
+      "id": "R-s1-p1",
+      "set": "s1",
+      "part": 1,
+      "title": "News from Winnipeg",
+      "tier": 1,
+      "passage": "Hi Arjun,\n\nSorry it's taken me so long to write! I meant to message you as soon as I arrived, but the last three weeks have been a blur. I started at the hospital the Monday after I landed, and I've already worked my first set of night shifts on the cardiac unit. The other nurses have been wonderful. One of them, Marisol, even lent me her spare parka when she saw I'd shown up with only my Vancouver rain jacket. Apparently that won't get me through January!\n\nThe apartment is another story. It's bright and only a ten-minute walk from work, but the landlord still hasn't fixed the heating in the bedroom, so for now I'm sleeping on the pull-out couch in the living room. He promises someone is coming on Friday. I'm not holding my breath.\n\nHonestly, the hardest part has been not knowing anyone outside work. I didn't expect to feel this lonely. Back home, I could text you or my sister and be having coffee twenty minutes later. Here, my evenings off are very quiet. I've signed up for a beginners' curling league, mostly to meet people, and our first game is next Tuesday. Wish me luck. I've never even watched curling on TV!\n\nWhich brings me to the real reason I'm writing. My schedule for next month just came out, and I have five days off in a row, from Wednesday the 20th to Sunday the 24th. Would you come and visit? You've always said you wanted to see The Forks and the human rights museum, and I'd love to show you around. Flights from Vancouver are cheaper midweek, so if you could arrive the day before my days off begin, I could pick you up at the airport on my way home from my last shift. By then I'm determined to be back in my own bed, so the couch will be all yours.\n\nSay hi to everyone at the bookstore for me. I miss our Saturday shifts more than I ever thought I would!\n\nLove,\nGrace",
+      "questions": [
+        {
+          "id": "R-s1-p1-q1",
+          "stem": "Grace's main reason for writing is to",
+          "options": [
+            "apologize for taking so long to get in touch",
+            "invite Arjun to come and stay with her",
+            "describe her new job at the hospital",
+            "ask for advice about dealing with her landlord"
+          ],
+          "answer": 1,
+          "explain": "Paragraph 4 begins \"Which brings me to the real reason I'm writing\" and asks \"Would you come and visit?\" The apology opens the email, but it is not the purpose of the message.",
+          "qtype": "purpose",
+          "trap": "partly-true"
+        },
+        {
+          "id": "R-s1-p1-q2",
+          "stem": "Marisol is a co-worker who",
+          "options": [
+            "offered Grace a place to stay",
+            "invited Grace to join a curling league",
+            "picked Grace up at the airport",
+            "lent Grace some warm clothing"
+          ],
+          "answer": 3,
+          "explain": "Marisol \"lent me her spare parka\" because Grace had only a rain jacket. Grace joined the curling league on her own, and the airport pick-up is what Grace offers to do for Arjun.",
+          "qtype": "detail",
+          "trap": "merged"
+        },
+        {
+          "id": "R-s1-p1-q3",
+          "stem": "At the moment, Grace sleeps",
+          "options": [
+            "in her living room",
+            "in her bedroom",
+            "at a co-worker's home",
+            "at her sister's place"
+          ],
+          "answer": 0,
+          "explain": "Because the bedroom heating is broken, she is \"sleeping on the pull-out couch in the living room.\" She plans to be back in her bedroom by the time of the visit, but not yet.",
+          "qtype": "detail",
+          "trap": "opposite"
+        },
+        {
+          "id": "R-s1-p1-q4",
+          "stem": "Grace feels lonely because",
+          "options": [
+            "her co-workers have not been welcoming",
+            "she works mostly at night",
+            "she has not yet met people outside her job",
+            "her sister rarely gets in touch"
+          ],
+          "answer": 2,
+          "explain": "She says \"the hardest part has been not knowing anyone outside work.\" She calls the other nurses \"wonderful\", and although she mentions night shifts, she never gives them as the reason for her loneliness.",
+          "qtype": "reason",
+          "trap": "added-cause"
+        },
+        {
+          "id": "R-s1-p1-q5",
+          "stem": "Grace and Arjun probably",
+          "options": [
+            "are brother and sister",
+            "used to work together",
+            "trained as nurses together",
+            "were neighbours in Vancouver"
+          ],
+          "answer": 1,
+          "explain": "Two clues: she asks him to say hi \"to everyone at the bookstore\" and misses \"our Saturday shifts.\" She mentions her sister separately (\"you or my sister\"), so Arjun is not her brother.",
+          "qtype": "inference",
+          "trap": "merged"
+        },
+        {
+          "id": "R-s1-p1-q6",
+          "stem": "Grace would like Arjun to arrive on",
+          "options": [
+            "Wednesday the 20th",
+            "Friday the 22nd",
+            "Sunday the 24th",
+            "Tuesday the 19th"
+          ],
+          "answer": 3,
+          "explain": "Her days off run from Wednesday the 20th, and she asks him to arrive \"the day before my days off begin\", which is Tuesday the 19th. Wednesday the 20th is the first day off itself.",
+          "qtype": "computed",
+          "trap": "echo"
+        }
+      ],
+      "cloze": {
+        "intro": "Here is Arjun's reply to Grace. Choose the best option for each blank.",
+        "text": "Hi Grace,\n\nIt was so good to hear from you! I'm sorry the first few weeks have been tough, and I hope the landlord has {{1}} by now.\n\nI'd love to visit, and my manager has already approved the time off. I'll look for a flight that lands {{2}}, like you suggested. I'm happy to take the couch, especially since {{3}}. Honestly, I'm most excited about {{4}}. You've heard me go on about it for years!\n\nGood luck with curling next week. I bet you'll {{5}} before the season is over. Everyone at the store says hi and misses you too.\n\nSee you soon,\nArjun",
+        "blanks": [
+          {
+            "id": "R-s1-p1-b1",
+            "stem": "",
+            "options": [
+              "finally sorted out the heat in your bedroom",
+              "lent you a warmer coat for the winter",
+              "found you a place closer to the hospital",
+              "moved your couch into the bedroom"
+            ],
+            "answer": 0,
+            "explain": "Grace's problem with the landlord is that he \"still hasn't fixed the heating in the bedroom.\" The coat came from Marisol, not the landlord, and the apartment is already a ten-minute walk from work.",
+            "qtype": "detail",
+            "trap": "wrong-speaker"
+          },
+          {
+            "id": "R-s1-p1-b2",
+            "stem": "",
+            "options": [
+              "on the first day of your time off",
+              "on the Friday the repair is booked",
+              "the day before your days off start",
+              "right after your first curling game"
+            ],
+            "answer": 2,
+            "explain": "Grace asked him to \"arrive the day before my days off begin\", and Arjun adds \"like you suggested.\" The first day off is one day too late.",
+            "qtype": "detail",
+            "trap": "echo"
+          },
+          {
+            "id": "R-s1-p1-b3",
+            "stem": "",
+            "options": [
+              "flights are cheaper in the middle of the week",
+              "Marisol has a spare parka I can borrow",
+              "I've never watched curling on TV either",
+              "you'll have your own room back by then"
+            ],
+            "answer": 3,
+            "explain": "Grace says she will be \"back in my own bed\" by then, so Arjun will not be taking her bed. The other options are facts from the email but do not explain why he is happy to take the couch.",
+            "qtype": "connector",
+            "trap": "echo"
+          },
+          {
+            "id": "R-s1-p1-b4",
+            "stem": "",
+            "options": [
+              "trying curling for the very first time",
+              "finally seeing The Forks and the museum",
+              "meeting the nurses on your unit",
+              "flying into Winnipeg in the middle of the week"
+            ],
+            "answer": 1,
+            "explain": "Grace writes, \"You've always said you wanted to see The Forks and the human rights museum,\" which matches \"you've heard me go on about it for years.\" Curling is Grace's new activity, not something Arjun has talked about for years.",
+            "qtype": "inference",
+            "trap": "wrong-speaker"
+          },
+          {
+            "id": "R-s1-p1-b5",
+            "stem": "",
+            "options": [
+              "have watched every game on TV",
+              "have given up on the league",
+              "have made plenty of new friends",
+              "have found a warmer apartment"
+            ],
+            "answer": 2,
+            "explain": "Grace joined the league \"mostly to meet people\", so a friend would wish her new friendships. Giving up on the league contradicts \"Good luck\", and watching on TV only echoes her joke.",
+            "qtype": "inference",
+            "trap": "echo"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R-s1-p2",
+      "set": "s1",
+      "part": 2,
+      "title": "A phone plan for Dad",
+      "tier": 1,
+      "passage": "",
+      "diagram": {
+        "title": "Northern Mobile: Monthly Plans",
+        "header": "No contract needed. Every plan includes unlimited calling and texting anywhere in Canada.",
+        "columns": ["Plan", "Price per month", "Data", "Calls outside Canada", "Extras"],
+        "rows": [
+          ["Basic Talk", "$25", "1 GB", "Not included", "Voicemail"],
+          ["Connect 10", "$40", "10 GB", "Not included", "Voicemail and call display; $200 off a new phone with a two-year term"],
+          ["Senior Saver", "$30", "3 GB", "200 minutes a month to 60 countries, including Portugal, India and the Philippines", "Voicemail and call display"],
+          ["Family Plus", "$55", "25 GB", "Unlimited calls to the U.S.", "Share your data with up to 3 other lines"]
+        ],
+        "footer": "Senior Saver is for customers aged 65 and over; valid photo ID must be shown or uploaded at sign-up. The $10 connection fee is waived on all orders placed online. Prices do not include tax."
+      },
+      "cloze": {
+        "intro": "Read the following email about the phone plans. Choose the best option for each blank.",
+        "text": "Hi Tomas,\n\nI went through the Northern Mobile plans you sent. Since Dad is giving up his landline, he'll need unlimited calling in Canada, but every plan has that, so it doesn't help us choose. What matters more is his Sunday call to Uncle Rui in Lisbon. Only {{1}} lets him call outside North America, so that seems like the obvious choice.\n\nThe Family Plus plan is tempting because we could {{2}}, but it costs more than twice as much as Basic Talk, and Dad would never use that much data. He mostly checks the weather and the hockey scores.\n\nOne thing to keep in mind: to get the Senior Saver price, Dad will have to {{3}}. Also, if we sign him up {{4}}, we won't pay the ten-dollar connection fee.\n\nCompared with Connect 10, Senior Saver would save him {{5}} a month. I'll call him tonight to explain. Could you come over on Saturday and help him set it up on your laptop?\n\nLena",
+        "blanks": [
+          {
+            "id": "R-s1-p2-b1",
+            "stem": "",
+            "options": ["Basic Talk", "Connect 10", "Senior Saver", "Family Plus"],
+            "answer": 2,
+            "explain": "Senior Saver is the only plan with minutes to other countries, including Portugal. Family Plus does include calls outside Canada, but only to the U.S., which is still in North America.",
+            "qtype": "lookup",
+            "trap": "partly-true"
+          },
+          {
+            "id": "R-s1-p2-b2",
+            "stem": "",
+            "options": [
+              "add him to a data plan the three of us share",
+              "get him $200 off the price of a new phone",
+              "avoid paying the ten-dollar connection fee",
+              "call Uncle Rui in Lisbon as often as he likes"
+            ],
+            "answer": 0,
+            "explain": "The Extras cell for Family Plus says you can \"share your data with up to 3 other lines.\" The phone discount belongs to Connect 10, and the fee is waived for any online order, so it is not a reason to prefer Family Plus.",
+            "qtype": "lookup",
+            "trap": "attribute-swap"
+          },
+          {
+            "id": "R-s1-p2-b3",
+            "stem": "",
+            "options": [
+              "sign up for a two-year term",
+              "share his data with other lines",
+              "provide valid photo ID",
+              "pay the connection fee in advance"
+            ],
+            "answer": 2,
+            "explain": "The footer says Senior Saver needs \"valid photo ID\" at sign-up to prove the customer is 65 or over. A two-year term is linked only to the Connect 10 phone discount.",
+            "qtype": "lookup",
+            "trap": "attribute-swap"
+          },
+          {
+            "id": "R-s1-p2-b4",
+            "stem": "",
+            "options": [
+              "in person at a store",
+              "online",
+              "for a two-year term",
+              "on a shared family plan"
+            ],
+            "answer": 1,
+            "explain": "The footer says the connection fee \"is waived on all orders placed online\", and Lena plans to set it up on Tomas's laptop. Signing up in a store is the opposite of what the footer rewards.",
+            "qtype": "lookup",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s1-p2-b5",
+            "stem": "",
+            "options": ["$5", "$10", "$15", "$25"],
+            "answer": 1,
+            "explain": "Connect 10 costs $40 and Senior Saver $30, a difference of $10. $5 is the gap between Senior Saver and Basic Talk, and $15 is the gap between Family Plus and Connect 10.",
+            "qtype": "computed",
+            "trap": "attribute-swap"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "R-s1-p2-q1",
+          "stem": "Lena wrote this email mainly to",
+          "options": [
+            "complain about Northern Mobile's prices",
+            "tell Tomas that their father has already switched plans",
+            "recommend a plan and ask her brother for help",
+            "ask Tomas to pay for a new phone for their father"
+          ],
+          "answer": 2,
+          "explain": "She explains why Senior Saver \"seems like the obvious choice\" and asks, \"Could you come over on Saturday and help him set it up?\" Nothing has been bought yet; she will call Dad \"tonight to explain.\"",
+          "qtype": "purpose",
+          "trap": "opposite"
+        },
+        {
+          "id": "R-s1-p2-q2",
+          "stem": "What can be inferred about the father?",
+          "options": [
+            "He uses his phone more for talking than for data.",
+            "He has never owned a cell phone before.",
+            "He calls Portugal every day of the week.",
+            "He would like a discount on a new phone."
+          ],
+          "answer": 0,
+          "explain": "Two clues: he \"would never use that much data\" because he only checks the weather and hockey scores, and his important need is a weekly call to Lisbon. He already checks scores, so he does have a phone, and the call is on Sundays, not daily.",
+          "qtype": "inference",
+          "trap": "too-strong"
+        },
+        {
+          "id": "R-s1-p2-q3",
+          "stem": "Lena's tone in the email is",
+          "options": [
+            "worried and impatient",
+            "excited and playful",
+            "annoyed and critical",
+            "practical and organized"
+          ],
+          "answer": 3,
+          "explain": "She works through the plans step by step, notes conditions (\"One thing to keep in mind\"), computes the saving and proposes next steps. She does not criticize anyone or show anxiety about time.",
+          "qtype": "tone"
+        }
+      ]
+    },
+    {
+      "id": "R-s1-p3",
+      "set": "s1",
+      "part": 3,
+      "title": "Coyotes in the city",
+      "tier": 1,
+      "passage": "A. Fifty years ago, few people living in a Canadian city would have expected to see a coyote trotting across a school field. Today, sightings are common in Toronto, Calgary, Edmonton and Vancouver, and the animals have even been spotted on downtown streets. Coyotes originally lived on the open prairies, but as wolves were hunted out of much of their range in the twentieth century, coyotes spread east and north into areas they had never occupied. Cities, with their parks, ravines and rail lines, turned out to be surprisingly good places to live.\n\nB. Researchers who have fitted urban coyotes with GPS collars have found that the animals change their behaviour to suit city life. Rural coyotes are often active during the day, but city coyotes do most of their travelling between midnight and dawn, when streets are quiet. They also rely on green corridors such as river valleys and power-line paths to move between neighbourhoods, sometimes covering more than fifteen kilometres in a single night. Despite this mobility, most city coyotes keep to a home territory of a few square kilometres, which a family group defends from outsiders.\n\nC. What urban coyotes eat has surprised many residents. Studies of droppings and stomach contents show that the bulk of their diet is still natural food: mice, voles, rabbits and, in summer, large amounts of fruit. Pet cats make up only a small share, although such losses are understandably upsetting for owners. The bigger problem is human food. Coyotes that find garbage, compost or pet food left outside, or that are fed deliberately, can lose their natural wariness of people. These animals are the ones most often involved in the rare cases of coyotes nipping at or chasing people.\n\nD. For this reason, most Canadian cities now focus on changing human behaviour rather than removing coyotes. Wildlife biologists point out that killing or relocating coyotes rarely works for long, because an empty territory is quickly taken over by new animals. Instead, residents are encouraged to secure their garbage, keep cats indoors and use \"hazing\" (shouting, waving their arms or making loud noises) to remind coyotes to keep their distance. Some cities also collect public reports of sightings on online maps. Researchers hope this information will help them learn which neighbourhoods coyotes prefer and why.",
+      "questions": [
+        {
+          "id": "R-s1-p3-q1",
+          "stem": "Coyotes expanded into new regions after a competing predator disappeared from much of its range.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 0,
+          "explain": "A: \"as wolves were hunted out of much of their range … coyotes spread east and north into areas they had never occupied.\"",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s1-p3-q2",
+          "stem": "Coyotes living in cities have changed when they are active in order to avoid busy times.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 1,
+          "explain": "B: city coyotes \"do most of their travelling between midnight and dawn, when streets are quiet,\" unlike rural coyotes that are active by day.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s1-p3-q3",
+          "stem": "Pet cats form a large part of the urban coyote's diet.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 4,
+          "explain": "E. Paragraph C says the opposite: \"Pet cats make up only a small share.\" The topic is in C, but the statement contradicts it, so it is not given.",
+          "qtype": "not-given",
+          "trap": "opposite"
+        },
+        {
+          "id": "R-s1-p3-q4",
+          "stem": "Most of what city coyotes eat still comes from wild animals and plants.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 2,
+          "explain": "C: \"the bulk of their diet is still natural food: mice, voles, rabbits and, in summer, large amounts of fruit.\"",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s1-p3-q5",
+          "stem": "Getting rid of the coyotes in an area usually brings only temporary results.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 3,
+          "explain": "D: killing or relocating coyotes \"rarely works for long, because an empty territory is quickly taken over by new animals.\"",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s1-p3-q6",
+          "stem": "Coyotes that live in cities have grown bigger than those in the countryside.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 4,
+          "explain": "E. Paragraph B compares rural and city coyotes, but only in when they are active and how they travel; their size is never mentioned. This is a plausible extension, not stated information.",
+          "qtype": "not-given"
+        },
+        {
+          "id": "R-s1-p3-q7",
+          "stem": "Related coyotes share an area and keep other coyotes out of it.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 1,
+          "explain": "B: city coyotes keep to \"a home territory of a few square kilometres, which a family group defends from outsiders.\" D mentions territories too, but only that empty ones are taken over.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s1-p3-q8",
+          "stem": "Coyotes that get food from humans are more likely to act boldly toward them.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 2,
+          "explain": "C: coyotes that find or are given human food \"can lose their natural wariness of people\" and are most often involved in nipping or chasing. D is about how residents respond, not why coyotes become bold.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s1-p3-q9",
+          "stem": "Urban landscapes proved to be a better home for coyotes than might have been expected.",
+          "options": ["A", "B", "C", "D", "E"],
+          "answer": 0,
+          "explain": "A: \"Cities, with their parks, ravines and rail lines, turned out to be surprisingly good places to live.\" B mentions river valleys, but only as routes for travel.",
+          "qtype": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "R-s1-p4",
+      "set": "s1",
+      "part": 4,
+      "title": "Quiet, please: should cities ban gas leaf blowers?",
+      "tier": 1,
+      "passage": "Every fall, the whine of gas-powered leaf blowers returns to Canadian neighbourhoods, and so do the complaints. Several Ontario municipalities are now considering whether to restrict the machines or ban them outright, and the debate has turned out to be louder than many expected.\n\nDr. Naomi Bell, an environmental health researcher in Hamilton, supports a full ban. Most gas blowers, she explains, use a simple two-stroke engine that burns fuel very inefficiently. \"For such a small engine, the pollution is shocking,\" she says. \"An hour with one of these can produce as much smog-forming exhaust as a long highway drive in a car.\" Bell is also concerned about noise. Landscaping workers, she notes, often run blowers for hours a day, and many do not wear hearing protection.\n\nRick Santos, who owns a landscaping company in Burlington with twelve employees, says a sudden ban would hit businesses like his hard. Battery-powered blowers cost roughly three times as much, he says, and a single battery lasts about forty-five minutes, so each crew would need to carry several. \"If the city bans gas next spring, small companies will have two choices: raise prices or let people go,\" Santos says. He insists he is not against the idea itself. \"Give us five years and some help with the cost, and most of us will switch on our own.\"\n\nCouncillor Julie Tremblay has proposed what she calls a middle path. Under her plan, gas blowers would be banned before 9 a.m. and on Sundays, and anyone who trades in a gas blower for an electric one would receive a rebate of up to $150. A full ban would be reviewed in three years. \"We want quieter streets without punishing people who work outdoors for a living,\" she says.\n\nUnderstandably, many homeowners simply want the noise to stop. Yet the debate often overlooks the simplest tool of all: the humble rake, which is quiet, cheap and good exercise. Encouragingly, one national hardware chain reports that its sales of battery blowers have tripled in five years, which suggests the shift is already underway. Whether councils force the pace or let buyers lead, the days of the gas blower appear to be numbered, and few neighbours are likely to miss them.",
+      "questions": [
+        {
+          "id": "R-s1-p4-q1",
+          "stem": "The article is mainly about",
+          "options": [
+            "the effect of noise on landscaping workers' hearing",
+            "a city's decision to ban gas leaf blowers",
+            "rising sales of battery-powered garden tools",
+            "different views on limiting a noisy garden tool"
+          ],
+          "answer": 3,
+          "explain": "The article sets out the positions of Bell (ban), Santos (gradual change) and Tremblay (compromise). No city has decided anything yet: municipalities \"are now considering\" it, so the second option overstates the situation.",
+          "qtype": "gist",
+          "trap": "too-strong"
+        },
+        {
+          "id": "R-s1-p4-q2",
+          "stem": "According to Bell, gas leaf blowers",
+          "options": [
+            "pollute heavily for machines of their size",
+            "are harmful mainly when used early in the day",
+            "should be replaced with ordinary rakes",
+            "cost about three times as much as electric ones"
+          ],
+          "answer": 0,
+          "explain": "Bell says, \"For such a small engine, the pollution is shocking.\" The rake is the author's suggestion, not Bell's, and the price comparison comes from Santos and is the other way around.",
+          "qtype": "attribution",
+          "trap": "wrong-speaker"
+        },
+        {
+          "id": "R-s1-p4-q3",
+          "stem": "Santos believes that a ban starting next spring would",
+          "options": [
+            "lead most companies to switch within five years",
+            "protect the hearing of landscaping crews",
+            "force small firms to charge more or cut jobs",
+            "cause more complaints from homeowners"
+          ],
+          "answer": 2,
+          "explain": "Santos says small companies would have to \"raise prices or let people go.\" Switching within five years is what he says would happen with time and help, not with a sudden ban.",
+          "qtype": "prediction",
+          "trap": "partly-true"
+        },
+        {
+          "id": "R-s1-p4-q4",
+          "stem": "Tremblay's plan does NOT include",
+          "options": [
+            "limits on the hours when blowers may be used",
+            "an immediate ban on all gas blowers",
+            "money back for switching to an electric model",
+            "a later review of a complete ban"
+          ],
+          "answer": 1,
+          "explain": "Her plan bans gas blowers only before 9 a.m. and on Sundays, offers a rebate of up to $150, and reviews a full ban \"in three years.\" A full ban now is what Bell wants, not Tremblay.",
+          "qtype": "detail",
+          "trap": "wrong-speaker"
+        },
+        {
+          "id": "R-s1-p4-q5",
+          "stem": "The author's tone suggests that the author",
+          "options": [
+            "expects gas blowers to disappear over time",
+            "wants a full ban to begin right away",
+            "sides mainly with landscaping companies",
+            "doubts that electric blowers will catch on"
+          ],
+          "answer": 0,
+          "explain": "The author writes \"Encouragingly\" about rising battery sales and says \"the days of the gas blower appear to be numbered,\" whether councils act or buyers lead. Not caring how fast it happens rules out wanting a ban \"right away\".",
+          "qtype": "tone",
+          "trap": "too-strong"
+        }
+      ],
+      "cloze": {
+        "intro": "Here is a reader's comment on the article. Choose the best option for each blank.",
+        "text": "I've worked on a landscaping crew for six years, so this debate is personal. Dr. Bell is right about the noise. After a full day behind a gas blower, {{1}}. {{2}}, I don't think a ban next spring is realistic. Our company tried battery blowers last fall, and just as Mr. Santos warned, {{3}}. That's why Councillor Tremblay's plan strikes me as {{4}}: it gives owners time to switch without putting anyone out of work. In the meantime, whatever the city decides, I've started {{5}}. My hearing is worth more than looking tough in front of the crew.",
+        "blanks": [
+          {
+            "id": "R-s1-p4-b1",
+            "stem": "",
+            "options": [
+              "my neighbours thank me for the quiet",
+              "my ears are still ringing at bedtime",
+              "I feel as if I've driven down the highway",
+              "I can hardly lift a rake"
+            ],
+            "answer": 1,
+            "explain": "The writer agrees with Bell \"about the noise\", and Bell warned that workers' hearing is at risk, so ringing ears is the vivid example. The highway option echoes Bell's point about pollution, not noise.",
+            "qtype": "paraphrase",
+            "trap": "echo"
+          },
+          {
+            "id": "R-s1-p4-b2",
+            "stem": "",
+            "options": [
+              "For this reason",
+              "As a result",
+              "In other words",
+              "That said"
+            ],
+            "answer": 3,
+            "explain": "The writer agrees the noise is a problem but then rejects a quick ban, so a contrast is needed. \"For this reason\" and \"As a result\" would make the rejection follow from the agreement, which makes no sense.",
+            "qtype": "connector",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s1-p4-b3",
+            "stem": "",
+            "options": [
+              "we needed several batteries to finish one job",
+              "they cost about the same as our gas ones",
+              "customers complained about the noise",
+              "the city's rebate did not cover the price"
+            ],
+            "answer": 0,
+            "explain": "Santos warned that a battery lasts about forty-five minutes, \"so each crew would need to carry several.\" He said they cost three times as much, not the same, and the rebate is only proposed.",
+            "qtype": "attribution",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s1-p4-b4",
+            "stem": "",
+            "options": [
+              "a complete ban in disguise",
+              "the simplest tool of all",
+              "a sensible middle ground",
+              "a way to punish small companies"
+            ],
+            "answer": 2,
+            "explain": "Tremblay calls her plan \"a middle path\", and the writer praises it for giving owners time without job losses. \"The simplest tool of all\" is the author's phrase for the rake.",
+            "qtype": "paraphrase",
+            "trap": "echo"
+          },
+          {
+            "id": "R-s1-p4-b5",
+            "stem": "",
+            "options": [
+              "buying the cheapest gas blowers I can find",
+              "wearing ear protection on every job",
+              "waiting for a full ban to be passed",
+              "telling customers to use rakes instead"
+            ],
+            "answer": 1,
+            "explain": "The next sentence, \"My hearing is worth more than looking tough,\" shows the writer now protects his ears, and Bell noted that many workers \"do not wear hearing protection.\" Waiting for a full ban contradicts his view that a quick ban is unrealistic.",
+            "qtype": "inference",
+            "trap": "opposite"
+          }
+        ]
+      }
+    }
+  ]
+}

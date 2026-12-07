@@ -1,0 +1,644 @@
+{
+  "reading": [
+    {
+      "id": "R-s2-p1",
+      "set": "s2",
+      "part": 1,
+      "tier": 2,
+      "title": "A Favour from a Former Landlord",
+      "passage": "Subject: A favour, and some news from the old house\n\nDear Daniel,\n\nI hope this finds you well, and I hope you'll forgive an email out of the blue, and a slightly formal one at that. It's hard to believe it has been three years since you packed up the van and headed for Halifax. The house hasn't been quite the same without you, although the young couple upstairs now have been lovely tenants, and they're staying on for another year. They had a baby girl in October, so the ceiling creaks at very odd hours these days.\n\nThe real reason I'm writing is that I've applied to have the upstairs flat listed with the university's off-campus housing office. As part of the application, they ask for short letters from two former tenants describing what it was like to rent from me. You were upstairs for four winters, longer than anyone else in the eleven years I've owned the house, so you were the first person I thought of. I feel a little awkward asking after so long, so please say no if you're too busy.\n\nIf you do agree, I'd be grateful if you could mention the January night the furnace gave out. I still remember you helping me carry space heaters up the stairs at midnight while we waited for the repair crew, and you never once complained. Please note that the housing office wants the letter to come straight from you, not through me, by March 15. Their email address is below.\n\nNow for the news. Theo was accepted into the paramedic program at the college this fall, so he has finally moved out of the basement, and Martin is talking about turning it into a suite for his mother. We also had the roof redone in the spring, which the housing inspector noticed approvingly when she came through last month. The house passed without a single issue, I'm pleased to say. And the little maple you planted by the fence is now taller than the garage.\n\nAre you still at the harbour authority? And did you ever buy that sailboat you were always reading about? If you're ever back in Peterborough, coffee is on me.\n\nWarmly,\nHelen Brandt",
+      "questions": [
+        {
+          "id": "R-s2-p1-q1",
+          "stem": "Helen is writing mainly to",
+          "options": [
+            "invite Daniel to visit her in Peterborough",
+            "request a written recommendation from him",
+            "tell him about changes to her house",
+            "offer him the upstairs flat again"
+          ],
+          "answer": 1,
+          "explain": "\"The real reason I'm writing is that...\" the housing office asks for \"short letters from two former tenants\". The house news and the coffee invitation are real but secondary, and the flat is not free (the tenants are \"staying on for another year\").",
+          "qtype": "purpose",
+          "trap": "partly-true"
+        },
+        {
+          "id": "R-s2-p1-q2",
+          "stem": "Daniel first moved into Helen's upstairs flat about",
+          "options": [
+            "three years ago",
+            "four years ago",
+            "seven years ago",
+            "eleven years ago"
+          ],
+          "answer": 2,
+          "explain": "He left \"three years\" ago after living upstairs \"for four winters\", so he moved in about seven years ago. Three and four are each only one part of the sum; eleven is how long Helen has owned the house.",
+          "qtype": "computed",
+          "trap": "partly-true"
+        },
+        {
+          "id": "R-s2-p1-q3",
+          "stem": "As she writes, Helen feels",
+          "options": [
+            "uneasy about asking a favour after years without contact",
+            "nervous that her house might fail an inspection",
+            "annoyed by the noise from the upstairs flat",
+            "worried about her son's choice of career"
+          ],
+          "answer": 0,
+          "explain": "\"I feel a little awkward asking after so long, so please say no if you're too busy.\" The house already \"passed without a single issue\", and the creaking ceiling is mentioned with humour, not irritation.",
+          "qtype": "attitude",
+          "trap": "opposite"
+        },
+        {
+          "id": "R-s2-p1-q4",
+          "stem": "Helen mentions the night the furnace failed because",
+          "options": [
+            "it has recently broken down again",
+            "the housing office asked about past repairs",
+            "Daniel complained about the cold at the time",
+            "she would like Daniel to include it in his letter"
+          ],
+          "answer": 3,
+          "explain": "\"If you do agree, I'd be grateful if you could mention the January night the furnace gave out.\" The office only asks what it was like to rent from her; nothing says it asked about repairs, and Daniel \"never once complained\".",
+          "qtype": "purpose",
+          "trap": "added-cause"
+        },
+        {
+          "id": "R-s2-p1-q5",
+          "stem": "Helen and Daniel's relationship is best described as",
+          "options": [
+            "as close as members of one family",
+            "friendly, though still somewhat formal",
+            "strictly businesslike and distant",
+            "strained since he moved away"
+          ],
+          "answer": 1,
+          "explain": "Warm clues (shared memories, \"coffee is on me\", \"Warmly\") sit beside formal ones (she apologises for a \"slightly formal\" email and signs with her full name). \"As close as family\" goes further than the text supports.",
+          "qtype": "inference",
+          "trap": "too-strong"
+        },
+        {
+          "id": "R-s2-p1-q6",
+          "stem": "According to Helen, the letter should be",
+          "options": [
+            "emailed directly to the housing office",
+            "sent to Helen by March 15",
+            "written jointly with another former tenant",
+            "handed to the housing inspector"
+          ],
+          "answer": 0,
+          "explain": "The office \"wants the letter to come straight from you, not through me\", and she gives \"their email address\". Option B reuses the date but sends the letter to the wrong person; the office wants two separate letters, not a joint one.",
+          "qtype": "detail",
+          "trap": "echo"
+        }
+      ],
+      "cloze": {
+        "intro": "Here is Daniel's reply to Helen's email.",
+        "text": "Dear Helen,\n\nWhat a lovely surprise to hear from you! Of course I'll write the letter, and I'll send it to {{1}} well before the 15th. I'll be sure to mention {{2}}; I still tell people that story. I can't say anything about the new roof, of course, since that happened {{3}}, but I'll have plenty to say about everything else.\n\nPlease congratulate Theo for me. {{4}} sounds like a perfect fit for him. As for me, {{5}}, though the sailboat is still just a dream and a stack of magazines.\n\nIf I'm back in Peterborough this summer, I'll hold you to that coffee.\n\nAll the best,\nDaniel",
+        "blanks": [
+          {
+            "id": "R-s2-p1-b1",
+            "stem": "",
+            "options": [
+              "your home address",
+              "the housing inspector",
+              "the housing office",
+              "the college"
+            ],
+            "answer": 2,
+            "explain": "Helen says the letter must \"come straight from you, not through me\" to the housing office. Sending it to her home is exactly what she asked him not to do.",
+            "qtype": "detail",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s2-p1-b2",
+            "stem": "",
+            "options": [
+              "the night we went without heat",
+              "the roof you had redone",
+              "the inspector's visit",
+              "the couple's new baby"
+            ],
+            "answer": 0,
+            "explain": "Helen asks him to mention \"the January night the furnace gave out\", a story he took part in. The roof, the inspection and the baby all happened after he left, so he could not tell them as his own story.",
+            "qtype": "paraphrase",
+            "trap": "merged"
+          },
+          {
+            "id": "R-s2-p1-b3",
+            "stem": "",
+            "options": [
+              "while I was living upstairs",
+              "before I first moved in",
+              "during the furnace repair",
+              "after I had moved away"
+            ],
+            "answer": 3,
+            "explain": "The roof was \"redone in the spring\", long after Daniel left three years ago, which is why he \"can't say anything\" about it. \"While I was living upstairs\" would contradict that sentence.",
+            "qtype": "inference",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s2-p1-b4",
+            "stem": "",
+            "options": [
+              "University housing",
+              "Paramedic training",
+              "The basement suite",
+              "The harbour authority"
+            ],
+            "answer": 1,
+            "explain": "Theo \"was accepted into the paramedic program\". The basement suite is Martin's idea for his mother, and the harbour authority is Daniel's own employer.",
+            "qtype": "detail",
+            "trap": "attribute-swap"
+          },
+          {
+            "id": "R-s2-p1-b5",
+            "stem": "",
+            "options": [
+              "I finally bought a boat last spring",
+              "I've moved back to Ontario",
+              "I'm still working down at the harbour",
+              "I've left my job to go sailing"
+            ],
+            "answer": 2,
+            "explain": "It answers Helen's \"Are you still at the harbour authority?\", and \"though the sailboat is still just a dream\" rules out having bought a boat or gone sailing. \"If I'm back in Peterborough\" shows he has not moved back.",
+            "qtype": "inference",
+            "trap": "opposite"
+          }
+        ]
+      }
+    },
+    {
+      "id": "R-s2-p2",
+      "set": "s2",
+      "part": 2,
+      "tier": 2,
+      "title": "Choosing a Swim Program",
+      "passage": "",
+      "diagram": {
+        "title": "Riverside Community Centre: Winter Swim Programs",
+        "header": "Sessions begin the week of January 20. All programs take place in the main pool.",
+        "columns": [
+          "Program",
+          "Ages",
+          "Day and time",
+          "Length",
+          "Fee",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Splash Starters",
+            "3–5",
+            "Saturdays, 9:00–9:30 a.m.",
+            "8 weeks",
+            "$64",
+            "One parent or guardian must be in the water"
+          ],
+          [
+            "Stroke Builders",
+            "6–9",
+            "Tuesdays and Thursdays, 4:30–5:15 p.m.",
+            "6 weeks",
+            "$96",
+            "Child must swim 5 metres without help"
+          ],
+          [
+            "Junior Lifesaving",
+            "10–13",
+            "Wednesdays, 6:00–7:00 p.m.",
+            "10 weeks",
+            "$120",
+            "Includes a first-aid certificate; manual $25 extra"
+          ],
+          [
+            "Family Swim Skills",
+            "All ages",
+            "Sundays, 1:00–2:00 p.m.",
+            "8 weeks",
+            "$140 per family",
+            "Up to four family members; at least one adult"
+          ]
+        ],
+        "footer": "Riverside residents save 15% on all program fees. Stroke Builders requires a free swim assessment, booked separately at the front desk. Registration opens Monday, January 6, at 7:00 a.m., online only."
+      },
+      "cloze": {
+        "intro": "Amira has read the schedule and is writing an email to her husband, Josh.",
+        "text": "Hi Josh,\n\nI've been looking at the swim programs at the community centre for this winter. At first I thought Stroke Builders would be perfect for Leo, but it runs on {{1}}, and with your schedule at the hospital I'd be doing every drop-off on my own. Also, Leo would first need to {{2}}, and the front desk says the slots are almost gone.\n\nSo I'm leaning toward Family Swim Skills instead. It's on Sunday afternoons, and since it allows {{3}}, all of us could get in the pool together. Even you! Nora isn't thrilled. She'd rather do Junior Lifesaving because it comes with {{4}}, but that's a weeknight evening, and we agreed on just one program this winter.\n\nThe family option looks pricey at first, but because we live in Riverside, we'd actually pay {{5}}, which is still less than Stroke Builders and Lifesaving combined. Registration opens Monday at seven, online only, so let me know tonight what you think.\n\nLove,\nAmira",
+        "blanks": [
+          {
+            "id": "R-s2-p2-b1",
+            "stem": "",
+            "options": [
+              "Wednesday evenings",
+              "Tuesday and Thursday afternoons",
+              "Saturday mornings",
+              "Sunday afternoons"
+            ],
+            "answer": 1,
+            "explain": "The Stroke Builders row: \"Tuesdays and Thursdays, 4:30–5:15 p.m.\" Wednesday evenings belong to Junior Lifesaving and Sundays to Family Swim Skills.",
+            "qtype": "lookup",
+            "trap": "attribute-swap"
+          },
+          {
+            "id": "R-s2-p2-b2",
+            "stem": "",
+            "options": [
+              "buy a manual for an extra $25",
+              "pay a fee for a swim assessment",
+              "swim with a parent in the water",
+              "book a swim assessment at the front desk"
+            ],
+            "answer": 3,
+            "explain": "The footer: Stroke Builders \"requires a free swim assessment, booked separately at the front desk\", and \"slots are almost gone\" fits a booking. The assessment is free, so \"pay a fee\" contradicts the footer; the manual belongs to Junior Lifesaving.",
+            "qtype": "lookup",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s2-p2-b3",
+            "stem": "",
+            "options": [
+              "as many as four people from one household",
+              "one parent to stay in the water",
+              "children between the ages of 6 and 9",
+              "a first-aid certificate for each swimmer"
+            ],
+            "answer": 0,
+            "explain": "Family Swim Skills allows \"up to four family members\", which lets all four of them (Amira, Josh, Leo and Nora) swim. The parent-in-the-water rule belongs to Splash Starters and the 6–9 age range to Stroke Builders.",
+            "qtype": "paraphrase",
+            "trap": "attribute-swap"
+          },
+          {
+            "id": "R-s2-p2-b4",
+            "stem": "",
+            "options": [
+              "a free manual for the course",
+              "a ten-week Sunday schedule",
+              "a first-aid qualification",
+              "a swim assessment beforehand"
+            ],
+            "answer": 2,
+            "explain": "Junior Lifesaving \"includes a first-aid certificate\". Its manual costs \"$25 extra\", so it is not free; it runs for ten weeks, but on Wednesdays, not Sundays.",
+            "qtype": "lookup",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s2-p2-b5",
+            "stem": "",
+            "options": [
+              "$140",
+              "$119",
+              "$102",
+              "$96"
+            ],
+            "answer": 1,
+            "explain": "The footer gives Riverside residents 15% off, and $140 × 0.85 = $119. $140 ignores the discount; $102 is the discounted Lifesaving fee; $96 is Stroke Builders' full price.",
+            "qtype": "computed",
+            "trap": "partly-true"
+          }
+        ]
+      },
+      "questions": [
+        {
+          "id": "R-s2-p2-q1",
+          "stem": "Amira is most likely writing to Josh because",
+          "options": [
+            "she wants him to book Leo's swim assessment",
+            "Nora has asked him to choose her program",
+            "she needs his opinion before registration opens",
+            "she fears they cannot afford any of the programs"
+          ],
+          "answer": 2,
+          "explain": "Registration \"opens Monday at seven, online only, so let me know tonight what you think.\" She has decided against the assessment route, and she says the family fee is \"still less\" than two programs, so fearing they can afford nothing is too strong.",
+          "qtype": "purpose",
+          "trap": "too-strong"
+        },
+        {
+          "id": "R-s2-p2-q2",
+          "stem": "Which best describes the tone of Amira's email?",
+          "options": [
+            "practical and persuasive",
+            "anxious and apologetic",
+            "excited and impatient",
+            "annoyed and critical"
+          ],
+          "answer": 0,
+          "explain": "She compares schedules and costs and makes a case for one choice (\"I'm leaning toward...\", \"still less than... combined\"). She does ask for an answer \"tonight\", but because of the deadline, not out of impatience, and she never apologises.",
+          "qtype": "tone",
+          "trap": "partly-true"
+        },
+        {
+          "id": "R-s2-p2-q3",
+          "stem": "What can be inferred about Josh?",
+          "options": [
+            "He has never taken a swimming lesson.",
+            "He would prefer Junior Lifesaving for Nora.",
+            "He lives outside the Riverside area.",
+            "He is usually working on Tuesday and Thursday afternoons."
+          ],
+          "answer": 3,
+          "explain": "Two clues: Stroke Builders runs on \"Tuesdays and Thursdays, 4:30–5:15 p.m.\", and \"with your schedule at the hospital I'd be doing every drop-off on my own\". \"Even you!\" hints that he does not usually swim but does not show he never had lessons; they \"live in Riverside\".",
+          "qtype": "inference",
+          "trap": "too-strong"
+        }
+      ]
+    },
+    {
+      "id": "R-s2-p3",
+      "set": "s2",
+      "part": 3,
+      "tier": 2,
+      "title": "Building on Thawing Ground",
+      "passage": "A. Permafrost is ground that stays at or below zero degrees Celsius for at least two years in a row. In Canada it lies beneath a large share of the North, sometimes only a few metres thick and sometimes extending hundreds of metres down. Above it sits the active layer, a band of soil that thaws every summer and freezes again each winter. What matters most to engineers is how much ice the frozen ground contains. Some permafrost holds thick lenses of ice, and when that ice melts, the water drains away and the surface sinks, a process known as thaw settlement.\n\nB. For decades, northern builders have tried to stop their structures from warming the ground beneath them. A heated building resting directly on the soil slowly passes warmth downward, and over the years its frozen foundation can soften and shift. That is why many homes and schools stand on wooden or steel piles with an open space underneath. Newer buildings may sit on adjustable jacks that maintenance crews can raise or lower when the ground moves. Some also use thermosyphons, sealed pipes filled with a liquid that draws heat out of the ground during the cold months without any pump or power supply.\n\nC. Roads and airstrips are harder to protect, because they cannot be lifted off the ground. Most northern highways are built on raised gravel embankments, but dark pavement absorbs sunlight, and water that pools along the sides of an embankment carries heat into the soil and speeds up thawing. Engineers are testing several remedies, including lighter-coloured surfaces and layers of insulation. On one experimental stretch, the embankment is made of large, loose rocks; in winter, cold, heavy air sinks into the gaps between the stones and chills the ground below.\n\nD. Despite these efforts, planners still lack a complete picture of where ice-rich permafrost lies. Researchers drill cores and use ground-penetrating radar, but these methods cover only small areas. Increasingly, scientists are working with Indigenous residents, whose observations of draining lakes, slumping riverbanks and leaning trees point to trouble spots that instruments have missed. Forecasting is also complicated by snow. A thick winter snowpack acts like a blanket, shielding the ground from the coldest air, so a winter with heavy snowfall can leave the soil warmer than a colder winter with little snow.",
+      "questions": [
+        {
+          "id": "R-s2-p3-q1",
+          "stem": "When ice within frozen ground melts, the land above it can drop.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "answer": 0,
+          "explain": "A: \"when that ice melts, the water drains away and the surface sinks\". D mentions \"slumping riverbanks\", but only as signs residents notice, not as an explanation of why land sinks.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s2-p3-q2",
+          "stem": "Some structures can have their height changed as the soil beneath them shifts.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "answer": 1,
+          "explain": "B: buildings \"may sit on adjustable jacks that maintenance crews can raise or lower when the ground moves\". C's \"raised gravel embankments\" are built high but cannot be adjusted.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s2-p3-q3",
+          "stem": "Thermosyphons need a supply of electricity to remove heat from the ground.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "answer": 4,
+          "explain": "E (contradiction). B says thermosyphons work \"without any pump or power supply\", which is the opposite of this statement.",
+          "qtype": "not-given",
+          "trap": "opposite"
+        },
+        {
+          "id": "R-s2-p3-q4",
+          "stem": "Knowledge from people who live in the North is helping to locate problem areas.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "answer": 3,
+          "explain": "D: \"observations\" by Indigenous residents \"point to trouble spots that instruments have missed\".",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s2-p3-q5",
+          "stem": "Water collecting beside a raised road can make the frozen ground beneath it melt faster.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "answer": 2,
+          "explain": "C: \"water that pools along the sides of an embankment carries heat into the soil and speeds up thawing\". A also mentions water draining, but as a result of thaw, not a cause.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s2-p3-q6",
+          "stem": "Adjustable jacks are being used to keep northern highways level.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "answer": 4,
+          "explain": "E (merged). Jacks appear in B, but only under buildings; C, about highways, mentions embankments, pale surfaces, insulation and rock, never jacks.",
+          "qtype": "not-given",
+          "trap": "merged"
+        },
+        {
+          "id": "R-s2-p3-q7",
+          "stem": "The upper part of the soil goes through a yearly cycle of melting and refreezing.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "answer": 0,
+          "explain": "A: the active layer \"thaws every summer and freezes again each winter\". D discusses winters too, but it is about snow cover, not a seasonal thaw cycle in the soil.",
+          "qtype": "paraphrase"
+        },
+        {
+          "id": "R-s2-p3-q8",
+          "stem": "Thawing permafrost is releasing gases that add to climate change.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "answer": 4,
+          "explain": "E (plausible extension). The passage is about permafrost thaw, but it never mentions gases or climate change; the claim relies on outside knowledge.",
+          "qtype": "not-given",
+          "trap": "added-cause"
+        },
+        {
+          "id": "R-s2-p3-q9",
+          "stem": "Heavy snow cover can protect the ground from extreme cold.",
+          "options": [
+            "A",
+            "B",
+            "C",
+            "D",
+            "E"
+          ],
+          "answer": 3,
+          "explain": "D: \"A thick winter snowpack acts like a blanket, shielding the ground from the coldest air.\" C mentions cold winter air, but as something engineers try to let in, not something snow keeps out.",
+          "qtype": "paraphrase"
+        }
+      ]
+    },
+    {
+      "id": "R-s2-p4",
+      "set": "s2",
+      "part": 4,
+      "tier": 2,
+      "title": "Town Hall Tries a Four-Day Week",
+      "passage": "When the Town of Millbrook began closing its municipal offices on Fridays last spring, some residents assumed staff were simply getting an extra day off every week. In fact, employees still work thirty-six hours a week; they just fit them into four longer days. A year into the eighteen-month pilot, the town is weighing whether to make the schedule permanent.\n\nThe early numbers are, encouragingly, hard to dismiss. According to Monique Laflamme, the town's director of human resources, sick days have fallen by more than a fifth, and a recent posting for a junior planner drew forty applicants, compared with six the last time the job was advertised. \"People tell me they're less exhausted and more focused,\" Laflamme said. \"We're competing with bigger cities for staff, and this gives us an edge they don't have.\"\n\nNot everyone at the council table shares her enthusiasm. Councillor Doug Petrie says the Friday closure has left residents and businesses waiting longer for services. He points to building permits in particular: the average wait has grown from three weeks to nearly five. \"Staff may feel better, but the public is paying for it,\" he said, adding that he will move to end the pilot at next month's council meeting.\n\nHannah Liu, a labour economist at a nearby university who has studied similar schedules, says both sides may be partly right. In her research, the gains in morale are real but often shrink after the first year, especially when organizations squeeze five days of work into four without changing how that work is done. \"A compressed week isn't a cure on its own,\" she said. \"The places that succeed are the ones that rethink their processes, not just their calendars.\" She suggests that the permit delays may have less to do with Fridays than with how the office handles applications.\n\nCouncil is expected to vote on the pilot's future in May, after a public survey closes. Whatever the outcome, Millbrook's experiment has given other small towns a useful case study.",
+      "questions": [
+        {
+          "id": "R-s2-p4-q1",
+          "stem": "The article is mainly about",
+          "options": [
+            "a town that cut its employees' working hours",
+            "a shortage of planners in small towns",
+            "a councillor's campaign against town staff",
+            "a town reviewing a trial of a new work schedule"
+          ],
+          "answer": 3,
+          "explain": "The article reports a pilot of a four-day schedule and the coming vote \"on the pilot's future\". Hours were not cut: employees \"still work thirty-six hours a week\".",
+          "qtype": "gist",
+          "trap": "opposite"
+        },
+        {
+          "id": "R-s2-p4-q2",
+          "stem": "Under the pilot, Millbrook's office employees do NOT",
+          "options": [
+            "work longer days than before",
+            "work fewer hours each week than before",
+            "have Fridays away from the office",
+            "handle building permit applications"
+          ],
+          "answer": 1,
+          "explain": "\"Employees still work thirty-six hours a week; they just fit them into four longer days.\" The other three are things they do: longer days, Friday closure, and processing permits (the source of Petrie's complaint).",
+          "qtype": "true-statement",
+          "trap": "echo"
+        },
+        {
+          "id": "R-s2-p4-q3",
+          "stem": "Hannah Liu believes that",
+          "options": [
+            "results depend on changing how the work itself is done",
+            "the pilot should be stopped at next month's meeting",
+            "the new schedule helps the town attract job applicants",
+            "the benefits of a shorter week always disappear in time"
+          ],
+          "answer": 0,
+          "explain": "Liu: \"The places that succeed are the ones that rethink their processes, not just their calendars.\" Ending the pilot is Petrie's plan and attracting applicants is Laflamme's point; \"always disappear\" overstates \"often shrink\".",
+          "qtype": "attribution",
+          "trap": "wrong-speaker"
+        },
+        {
+          "id": "R-s2-p4-q4",
+          "stem": "Doug Petrie would most likely support",
+          "options": [
+            "extending the pilot for another six months",
+            "a study of how permit applications are handled",
+            "a return to keeping the offices open five days a week",
+            "advertising more jobs to attract new applicants"
+          ],
+          "answer": 2,
+          "explain": "He blames \"the Friday closure\" for longer waits and \"will move to end the pilot\", which means reopening on Fridays. Studying how applications are handled is Liu's suggestion, and it assumes Fridays are not the main cause, which is the opposite of Petrie's view.",
+          "qtype": "extrapolation",
+          "trap": "wrong-speaker"
+        },
+        {
+          "id": "R-s2-p4-q5",
+          "stem": "The writer's attitude toward the pilot appears to be",
+          "options": [
+            "openly enthusiastic",
+            "cautiously favourable",
+            "mildly critical",
+            "completely indifferent"
+          ],
+          "answer": 1,
+          "explain": "The writer calls the numbers \"encouragingly, hard to dismiss\" and the experiment \"a useful case study\", but gives Petrie and Liu's doubts fair space. \"Openly enthusiastic\" is too strong for this balanced article.",
+          "qtype": "tone",
+          "trap": "too-strong"
+        }
+      ],
+      "cloze": {
+        "intro": "Here is a comment posted by a reader in response to the article.",
+        "text": "I run a small renovation company in Millbrook, so I've felt the Friday closure first-hand. Last fall I waited nearly five weeks for a deck permit, and my client almost hired someone else. On that point, {{1}}. {{2}}, I can't support his solution. My sister works in the planning office, and for the first time in years she isn't {{3}} by Thursday night. Ms. Laflamme says the schedule helps the town {{4}}, and I believe it: my sister's department finally filled a job that had sat empty for months. What I'd really like to see is what Professor Liu suggested, which is fixing the way permits move through the office. If council simply scraps the pilot, {{5}}.",
+        "blanks": [
+          {
+            "id": "R-s2-p4-b1",
+            "stem": "",
+            "options": [
+              "I have to agree with Councillor Petrie",
+              "I think Ms. Laflamme has it right",
+              "Professor Liu has it backwards",
+              "the article's numbers are simply wrong"
+            ],
+            "answer": 0,
+            "explain": "The writer has just described a permit delay of \"nearly five weeks\", which matches Petrie's complaint, and the next sentence refers to \"his solution\". Laflamme does not discuss permits.",
+            "qtype": "attitude",
+            "trap": "wrong-speaker"
+          },
+          {
+            "id": "R-s2-p4-b2",
+            "stem": "",
+            "options": [
+              "Therefore",
+              "Similarly",
+              "However",
+              "For example"
+            ],
+            "answer": 2,
+            "explain": "The writer agrees with Petrie's complaint but rejects his plan to end the pilot, so a contrast connector is needed. \"Therefore\" would wrongly make rejecting his solution follow from agreeing with him.",
+            "qtype": "connector",
+            "trap": "opposite"
+          },
+          {
+            "id": "R-s2-p4-b3",
+            "stem": "",
+            "options": [
+              "bored and restless",
+              "working from home",
+              "looking for a new job",
+              "running on empty"
+            ],
+            "answer": 3,
+            "explain": "\"Running on empty\" restates the tiredness Laflamme mentions (\"less exhausted\"). The sister is now happier, so \"looking for a new job\" does not fit; nothing suggests boredom or working from home.",
+            "qtype": "paraphrase",
+            "trap": "partly-true"
+          },
+          {
+            "id": "R-s2-p4-b4",
+            "stem": "",
+            "options": [
+              "cut its sick days in half",
+              "compete with larger cities for workers",
+              "shorten the wait for building permits",
+              "save money on running its offices"
+            ],
+            "answer": 1,
+            "explain": "Laflamme: \"We're competing with bigger cities for staff\", and the commenter backs this up with a job that was \"finally filled\". Sick days fell \"by more than a fifth\", not by half; permit waits actually grew.",
+            "qtype": "attribution",
+            "trap": "too-strong"
+          },
+          {
+            "id": "R-s2-p4-b5",
+            "stem": "",
+            "options": [
+              "I doubt permits will move any faster, and the town may lose good staff",
+              "permits will finally be issued on time again",
+              "my sister will be glad to work on Fridays again",
+              "the town will save the money the pilot has cost"
+            ],
+            "answer": 0,
+            "explain": "The commenter accepts Liu's view that the delays come from how applications are handled, so ending the pilot would not fix permits and would lose its staffing benefits. \"Permits will finally be issued on time\" is Petrie's expectation, which the commenter does not share.",
+            "qtype": "inference",
+            "trap": "opposite"
+          }
+        ]
+      }
+    }
+  ]
+}

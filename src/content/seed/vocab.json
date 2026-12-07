@@ -1,0 +1,3964 @@
+{
+  "vocab": [
+    {
+      "id": "V-pa-001",
+      "deck": "paraphrase",
+      "front": "we're running about twenty minutes behind",
+      "back": "the service is delayed",
+      "example": "Sorry, folks, we're running about twenty minutes behind because of the snow on the Coquihalla.",
+      "distractors": [
+        "the service has been cancelled",
+        "the runners are twenty minutes ahead",
+        "the service will arrive twenty minutes early"
+      ]
+    },
+    {
+      "id": "V-pa-002",
+      "deck": "paraphrase",
+      "front": "the clinic no longer takes walk-ins",
+      "back": "appointments are now required",
+      "example": "Since April, the clinic on Main Street no longer takes walk-ins, so you'll need to call ahead.",
+      "distractors": [
+        "walk-in patients are given priority",
+        "the clinic has closed permanently",
+        "appointments can no longer be booked"
+      ]
+    },
+    {
+      "id": "V-pa-003",
+      "deck": "paraphrase",
+      "front": "the bill didn't make it past first reading",
+      "back": "the legislation was stopped at an early stage",
+      "example": "The bill didn't make it past first reading, so the parking changes won't happen this session.",
+      "distractors": [
+        "the legislation passed on its first reading",
+        "the legislation was read aloud to the public",
+        "the legislation was delayed until its final stage"
+      ]
+    },
+    {
+      "id": "V-pa-004",
+      "deck": "paraphrase",
+      "front": "ridership has nearly doubled since 2019",
+      "back": "transit use has grown substantially",
+      "example": "TransLink says ridership on the new line has nearly doubled since 2019.",
+      "distractors": [
+        "transit use has exactly doubled",
+        "transit use has fallen since 2019",
+        "transit fares have nearly doubled"
+      ]
+    },
+    {
+      "id": "V-pa-005",
+      "deck": "paraphrase",
+      "front": "she's been with the company since it was a two-person start-up",
+      "back": "she is one of its longest-serving employees",
+      "example": "Ask Priya about the old days; she's been with the company since it was a two-person start-up.",
+      "distractors": [
+        "she co-founded the company with one partner",
+        "she recently joined a small start-up",
+        "she manages a two-person team"
+      ]
+    },
+    {
+      "id": "V-pa-006",
+      "deck": "paraphrase",
+      "front": "the program is open to anyone over 55",
+      "back": "older adults are eligible",
+      "example": "The free fitness program at the community centre is open to anyone over 55.",
+      "distractors": [
+        "only people aged exactly 55 can apply",
+        "seniors are excluded from it",
+        "anyone can join regardless of age"
+      ]
+    },
+    {
+      "id": "V-pa-007",
+      "deck": "paraphrase",
+      "front": "tenants were given less than a week to clear out",
+      "back": "residents faced an extremely short eviction notice",
+      "example": "Tenants were given less than a week to clear out after the building was declared unsafe.",
+      "distractors": [
+        "tenants were given a week's rent back",
+        "residents chose to leave within a week",
+        "residents were asked to clean their units"
+      ]
+    },
+    {
+      "id": "V-pa-008",
+      "deck": "paraphrase",
+      "front": "the numbers don't add up",
+      "back": "the figures are inconsistent",
+      "example": "The mayor's office insists the project is on budget, but the numbers don't add up.",
+      "distractors": [
+        "the figures are too low",
+        "the numbers were never totalled",
+        "the figures are slightly rounded"
+      ]
+    },
+    {
+      "id": "V-pa-009",
+      "deck": "paraphrase",
+      "front": "we can't keep up with demand",
+      "back": "supply is falling short of interest",
+      "example": "Since the article came out, we can't keep up with demand for our maple butter.",
+      "distractors": [
+        "demand has started to decline",
+        "we refuse to meet demand",
+        "supply easily exceeds interest"
+      ]
+    },
+    {
+      "id": "V-pa-010",
+      "deck": "paraphrase",
+      "front": "the bridge will be closed to all but emergency vehicles",
+      "back": "regular traffic will be barred from the crossing",
+      "example": "Starting Monday, the bridge will be closed to all but emergency vehicles for three weeks.",
+      "distractors": [
+        "emergency vehicles will be barred from the crossing",
+        "all vehicles may cross with caution",
+        "the crossing will be permanently demolished"
+      ]
+    },
+    {
+      "id": "V-pa-011",
+      "deck": "paraphrase",
+      "front": "most of the volunteers are retirees",
+      "back": "the majority of helpers have left the workforce",
+      "example": "Most of the volunteers at the food bank are retirees who come in twice a week.",
+      "distractors": [
+        "all of the volunteers are retiring soon",
+        "the majority of helpers are paid staff",
+        "a few of the helpers are seniors"
+      ]
+    },
+    {
+      "id": "V-pa-012",
+      "deck": "paraphrase",
+      "front": "the study tracked participants for over a decade",
+      "back": "the research was long-term",
+      "example": "The study tracked participants for over a decade, from their teens into their late twenties.",
+      "distractors": [
+        "the research lasted exactly ten years",
+        "participants tracked their own habits",
+        "the research was a brief pilot"
+      ]
+    },
+    {
+      "id": "V-pa-013",
+      "deck": "paraphrase",
+      "front": "prices at the pump have crept up all month",
+      "back": "fuel costs have risen gradually",
+      "example": "Prices at the pump have crept up all month, and the long weekend usually makes it worse.",
+      "distractors": [
+        "fuel costs have soared overnight",
+        "fuel costs have fallen all month",
+        "fuel costs have stayed flat"
+      ]
+    },
+    {
+      "id": "V-pa-014",
+      "deck": "paraphrase",
+      "front": "it's not something I'd lose sleep over",
+      "back": "the speaker is not very concerned",
+      "example": "The fee went up by two dollars, but it's not something I'd lose sleep over.",
+      "distractors": [
+        "the speaker has been losing sleep",
+        "the speaker is extremely worried",
+        "the speaker has trouble sleeping"
+      ]
+    },
+    {
+      "id": "V-pa-015",
+      "deck": "paraphrase",
+      "front": "the council voted to shelve the plan",
+      "back": "the plan has been put aside for now",
+      "example": "After a heated debate, the council voted to shelve the plan until after the election.",
+      "distractors": [
+        "the plan has been approved",
+        "the plan has been permanently cancelled",
+        "the plan's documents have been archived"
+      ]
+    },
+    {
+      "id": "V-pa-016",
+      "deck": "paraphrase",
+      "front": "attendance was well below what organizers had hoped",
+      "back": "the turnout was disappointing",
+      "example": "Because of the rain, attendance was well below what organizers had hoped.",
+      "distractors": [
+        "the turnout exceeded expectations",
+        "organizers hoped for fewer people",
+        "the turnout was slightly above target"
+      ]
+    },
+    {
+      "id": "V-pa-017",
+      "deck": "paraphrase",
+      "front": "it's been a hit with families",
+      "back": "it is popular with parents and children",
+      "example": "The new splash pad in the park has been a hit with families all summer.",
+      "distractors": [
+        "it has been a problem for families",
+        "it is designed only for children",
+        "it is popular with young singles"
+      ]
+    },
+    {
+      "id": "V-pa-018",
+      "deck": "paraphrase",
+      "front": "the heat pump pays for itself within two years",
+      "back": "its savings cover its cost fairly quickly",
+      "example": "With the rebate, the heat pump pays for itself within two years.",
+      "distractors": [
+        "it is free for the first two years",
+        "it must be replaced every two years",
+        "it costs twice as much as expected"
+      ]
+    },
+    {
+      "id": "V-pa-019",
+      "deck": "paraphrase",
+      "front": "her remarks were taken out of context",
+      "back": "her words were misrepresented",
+      "example": "The minister says her remarks were taken out of context by the opposition.",
+      "distractors": [
+        "her remarks were deleted",
+        "her words were quoted accurately",
+        "she withdrew her remarks"
+      ]
+    },
+    {
+      "id": "V-pa-020",
+      "deck": "paraphrase",
+      "front": "the outage affected roughly a third of the city",
+      "back": "a substantial part of the city lost power",
+      "example": "Last night's outage affected roughly a third of the city, mostly in the east end.",
+      "distractors": [
+        "the whole city lost power",
+        "about three neighbourhoods lost power",
+        "a tiny fraction of the city lost power"
+      ]
+    },
+    {
+      "id": "V-pa-021",
+      "deck": "paraphrase",
+      "front": "the positions will be phased out over three years",
+      "back": "the jobs will be eliminated gradually",
+      "example": "The union was told the positions will be phased out over three years as the plant automates.",
+      "distractors": [
+        "the jobs will be filled over three years",
+        "the jobs will be cut immediately",
+        "the jobs will rotate every three years"
+      ]
+    },
+    {
+      "id": "V-pa-022",
+      "deck": "paraphrase",
+      "front": "it's a far cry from the cramped office we started in",
+      "back": "the new space is much better than the original",
+      "example": "Our new studio has big windows; it's a far cry from the cramped office we started in.",
+      "distractors": [
+        "the new space is just as cramped",
+        "the original office was far away",
+        "they are moving back to the old office"
+      ]
+    },
+    {
+      "id": "V-pa-023",
+      "deck": "paraphrase",
+      "front": "the findings have yet to be replicated",
+      "back": "the results have not been independently confirmed",
+      "example": "The researchers admit the findings have yet to be replicated in a larger group.",
+      "distractors": [
+        "the results have been disproven",
+        "the results have been confirmed twice",
+        "the results will never be tested"
+      ]
+    },
+    {
+      "id": "V-pa-024",
+      "deck": "paraphrase",
+      "front": "fewer than one in ten respondents",
+      "back": "a small minority of those surveyed",
+      "example": "Fewer than one in ten respondents said they would pay more for the express lane.",
+      "distractors": [
+        "about ten percent of all residents",
+        "nearly all of those surveyed",
+        "one in ten households"
+      ]
+    },
+    {
+      "id": "V-pa-025",
+      "deck": "paraphrase",
+      "front": "the museum relies heavily on private donations",
+      "back": "the museum depends largely on philanthropy",
+      "example": "Since the grant was cut, the museum relies heavily on private donations.",
+      "distractors": [
+        "the museum depends entirely on government grants",
+        "private donors run the museum",
+        "the museum rarely receives donations"
+      ]
+    },
+    {
+      "id": "V-pa-026",
+      "deck": "paraphrase",
+      "front": "the trail is impassable after heavy rain",
+      "back": "the path cannot be used in very wet conditions",
+      "example": "Parks Canada warns that the trail is impassable after heavy rain.",
+      "distractors": [
+        "the path is dangerous only in winter",
+        "the path is closed for good",
+        "the path floods during light rain"
+      ]
+    },
+    {
+      "id": "V-pa-027",
+      "deck": "paraphrase",
+      "front": "the pilot project was quietly dropped",
+      "back": "the trial ended without publicity",
+      "example": "The four-day-week pilot project was quietly dropped last fall.",
+      "distractors": [
+        "the trial was loudly criticized",
+        "the trial was quietly expanded",
+        "the trial ended after a public vote"
+      ]
+    },
+    {
+      "id": "V-pa-028",
+      "deck": "paraphrase",
+      "front": "we're short-staffed on weekends",
+      "back": "there aren't enough employees on Saturdays and Sundays",
+      "example": "Could you pick up a shift? We're short-staffed on weekends this month.",
+      "distractors": [
+        "weekend shifts are shorter",
+        "staff refuse to work on weekends",
+        "there are too many employees on weekends"
+      ]
+    },
+    {
+      "id": "V-pa-029",
+      "deck": "paraphrase",
+      "front": "the warranty doesn't cover accidental damage",
+      "back": "the guarantee excludes damage caused by mishaps",
+      "example": "I dropped my phone, and of course the warranty doesn't cover accidental damage.",
+      "distractors": [
+        "the guarantee covers all damage",
+        "the guarantee is void after any accident",
+        "the guarantee expired after an accident"
+      ]
+    },
+    {
+      "id": "V-pa-030",
+      "deck": "paraphrase",
+      "front": "a growing number of parents are opting out",
+      "back": "more families are choosing not to take part",
+      "example": "A growing number of parents are opting out of the school photo package.",
+      "distractors": [
+        "most parents have already opted out",
+        "fewer parents are opting out each year",
+        "parents are being forced to withdraw"
+      ]
+    },
+    {
+      "id": "V-pa-031",
+      "deck": "paraphrase",
+      "front": "the drop in sales was offset by online orders",
+      "back": "web purchases made up for the decline",
+      "example": "The drop in sales was offset by online orders over the holidays.",
+      "distractors": [
+        "online orders caused the drop in sales",
+        "web purchases also declined",
+        "web purchases far exceeded in-store sales"
+      ]
+    },
+    {
+      "id": "V-pa-032",
+      "deck": "paraphrase",
+      "front": "the city has earmarked $2 million for bike lanes",
+      "back": "funds have been set aside for cycling infrastructure",
+      "example": "The city has earmarked $2 million for bike lanes along Jasper Avenue.",
+      "distractors": [
+        "$2 million has already been spent on bike lanes",
+        "funding for cyclists has been rejected",
+        "cyclists will pay $2 million in fees"
+      ]
+    },
+    {
+      "id": "V-pa-033",
+      "deck": "paraphrase",
+      "front": "it barely made a dent in the waiting list",
+      "back": "it had little effect on the backlog",
+      "example": "The new surgical suite barely made a dent in the waiting list.",
+      "distractors": [
+        "it eliminated the backlog",
+        "it damaged the waiting list",
+        "it slightly lengthened the backlog"
+      ]
+    },
+    {
+      "id": "V-pa-034",
+      "deck": "paraphrase",
+      "front": "the new rules take effect in January",
+      "back": "the regulations will apply from the new year",
+      "example": "The new rules on short-term rentals take effect in January.",
+      "distractors": [
+        "the regulations were drafted in January",
+        "the regulations expire in January",
+        "the regulations may apply someday"
+      ]
+    },
+    {
+      "id": "V-pa-035",
+      "deck": "paraphrase",
+      "front": "he hasn't missed a single shift in five years",
+      "back": "his attendance record is flawless",
+      "example": "Marco hasn't missed a single shift in five years, not even during the ice storm.",
+      "distractors": [
+        "he has worked only five shifts",
+        "he misses shifts occasionally",
+        "he changed shifts after five years"
+      ]
+    },
+    {
+      "id": "V-pa-036",
+      "deck": "paraphrase",
+      "front": "the bakery sells out by mid-morning",
+      "back": "its products are in high demand",
+      "example": "Get there early; the bakery sells out by mid-morning on Saturdays.",
+      "distractors": [
+        "the bakery opens in mid-morning",
+        "the bakery is going out of business",
+        "its products are discounted by noon"
+      ]
+    },
+    {
+      "id": "V-pa-037",
+      "deck": "paraphrase",
+      "front": "residents were urged to stay off the roads",
+      "back": "people were advised to avoid driving",
+      "example": "With freezing rain overnight, residents were urged to stay off the roads.",
+      "distractors": [
+        "residents were banned from driving",
+        "drivers were told to speed up",
+        "people were asked to clear the roads"
+      ]
+    },
+    {
+      "id": "V-pa-038",
+      "deck": "paraphrase",
+      "front": "the vote was split almost down the middle",
+      "back": "opinion was evenly divided",
+      "example": "The vote on the new library hours was split almost down the middle.",
+      "distractors": [
+        "the vote was unanimous",
+        "most voters were undecided",
+        "a clear majority opposed it"
+      ]
+    },
+    {
+      "id": "V-pa-039",
+      "deck": "paraphrase",
+      "front": "the merger is expected to cost hundreds of jobs",
+      "back": "the deal will likely lead to significant layoffs",
+      "example": "The merger is expected to cost hundreds of jobs in Atlantic Canada.",
+      "distractors": [
+        "the deal will create hundreds of jobs",
+        "the deal has already cut a few positions",
+        "the deal will certainly cost every job"
+      ]
+    },
+    {
+      "id": "V-pa-040",
+      "deck": "paraphrase",
+      "front": "the medication isn't suitable for children under twelve",
+      "back": "younger children should not take the drug",
+      "example": "The pharmacist reminded me that the medication isn't suitable for children under twelve.",
+      "distractors": [
+        "the drug is designed for children under twelve",
+        "children over twelve cannot take the drug",
+        "the drug is unsuitable for most adults"
+      ]
+    },
+    {
+      "id": "V-pa-041",
+      "deck": "paraphrase",
+      "front": "the festival has outgrown its original venue",
+      "back": "the event needs a larger location",
+      "example": "The folk festival has outgrown its original venue and is moving to the fairgrounds.",
+      "distractors": [
+        "the event has moved to a smaller location",
+        "the original venue has been expanded",
+        "attendance at the event has shrunk"
+      ]
+    },
+    {
+      "id": "V-pa-042",
+      "deck": "paraphrase",
+      "front": "the report stops short of calling for a ban",
+      "back": "the report does not go as far as recommending prohibition",
+      "example": "The report criticizes vaping ads but stops short of calling for a ban.",
+      "distractors": [
+        "the report demands an immediate prohibition",
+        "the report calls for a short-term prohibition",
+        "the report rejects any form of regulation"
+      ]
+    },
+    {
+      "id": "V-pa-043",
+      "deck": "paraphrase",
+      "front": "she was passed over for the promotion",
+      "back": "someone else was chosen for the higher position",
+      "example": "She was passed over for the promotion even though she trained half the team.",
+      "distractors": [
+        "she turned down the higher position",
+        "she was promoted ahead of others",
+        "she passed the promotion exam"
+      ]
+    },
+    {
+      "id": "V-pa-044",
+      "deck": "paraphrase",
+      "front": "the line-up stretched around the block",
+      "back": "a large crowd was waiting",
+      "example": "On opening day, the line-up stretched around the block before the doors even opened.",
+      "distractors": [
+        "the line-up was quickly cleared",
+        "the block was closed for the event",
+        "a few people were waiting outside"
+      ]
+    },
+    {
+      "id": "V-pa-045",
+      "deck": "paraphrase",
+      "front": "the landlord has agreed to cover half the repair bill",
+      "back": "the owner will share the cost of fixing it",
+      "example": "After some back and forth, the landlord has agreed to cover half the repair bill.",
+      "distractors": [
+        "the owner will pay the entire bill",
+        "the tenant will cover all repairs",
+        "the owner refused to contribute anything"
+      ]
+    },
+    {
+      "id": "V-pa-046",
+      "deck": "paraphrase",
+      "front": "the course is pitched at beginners",
+      "back": "the class is aimed at novices",
+      "example": "Don't worry about your skating; the course is pitched at beginners.",
+      "distractors": [
+        "the class is too hard for novices",
+        "novices are excluded from the class",
+        "the class is aimed at instructors"
+      ]
+    },
+    {
+      "id": "V-pa-047",
+      "deck": "paraphrase",
+      "front": "rents have outpaced wage growth",
+      "back": "housing costs are rising faster than incomes",
+      "example": "In most Canadian cities, rents have outpaced wage growth for a decade.",
+      "distractors": [
+        "incomes are rising faster than housing costs",
+        "housing costs and incomes are rising equally",
+        "housing costs have levelled off"
+      ]
+    },
+    {
+      "id": "V-pa-048",
+      "deck": "paraphrase",
+      "front": "a handful of complaints",
+      "back": "a small number of objections",
+      "example": "The new garbage schedule drew only a handful of complaints.",
+      "distractors": [
+        "a flood of objections",
+        "no objections at all",
+        "a formal list of objections"
+      ]
+    },
+    {
+      "id": "V-pa-049",
+      "deck": "paraphrase",
+      "front": "the school board reversed its decision",
+      "back": "the board changed its mind",
+      "example": "After parents protested, the school board reversed its decision to cancel the bus route.",
+      "distractors": [
+        "the board confirmed its decision",
+        "the board postponed its decision",
+        "the board appealed the decision"
+      ]
+    },
+    {
+      "id": "V-pa-050",
+      "deck": "paraphrase",
+      "front": "the old arena will be torn down to make way for housing",
+      "back": "the rink will be demolished and replaced with homes",
+      "example": "The old arena will be torn down to make way for housing next spring.",
+      "distractors": [
+        "the rink will be renovated into homes",
+        "homes will be torn down for a new rink",
+        "the rink will stay open beside the new homes"
+      ]
+    },
+    {
+      "id": "V-pa-051",
+      "deck": "paraphrase",
+      "front": "few of the claims in the ad hold up",
+      "back": "most of the advertisement's assertions are unfounded",
+      "example": "We checked, and few of the claims in the ad hold up to scrutiny.",
+      "distractors": [
+        "all of the advertisement's assertions are accurate",
+        "the advertisement makes very few assertions",
+        "some assertions are slightly exaggerated"
+      ]
+    },
+    {
+      "id": "V-pa-052",
+      "deck": "paraphrase",
+      "front": "the job involves a fair bit of travel",
+      "back": "the position requires frequent trips",
+      "example": "The job involves a fair bit of travel, mostly to Saskatoon and Regina.",
+      "distractors": [
+        "the position offers free trips",
+        "the position involves no trips",
+        "the position requires relocating overseas"
+      ]
+    },
+    {
+      "id": "V-pa-053",
+      "deck": "paraphrase",
+      "front": "the risk is small but not negligible",
+      "back": "the danger is low yet worth considering",
+      "example": "Health Canada says the risk is small but not negligible for pregnant women.",
+      "distractors": [
+        "the danger is non-existent",
+        "the danger is serious and growing",
+        "the danger can safely be ignored"
+      ]
+    },
+    {
+      "id": "V-pa-054",
+      "deck": "paraphrase",
+      "front": "my sister talked me out of buying the condo",
+      "back": "she persuaded the speaker not to make the purchase",
+      "example": "My sister talked me out of buying the condo when she saw the strata fees.",
+      "distractors": [
+        "she convinced the speaker to make the purchase",
+        "she made the purchase herself",
+        "she refused to discuss the purchase"
+      ]
+    },
+    {
+      "id": "V-pa-055",
+      "deck": "paraphrase",
+      "front": "the trail was reopened ahead of schedule",
+      "back": "the path became accessible earlier than planned",
+      "example": "Good news for hikers: the trail was reopened ahead of schedule.",
+      "distractors": [
+        "the path reopened later than planned",
+        "the path closed before the season began",
+        "the path reopened exactly on schedule"
+      ]
+    },
+    {
+      "id": "V-pa-056",
+      "deck": "paraphrase",
+      "front": "applications far exceeded the number of spots",
+      "back": "the program was heavily oversubscribed",
+      "example": "Applications far exceeded the number of spots in the summer coding camp.",
+      "distractors": [
+        "there were more spots than applicants",
+        "applications matched the available spaces",
+        "most spots remained unfilled"
+      ]
+    },
+    {
+      "id": "V-pa-057",
+      "deck": "paraphrase",
+      "front": "the province has stepped in to fund the shelter",
+      "back": "the provincial government is now paying for the facility",
+      "example": "After the charity ran out of money, the province has stepped in to fund the shelter.",
+      "distractors": [
+        "the province has withdrawn its funding",
+        "the facility is now privately funded",
+        "the province plans to close the facility"
+      ]
+    },
+    {
+      "id": "V-pa-058",
+      "deck": "paraphrase",
+      "front": "it took a while to get used to the night shift",
+      "back": "adjusting to working overnight was gradual",
+      "example": "It took a while to get used to the night shift, but now I actually prefer it.",
+      "distractors": [
+        "working overnight was easy from the start",
+        "the speaker never adjusted to working overnight",
+        "the speaker requested the day shift"
+      ]
+    },
+    {
+      "id": "V-pa-059",
+      "deck": "paraphrase",
+      "front": "the product was recalled over safety concerns",
+      "back": "it was withdrawn from sale because it might be dangerous",
+      "example": "The car seat was recalled over safety concerns about the buckle.",
+      "distractors": [
+        "it was redesigned to look safer",
+        "it was withdrawn because it sold poorly",
+        "it was recalled after customers praised it"
+      ]
+    },
+    {
+      "id": "V-pa-060",
+      "deck": "paraphrase",
+      "front": "she's fluent in three languages",
+      "back": "she is multilingual",
+      "example": "She's fluent in three languages, which helps a lot at the settlement agency.",
+      "distractors": [
+        "she is learning three languages",
+        "she is bilingual",
+        "she teaches language courses"
+      ]
+    },
+    {
+      "id": "V-pa-061",
+      "deck": "paraphrase",
+      "front": "the new hire picked things up remarkably fast",
+      "back": "the recruit learned the job quickly",
+      "example": "The new hire picked things up remarkably fast and was running the till by Friday.",
+      "distractors": [
+        "the recruit collected supplies quickly",
+        "the recruit struggled to adjust",
+        "the recruit was hired remarkably fast"
+      ]
+    },
+    {
+      "id": "V-pa-062",
+      "deck": "paraphrase",
+      "front": "traffic was backed up for kilometres",
+      "back": "there was severe congestion",
+      "example": "After the collision on the 401, traffic was backed up for kilometres.",
+      "distractors": [
+        "there was mild congestion",
+        "traffic was moving smoothly",
+        "drivers reversed for kilometres"
+      ]
+    },
+    {
+      "id": "V-pa-063",
+      "deck": "paraphrase",
+      "front": "the decision was made behind closed doors",
+      "back": "the choice was made without public input",
+      "example": "Critics say the decision to sell the land was made behind closed doors.",
+      "distractors": [
+        "the choice was made at an open meeting",
+        "the public voted on the choice",
+        "the choice was made after a public survey"
+      ]
+    },
+    {
+      "id": "V-pa-064",
+      "deck": "paraphrase",
+      "front": "her novel is loosely based on her grandmother's life",
+      "back": "the book draws partly on a relative's experiences",
+      "example": "Her novel is loosely based on her grandmother's life on a Prairie farm.",
+      "distractors": [
+        "the book is a detailed biography",
+        "her grandmother wrote the book",
+        "the book has no connection to her family"
+      ]
+    },
+    {
+      "id": "V-pa-065",
+      "deck": "paraphrase",
+      "front": "the forecast calls for flurries",
+      "back": "light snow is expected",
+      "example": "The forecast calls for flurries overnight, so leave a bit early tomorrow.",
+      "distractors": [
+        "heavy snow is certain",
+        "a blizzard is expected",
+        "freezing rain is expected"
+      ]
+    },
+    {
+      "id": "V-pa-066",
+      "deck": "paraphrase",
+      "front": "a lot of what he said went over my head",
+      "back": "the speaker found much of it hard to understand",
+      "example": "The mortgage advisor was nice, but a lot of what he said went over my head.",
+      "distractors": [
+        "the speaker disagreed with most of it",
+        "the speaker thought he spoke too loudly",
+        "the speaker understood all of it"
+      ]
+    },
+    {
+      "id": "V-pa-067",
+      "deck": "paraphrase",
+      "front": "the agency is under fire for its response",
+      "back": "the organization is being criticized",
+      "example": "The agency is under fire for its response to the wildfire evacuations.",
+      "distractors": [
+        "the organization is being praised",
+        "the organization's building caught fire",
+        "the organization is responding to a fire"
+      ]
+    },
+    {
+      "id": "V-pa-068",
+      "deck": "paraphrase",
+      "front": "most of the damage was cosmetic",
+      "back": "the harm was largely superficial",
+      "example": "The hail dented a few cars, but most of the damage was cosmetic.",
+      "distractors": [
+        "the harm was mostly structural",
+        "the harm was completely invisible",
+        "most of the cosmetics were damaged"
+      ]
+    },
+    {
+      "id": "V-pa-069",
+      "deck": "paraphrase",
+      "front": "membership has held steady for years",
+      "back": "the number of members has remained stable",
+      "example": "Membership at the curling club has held steady for years.",
+      "distractors": [
+        "the number of members has grown steadily",
+        "the number of members has fallen sharply",
+        "members have held meetings yearly"
+      ]
+    },
+    {
+      "id": "V-pa-070",
+      "deck": "paraphrase",
+      "front": "the restaurant changes its menu with the seasons",
+      "back": "its dishes vary throughout the year",
+      "example": "The restaurant changes its menu with the seasons, so the fiddleheads only appear in May.",
+      "distractors": [
+        "its dishes stay the same all year",
+        "it opens only in certain seasons",
+        "it changes owners every season"
+      ]
+    },
+    {
+      "id": "V-pa-071",
+      "deck": "paraphrase",
+      "front": "we're not taking on any new clients right now",
+      "back": "the firm is not accepting additional customers",
+      "example": "I'm sorry, but we're not taking on any new clients right now.",
+      "distractors": [
+        "the firm is losing its customers",
+        "new customers receive a discount",
+        "the firm is hiring new staff"
+      ]
+    },
+    {
+      "id": "V-pa-072",
+      "deck": "paraphrase",
+      "front": "the tax credit is only available to first-time buyers",
+      "back": "previous homeowners cannot claim the benefit",
+      "example": "Remember, the tax credit is only available to first-time buyers.",
+      "distractors": [
+        "every buyer can claim the benefit",
+        "first-time buyers pay extra tax",
+        "the benefit is for second homes"
+      ]
+    },
+    {
+      "id": "V-pa-073",
+      "deck": "paraphrase",
+      "front": "the plant was running at half capacity",
+      "back": "the facility was underused",
+      "example": "Before the new contract, the plant was running at half capacity.",
+      "distractors": [
+        "the facility was overloaded",
+        "the facility was half built",
+        "the facility closed half its buildings"
+      ]
+    },
+    {
+      "id": "V-pa-074",
+      "deck": "paraphrase",
+      "front": "a stone's throw from the lake",
+      "back": "very close to the water",
+      "example": "We rented a cabin a stone's throw from the lake near Muskoka.",
+      "distractors": [
+        "far from the water",
+        "overlooking the mountains",
+        "on a rocky shoreline"
+      ]
+    },
+    {
+      "id": "V-pa-075",
+      "deck": "paraphrase",
+      "front": "the meeting ended without a deal",
+      "back": "the negotiations failed to produce an agreement",
+      "example": "The meeting between the nurses' union and the province ended without a deal.",
+      "distractors": [
+        "the negotiations produced a full agreement",
+        "the negotiations were cancelled beforehand",
+        "the negotiations produced a partial agreement"
+      ]
+    },
+    {
+      "id": "V-pa-076",
+      "deck": "paraphrase",
+      "front": "he's been on the waiting list for a family doctor for two years",
+      "back": "he has long been unable to get a regular physician",
+      "example": "My uncle has been on the waiting list for a family doctor for two years.",
+      "distractors": [
+        "he has had a regular physician for two years",
+        "he works as a family physician",
+        "he has waited two weeks for a specialist"
+      ]
+    },
+    {
+      "id": "V-pa-077",
+      "deck": "paraphrase",
+      "front": "the brochure glosses over the fees",
+      "back": "the leaflet does not explain the charges properly",
+      "example": "The brochure glosses over the fees, so ask for the full price list.",
+      "distractors": [
+        "the leaflet lists every charge in detail",
+        "the leaflet exaggerates the charges",
+        "the leaflet says the charges are waived"
+      ]
+    },
+    {
+      "id": "V-pa-078",
+      "deck": "paraphrase",
+      "front": "the project came in under budget",
+      "back": "it cost less than planned",
+      "example": "Surprisingly, the library renovation came in under budget.",
+      "distractors": [
+        "it went over budget",
+        "it was finished on time",
+        "it had no budget"
+      ]
+    },
+    {
+      "id": "V-pa-079",
+      "deck": "paraphrase",
+      "front": "the town's population swells in the summer",
+      "back": "the community grows seasonally",
+      "example": "The town's population swells in the summer when the cottagers arrive.",
+      "distractors": [
+        "the community shrinks in summer",
+        "the community is growing permanently",
+        "the town floods in summer"
+      ]
+    },
+    {
+      "id": "V-pa-080",
+      "deck": "paraphrase",
+      "front": "the instructions were anything but clear",
+      "back": "the directions were confusing",
+      "example": "The instructions for the new recycling bins were anything but clear.",
+      "distractors": [
+        "the directions were perfectly clear",
+        "the directions were mostly clear",
+        "there were no directions at all"
+      ]
+    },
+    {
+      "id": "V-pa-081",
+      "deck": "paraphrase",
+      "front": "there's no shortage of volunteers",
+      "back": "plenty of people are willing to help",
+      "example": "For the river cleanup, there's no shortage of volunteers this year.",
+      "distractors": [
+        "volunteers are in short supply",
+        "volunteers are being paid",
+        "a few people are willing to help"
+      ]
+    },
+    {
+      "id": "V-pa-082",
+      "deck": "paraphrase",
+      "front": "she turned the hobby into a full-time business",
+      "back": "her pastime became her livelihood",
+      "example": "She started knitting toques for fun and turned the hobby into a full-time business.",
+      "distractors": [
+        "her business became a pastime",
+        "she quit her pastime for a job",
+        "her pastime is a part-time business"
+      ]
+    },
+    {
+      "id": "V-pa-083",
+      "deck": "paraphrase",
+      "front": "the bus will no longer stop at Elm Street",
+      "back": "the route has dropped a stop",
+      "example": "Heads up: as of Monday, the 14 bus will no longer stop at Elm Street.",
+      "distractors": [
+        "the route has added a stop",
+        "the bus will stop longer at Elm Street",
+        "the route has been cancelled"
+      ]
+    },
+    {
+      "id": "V-pa-084",
+      "deck": "paraphrase",
+      "front": "the survey was skewed toward urban respondents",
+      "back": "city dwellers were over-represented",
+      "example": "The survey was skewed toward urban respondents, so rural views were underplayed.",
+      "distractors": [
+        "rural residents were over-represented",
+        "only city dwellers were surveyed",
+        "the sample was fairly balanced"
+      ]
+    },
+    {
+      "id": "V-pa-085",
+      "deck": "paraphrase",
+      "front": "the company refused to comment",
+      "back": "the firm declined to respond",
+      "example": "When reached by CBC News, the company refused to comment.",
+      "distractors": [
+        "the firm issued a detailed statement",
+        "the firm was never contacted",
+        "the firm denied the allegations"
+      ]
+    },
+    {
+      "id": "V-pa-086",
+      "deck": "paraphrase",
+      "front": "the event drew people from across the country",
+      "back": "it attracted a national audience",
+      "example": "The powwow drew people from across the country and from the U.S.",
+      "distractors": [
+        "it attracted only local residents",
+        "it toured across the country",
+        "it attracted an international audience only"
+      ]
+    },
+    {
+      "id": "V-pa-087",
+      "deck": "paraphrase",
+      "front": "the recipe has been in the family for generations",
+      "back": "it is a long-standing family tradition",
+      "example": "This tourtière recipe has been in the family for generations.",
+      "distractors": [
+        "it was invented recently",
+        "the family sells the recipe",
+        "it was borrowed from another family"
+      ]
+    },
+    {
+      "id": "V-pa-088",
+      "deck": "paraphrase",
+      "front": "the plan is still in its early stages",
+      "back": "the proposal is preliminary",
+      "example": "The plan for a downtown stadium is still in its early stages.",
+      "distractors": [
+        "the proposal is finalized",
+        "the proposal has been abandoned",
+        "the proposal is nearly complete"
+      ]
+    },
+    {
+      "id": "V-pa-089",
+      "deck": "paraphrase",
+      "front": "the ice on the lake isn't thick enough yet",
+      "back": "it is still unsafe to go on the lake",
+      "example": "Keep the kids off; the ice on the lake isn't thick enough yet.",
+      "distractors": [
+        "the lake has completely thawed",
+        "the ice is too thick to drill",
+        "the lake is safe for skating"
+      ]
+    },
+    {
+      "id": "V-pa-090",
+      "deck": "paraphrase",
+      "front": "the landlord is notoriously slow to respond",
+      "back": "the owner has a reputation for delays",
+      "example": "Put it in writing; the landlord is notoriously slow to respond.",
+      "distractors": [
+        "the owner responds promptly",
+        "the owner is slow to raise the rent",
+        "the owner was slow only once"
+      ]
+    },
+    {
+      "id": "V-id-001",
+      "deck": "idiom",
+      "front": "go the extra mile",
+      "back": "make more effort than expected",
+      "example": "The nurses at the Moncton hospital really go the extra mile for families.",
+      "distractors": [
+        "travel a long distance",
+        "do the bare minimum",
+        "give up halfway through"
+      ]
+    },
+    {
+      "id": "V-id-002",
+      "deck": "idiom",
+      "front": "on the fence",
+      "back": "unable to decide between options",
+      "example": "I'm still on the fence about switching to the downtown campus.",
+      "distractors": [
+        "firmly against the idea",
+        "strongly in favour of it",
+        "physically blocked from moving"
+      ]
+    },
+    {
+      "id": "V-id-003",
+      "deck": "idiom",
+      "front": "a drop in the bucket",
+      "back": "too small to make a difference",
+      "example": "The $50 rebate is a drop in the bucket compared with my heating bill.",
+      "distractors": [
+        "a significant contribution",
+        "a wasteful expense",
+        "the final cause of failure"
+      ]
+    },
+    {
+      "id": "V-id-004",
+      "deck": "idiom",
+      "front": "back to square one",
+      "back": "starting over from the beginning",
+      "example": "The landlord rejected our application, so we're back to square one.",
+      "distractors": [
+        "nearly finished with the task",
+        "returning a purchase",
+        "moving to a new location"
+      ]
+    },
+    {
+      "id": "V-id-005",
+      "deck": "idiom",
+      "front": "cut corners",
+      "back": "do something cheaply or carelessly",
+      "example": "The inspector found the contractor had cut corners on the wiring.",
+      "distractors": [
+        "take a shorter route",
+        "reduce costs responsibly",
+        "make something more rounded"
+      ]
+    },
+    {
+      "id": "V-id-006",
+      "deck": "idiom",
+      "front": "the ball is in your court",
+      "back": "it is your turn to decide or act",
+      "example": "I've sent the offer; the ball is in your court now.",
+      "distractors": [
+        "you have lost the argument",
+        "you must wait for others",
+        "you have already won"
+      ]
+    },
+    {
+      "id": "V-id-007",
+      "deck": "idiom",
+      "front": "bite the bullet",
+      "back": "accept something unpleasant and do it",
+      "example": "I finally bit the bullet and booked the root canal.",
+      "distractors": [
+        "avoid an unpleasant task",
+        "speak too harshly",
+        "take a risk for fun"
+      ]
+    },
+    {
+      "id": "V-id-008",
+      "deck": "idiom",
+      "front": "throw in the towel",
+      "back": "admit defeat and stop trying",
+      "example": "After three failed road tests, he almost threw in the towel.",
+      "distractors": [
+        "start cleaning up",
+        "try even harder",
+        "ask for a short break"
+      ]
+    },
+    {
+      "id": "V-id-009",
+      "deck": "idiom",
+      "front": "a blessing in disguise",
+      "back": "something good that first seemed bad",
+      "example": "Missing that flight was a blessing in disguise; I met my business partner at the airport.",
+      "distractors": [
+        "a gift that was hidden",
+        "something bad that first seemed good",
+        "a lucky guess"
+      ]
+    },
+    {
+      "id": "V-id-010",
+      "deck": "idiom",
+      "front": "under the weather",
+      "back": "slightly ill",
+      "example": "I'm a bit under the weather, so I'll work from home today.",
+      "distractors": [
+        "seriously ill",
+        "affected by the storm",
+        "in a bad mood"
+      ]
+    },
+    {
+      "id": "V-id-011",
+      "deck": "idiom",
+      "front": "break the ice",
+      "back": "help people start talking comfortably",
+      "example": "The trivia game helped break the ice at the orientation session.",
+      "distractors": [
+        "end a friendship",
+        "create tension in a group",
+        "go skating on a frozen pond"
+      ]
+    },
+    {
+      "id": "V-id-012",
+      "deck": "idiom",
+      "front": "hit the ground running",
+      "back": "start something with energy right away",
+      "example": "The new principal hit the ground running in September.",
+      "distractors": [
+        "fall at the very start",
+        "start slowly and carefully",
+        "quit right after starting"
+      ]
+    },
+    {
+      "id": "V-id-013",
+      "deck": "idiom",
+      "front": "beat around the bush",
+      "back": "avoid saying something directly",
+      "example": "Stop beating around the bush and tell me if the deal is off.",
+      "distractors": [
+        "speak bluntly",
+        "search everywhere",
+        "waste money"
+      ]
+    },
+    {
+      "id": "V-id-014",
+      "deck": "idiom",
+      "front": "call it a day",
+      "back": "stop working for now",
+      "example": "It's after six; let's call it a day and finish the inventory tomorrow.",
+      "distractors": [
+        "set a deadline",
+        "start a new day",
+        "work overtime"
+      ]
+    },
+    {
+      "id": "V-id-015",
+      "deck": "idiom",
+      "front": "cost an arm and a leg",
+      "back": "be very expensive",
+      "example": "Fixing the transmission is going to cost an arm and a leg.",
+      "distractors": [
+        "be dangerous",
+        "be a bargain",
+        "be slightly overpriced"
+      ]
+    },
+    {
+      "id": "V-id-016",
+      "deck": "idiom",
+      "front": "get the ball rolling",
+      "back": "start a process",
+      "example": "Let's get the ball rolling on the volunteer schedule for Canada Day.",
+      "distractors": [
+        "end a process",
+        "play a game",
+        "speed up a finished project"
+      ]
+    },
+    {
+      "id": "V-id-017",
+      "deck": "idiom",
+      "front": "in the same boat",
+      "back": "in the same difficult situation",
+      "example": "Don't worry about the rent increase; the whole building is in the same boat.",
+      "distractors": [
+        "on the same team by choice",
+        "travelling together",
+        "in a better position"
+      ]
+    },
+    {
+      "id": "V-id-018",
+      "deck": "idiom",
+      "front": "let the cat out of the bag",
+      "back": "reveal a secret by accident",
+      "example": "My nephew let the cat out of the bag about the surprise party.",
+      "distractors": [
+        "keep a secret carefully",
+        "release a pet",
+        "announce news officially"
+      ]
+    },
+    {
+      "id": "V-id-019",
+      "deck": "idiom",
+      "front": "miss the boat",
+      "back": "lose an opportunity by acting too slowly",
+      "example": "Tickets sold out in an hour, so we missed the boat.",
+      "distractors": [
+        "arrive too early",
+        "decline an offer deliberately",
+        "get seasick"
+      ]
+    },
+    {
+      "id": "V-id-020",
+      "deck": "idiom",
+      "front": "on thin ice",
+      "back": "in a risky position",
+      "example": "After being late four times, he's on thin ice with his supervisor.",
+      "distractors": [
+        "completely safe",
+        "skating carefully",
+        "about to be promoted"
+      ]
+    },
+    {
+      "id": "V-id-021",
+      "deck": "idiom",
+      "front": "play it by ear",
+      "back": "decide as things happen",
+      "example": "We don't know if the ferry will be running, so we'll play it by ear.",
+      "distractors": [
+        "follow a strict plan",
+        "listen to music",
+        "ignore advice"
+      ]
+    },
+    {
+      "id": "V-id-022",
+      "deck": "idiom",
+      "front": "pull someone's leg",
+      "back": "joke with someone",
+      "example": "Relax, I'm just pulling your leg; the meeting isn't cancelled.",
+      "distractors": [
+        "help someone up",
+        "insult someone",
+        "slow someone down"
+      ]
+    },
+    {
+      "id": "V-id-023",
+      "deck": "idiom",
+      "front": "see eye to eye",
+      "back": "agree",
+      "example": "My brother and I don't always see eye to eye on politics.",
+      "distractors": [
+        "disagree",
+        "meet",
+        "compete"
+      ]
+    },
+    {
+      "id": "V-id-024",
+      "deck": "idiom",
+      "front": "the last straw",
+      "back": "the final problem that ends one's patience",
+      "example": "The third water leak was the last straw, so we moved out.",
+      "distractors": [
+        "the first warning sign",
+        "the only remaining option",
+        "a minor inconvenience"
+      ]
+    },
+    {
+      "id": "V-id-025",
+      "deck": "idiom",
+      "front": "touch base",
+      "back": "make brief contact",
+      "example": "Let's touch base on Thursday about the budget.",
+      "distractors": [
+        "end contact",
+        "visit headquarters",
+        "argue a point"
+      ]
+    },
+    {
+      "id": "V-id-026",
+      "deck": "idiom",
+      "front": "up in the air",
+      "back": "not yet decided",
+      "example": "Our vacation plans are still up in the air because of the strike.",
+      "distractors": [
+        "already confirmed",
+        "travelling by plane",
+        "cancelled outright"
+      ]
+    },
+    {
+      "id": "V-id-027",
+      "deck": "idiom",
+      "front": "keep someone in the loop",
+      "back": "keep someone informed",
+      "example": "Please keep me in the loop about the renovation dates.",
+      "distractors": [
+        "keep someone busy",
+        "leave someone out",
+        "keep someone waiting"
+      ]
+    },
+    {
+      "id": "V-id-028",
+      "deck": "idiom",
+      "front": "a tall order",
+      "back": "a difficult request",
+      "example": "Finishing the report by tomorrow is a tall order.",
+      "distractors": [
+        "a large purchase",
+        "an easy task",
+        "a polite request"
+      ]
+    },
+    {
+      "id": "V-id-029",
+      "deck": "idiom",
+      "front": "on the same page",
+      "back": "in agreement about a plan",
+      "example": "Before we talk to the landlord, let's make sure we're on the same page.",
+      "distractors": [
+        "reading the same document",
+        "in competition",
+        "confused about the plan"
+      ]
+    },
+    {
+      "id": "V-id-030",
+      "deck": "idiom",
+      "front": "get cold feet",
+      "back": "become nervous and hesitate",
+      "example": "He got cold feet the night before signing the mortgage.",
+      "distractors": [
+        "feel excited",
+        "catch a cold",
+        "become confident"
+      ]
+    },
+    {
+      "id": "V-id-031",
+      "deck": "idiom",
+      "front": "jump ship",
+      "back": "leave an organization for another",
+      "example": "Half the sales team jumped ship when a competitor opened in Mississauga.",
+      "distractors": [
+        "stay loyal",
+        "go on a cruise",
+        "get fired"
+      ]
+    },
+    {
+      "id": "V-id-032",
+      "deck": "idiom",
+      "front": "a ballpark figure",
+      "back": "a rough estimate",
+      "example": "Can you give me a ballpark figure for the new deck?",
+      "distractors": [
+        "an exact amount",
+        "a sports score",
+        "an inflated price"
+      ]
+    },
+    {
+      "id": "V-id-033",
+      "deck": "idiom",
+      "front": "hit the nail on the head",
+      "back": "describe something exactly right",
+      "example": "You hit the nail on the head; the problem is the schedule, not the staff.",
+      "distractors": [
+        "make a careless mistake",
+        "do repair work",
+        "be slightly off"
+      ]
+    },
+    {
+      "id": "V-id-034",
+      "deck": "idiom",
+      "front": "rock the boat",
+      "back": "cause trouble by challenging things",
+      "example": "He didn't want to rock the boat by questioning the new policy.",
+      "distractors": [
+        "keep the peace",
+        "make people laugh",
+        "go sailing"
+      ]
+    },
+    {
+      "id": "V-id-035",
+      "deck": "idiom",
+      "front": "learn the ropes",
+      "back": "learn how to do a job",
+      "example": "It took me a month to learn the ropes at the warehouse.",
+      "distractors": [
+        "teach a new employee",
+        "learn to sail",
+        "quit a job"
+      ]
+    },
+    {
+      "id": "V-id-036",
+      "deck": "idiom",
+      "front": "out of the blue",
+      "back": "unexpectedly",
+      "example": "My old roommate called me out of the blue last week.",
+      "distractors": [
+        "predictably",
+        "sadly",
+        "gradually"
+      ]
+    },
+    {
+      "id": "V-id-037",
+      "deck": "idiom",
+      "front": "a slap on the wrist",
+      "back": "a very mild punishment",
+      "example": "The company got a slap on the wrist for the privacy breach.",
+      "distractors": [
+        "a severe penalty",
+        "a friendly greeting",
+        "a physical injury"
+      ]
+    },
+    {
+      "id": "V-id-038",
+      "deck": "idiom",
+      "front": "jump the gun",
+      "back": "act too soon",
+      "example": "Don't jump the gun and book flights before your visa is approved.",
+      "distractors": [
+        "act too late",
+        "act aggressively",
+        "act on schedule"
+      ]
+    },
+    {
+      "id": "V-id-039",
+      "deck": "idiom",
+      "front": "add insult to injury",
+      "back": "make a bad situation worse",
+      "example": "To add insult to injury, they charged me for the cancelled flight.",
+      "distractors": [
+        "apologize for an injury",
+        "fix a bad situation",
+        "ignore a problem"
+      ]
+    },
+    {
+      "id": "V-id-040",
+      "deck": "idiom",
+      "front": "steal the show",
+      "back": "attract the most attention and praise",
+      "example": "The Grade 2 choir stole the show at the winter concert.",
+      "distractors": [
+        "ruin the performance",
+        "leave early",
+        "take credit unfairly"
+      ]
+    },
+    {
+      "id": "V-id-041",
+      "deck": "idiom",
+      "front": "word of mouth",
+      "back": "people telling each other informally",
+      "example": "The food truck gets most of its customers through word of mouth.",
+      "distractors": [
+        "official advertising",
+        "a written agreement",
+        "a spoken apology"
+      ]
+    },
+    {
+      "id": "V-id-042",
+      "deck": "idiom",
+      "front": "red tape",
+      "back": "excessive official rules and paperwork",
+      "example": "Small businesses complain about the red tape involved in getting a patio permit.",
+      "distractors": [
+        "a safety barrier",
+        "a budget deficit",
+        "a ceremonial opening"
+      ]
+    },
+    {
+      "id": "V-id-043",
+      "deck": "idiom",
+      "front": "pass the buck",
+      "back": "shift responsibility to someone else",
+      "example": "The city and the province keep passing the buck on the pothole repairs.",
+      "distractors": [
+        "lend money",
+        "accept the blame",
+        "share the workload"
+      ]
+    },
+    {
+      "id": "V-id-044",
+      "deck": "idiom",
+      "front": "a no-brainer",
+      "back": "an obvious decision",
+      "example": "With free parking and a shorter commute, taking that job was a no-brainer.",
+      "distractors": [
+        "a foolish idea",
+        "a difficult puzzle",
+        "a risky choice"
+      ]
+    },
+    {
+      "id": "V-id-045",
+      "deck": "idiom",
+      "front": "on the house",
+      "back": "free, paid for by the business",
+      "example": "The owner said our desserts were on the house.",
+      "distractors": [
+        "on credit",
+        "very expensive",
+        "delivered home"
+      ]
+    },
+    {
+      "id": "V-id-046",
+      "deck": "idiom",
+      "front": "in hot water",
+      "back": "in trouble",
+      "example": "The councillor is in hot water over his expense claims.",
+      "distractors": [
+        "relaxed",
+        "in a hurry",
+        "in demand"
+      ]
+    },
+    {
+      "id": "V-id-047",
+      "deck": "idiom",
+      "front": "behind the scenes",
+      "back": "out of public view",
+      "example": "A lot of work happens behind the scenes before a city budget is released.",
+      "distractors": [
+        "in the spotlight",
+        "running late",
+        "in the back row"
+      ]
+    },
+    {
+      "id": "V-id-048",
+      "deck": "idiom",
+      "front": "keep your chin up",
+      "back": "stay positive in difficulty",
+      "example": "Keep your chin up; the next interview will go better.",
+      "distractors": [
+        "pay close attention",
+        "be arrogant",
+        "stop complaining"
+      ]
+    },
+    {
+      "id": "V-id-049",
+      "deck": "idiom",
+      "front": "a long shot",
+      "back": "something unlikely to succeed",
+      "example": "Getting into the program this year is a long shot, but I'll apply anyway.",
+      "distractors": [
+        "a sure thing",
+        "a distant memory",
+        "a slow process"
+      ]
+    },
+    {
+      "id": "V-id-050",
+      "deck": "idiom",
+      "front": "make ends meet",
+      "back": "have just enough money to live",
+      "example": "Many students work two jobs to make ends meet in Toronto.",
+      "distractors": [
+        "become wealthy",
+        "finish a project",
+        "meet new people"
+      ]
+    },
+    {
+      "id": "V-id-051",
+      "deck": "idiom",
+      "front": "get a second wind",
+      "back": "find new energy after tiring",
+      "example": "Halfway through the marathon, she got a second wind.",
+      "distractors": [
+        "lose energy",
+        "catch a cold",
+        "change one's mind"
+      ]
+    },
+    {
+      "id": "V-id-052",
+      "deck": "idiom",
+      "front": "drag your feet",
+      "back": "delay deliberately",
+      "example": "The insurer is dragging its feet on our claim.",
+      "distractors": [
+        "move quickly",
+        "act eagerly",
+        "make a mistake"
+      ]
+    },
+    {
+      "id": "V-id-053",
+      "deck": "idiom",
+      "front": "the elephant in the room",
+      "back": "an obvious problem nobody mentions",
+      "example": "The budget shortfall was the elephant in the room at the staff meeting.",
+      "distractors": [
+        "a loud guest",
+        "a minor issue",
+        "the main speaker"
+      ]
+    },
+    {
+      "id": "V-id-054",
+      "deck": "idiom",
+      "front": "sit tight",
+      "back": "wait patiently without acting",
+      "example": "Sit tight; the tow truck should be there within the hour.",
+      "distractors": [
+        "leave immediately",
+        "hold on tightly",
+        "get comfortable"
+      ]
+    },
+    {
+      "id": "V-id-055",
+      "deck": "idiom",
+      "front": "lose touch",
+      "back": "stop being in contact",
+      "example": "We lost touch after she moved to Yellowknife.",
+      "distractors": [
+        "stay in contact",
+        "lose one's skill",
+        "become insensitive"
+      ]
+    },
+    {
+      "id": "V-id-056",
+      "deck": "idiom",
+      "front": "a Monday-morning quarterback",
+      "back": "someone who criticizes decisions afterwards",
+      "example": "Everyone's a Monday-morning quarterback after the coach makes a bad call.",
+      "distractors": [
+        "an early riser",
+        "a sports commentator",
+        "a strong leader"
+      ]
+    },
+    {
+      "id": "V-id-057",
+      "deck": "idiom",
+      "front": "come rain or shine",
+      "back": "whatever happens",
+      "example": "The farmers' market opens at eight, come rain or shine.",
+      "distractors": [
+        "only in good weather",
+        "occasionally",
+        "every season except winter"
+      ]
+    },
+    {
+      "id": "V-id-058",
+      "deck": "idiom",
+      "front": "a dime a dozen",
+      "back": "very common and of little value",
+      "example": "Cheap phone chargers are a dime a dozen, but good ones are hard to find.",
+      "distractors": [
+        "rare and valuable",
+        "cheap but useful",
+        "sold in bulk"
+      ]
+    },
+    {
+      "id": "V-id-059",
+      "deck": "idiom",
+      "front": "hold your horses",
+      "back": "wait and slow down",
+      "example": "Hold your horses; we haven't signed the lease yet.",
+      "distractors": [
+        "hurry up",
+        "stay calm",
+        "control your pets"
+      ]
+    },
+    {
+      "id": "V-id-060",
+      "deck": "idiom",
+      "front": "rain on someone's parade",
+      "back": "spoil someone's plans or happiness",
+      "example": "I hate to rain on your parade, but the campsite is fully booked.",
+      "distractors": [
+        "celebrate someone's success",
+        "make someone's day",
+        "cancel because of weather"
+      ]
+    },
+    {
+      "id": "V-ph-001",
+      "deck": "phrasal",
+      "front": "put off",
+      "back": "postpone",
+      "example": "We had to put off the move until the end of the month.",
+      "distractors": [
+        "cancel",
+        "arrange",
+        "hurry"
+      ]
+    },
+    {
+      "id": "V-ph-002",
+      "deck": "phrasal",
+      "front": "turn down",
+      "back": "reject",
+      "example": "She turned down the job in Calgary because of the commute.",
+      "distractors": [
+        "accept",
+        "reconsider",
+        "negotiate"
+      ]
+    },
+    {
+      "id": "V-ph-003",
+      "deck": "phrasal",
+      "front": "carry out",
+      "back": "conduct",
+      "example": "The city will carry out a safety review of the intersection.",
+      "distractors": [
+        "cancel",
+        "propose",
+        "postpone"
+      ]
+    },
+    {
+      "id": "V-ph-004",
+      "deck": "phrasal",
+      "front": "look into",
+      "back": "investigate",
+      "example": "The bank said it would look into the missing deposit.",
+      "distractors": [
+        "ignore",
+        "visit",
+        "approve"
+      ]
+    },
+    {
+      "id": "V-ph-005",
+      "deck": "phrasal",
+      "front": "come across",
+      "back": "encounter by chance",
+      "example": "I came across an old photo of my grandparents at the cottage.",
+      "distractors": [
+        "search for deliberately",
+        "travel over",
+        "argue against"
+      ]
+    },
+    {
+      "id": "V-ph-006",
+      "deck": "phrasal",
+      "front": "bring up",
+      "back": "mention",
+      "example": "Don't bring up the parking issue at dinner; Dad is still upset.",
+      "distractors": [
+        "avoid",
+        "solve",
+        "repeat"
+      ]
+    },
+    {
+      "id": "V-ph-007",
+      "deck": "phrasal",
+      "front": "back out",
+      "back": "withdraw",
+      "example": "The buyer backed out of the deal after the home inspection.",
+      "distractors": [
+        "reverse",
+        "support",
+        "commit"
+      ]
+    },
+    {
+      "id": "V-ph-008",
+      "deck": "phrasal",
+      "front": "chip in",
+      "back": "contribute",
+      "example": "Everyone chipped in ten dollars for the coach's gift.",
+      "distractors": [
+        "interrupt",
+        "withdraw",
+        "borrow"
+      ]
+    },
+    {
+      "id": "V-ph-009",
+      "deck": "phrasal",
+      "front": "drop by",
+      "back": "visit briefly",
+      "example": "Feel free to drop by the office if you're in the neighbourhood.",
+      "distractors": [
+        "leave suddenly",
+        "fall behind",
+        "phone ahead"
+      ]
+    },
+    {
+      "id": "V-ph-010",
+      "deck": "phrasal",
+      "front": "fall through",
+      "back": "fail to happen",
+      "example": "Our plans to buy the duplex fell through when the financing was denied.",
+      "distractors": [
+        "succeed",
+        "collapse physically",
+        "be delayed"
+      ]
+    },
+    {
+      "id": "V-ph-011",
+      "deck": "phrasal",
+      "front": "hand in",
+      "back": "submit",
+      "example": "Please hand in your timesheet by Friday at noon.",
+      "distractors": [
+        "distribute",
+        "withdraw",
+        "approve"
+      ]
+    },
+    {
+      "id": "V-ph-012",
+      "deck": "phrasal",
+      "front": "iron out",
+      "back": "resolve",
+      "example": "We still need to iron out a few details in the contract.",
+      "distractors": [
+        "create",
+        "ignore",
+        "flatten"
+      ]
+    },
+    {
+      "id": "V-ph-013",
+      "deck": "phrasal",
+      "front": "lay off",
+      "back": "dismiss",
+      "example": "The mill laid off forty workers after the order was cancelled.",
+      "distractors": [
+        "hire",
+        "promote",
+        "transfer"
+      ]
+    },
+    {
+      "id": "V-ph-014",
+      "deck": "phrasal",
+      "front": "phase in",
+      "back": "introduce gradually",
+      "example": "The new composting rules will be phased in over two years.",
+      "distractors": [
+        "remove gradually",
+        "introduce suddenly",
+        "test briefly"
+      ]
+    },
+    {
+      "id": "V-ph-015",
+      "deck": "phrasal",
+      "front": "run out of",
+      "back": "use up",
+      "example": "We ran out of windshield washer fluid halfway to Banff.",
+      "distractors": [
+        "stock up on",
+        "escape from",
+        "waste"
+      ]
+    },
+    {
+      "id": "V-ph-016",
+      "deck": "phrasal",
+      "front": "scale back",
+      "back": "reduce",
+      "example": "The organizers had to scale back the parade because of the cost.",
+      "distractors": [
+        "expand",
+        "measure",
+        "delay"
+      ]
+    },
+    {
+      "id": "V-ph-017",
+      "deck": "phrasal",
+      "front": "sort out",
+      "back": "fix",
+      "example": "I spent an hour on the phone trying to sort out my hydro bill.",
+      "distractors": [
+        "complicate",
+        "postpone",
+        "abandon"
+      ]
+    },
+    {
+      "id": "V-ph-018",
+      "deck": "phrasal",
+      "front": "take over",
+      "back": "assume control",
+      "example": "Her son will take over the family hardware store next year.",
+      "distractors": [
+        "give up control",
+        "overtake",
+        "share control"
+      ]
+    },
+    {
+      "id": "V-ph-019",
+      "deck": "phrasal",
+      "front": "follow up",
+      "back": "check back later",
+      "example": "I'll follow up with the clinic if I don't hear back by Monday.",
+      "distractors": [
+        "drop the matter",
+        "lead the way",
+        "complain"
+      ]
+    },
+    {
+      "id": "V-ph-020",
+      "deck": "phrasal",
+      "front": "touch up",
+      "back": "improve slightly",
+      "example": "We touched up the paint before the apartment inspection.",
+      "distractors": [
+        "change completely",
+        "damage",
+        "contact"
+      ]
+    },
+    {
+      "id": "V-ph-021",
+      "deck": "phrasal",
+      "front": "bundle up",
+      "back": "dress warmly",
+      "example": "Bundle up; it's minus thirty with the wind chill.",
+      "distractors": [
+        "pack boxes",
+        "undress",
+        "hurry"
+      ]
+    },
+    {
+      "id": "V-ph-022",
+      "deck": "phrasal",
+      "front": "plug in",
+      "back": "connect to an outlet",
+      "example": "Don't forget to plug in the car overnight when it's this cold.",
+      "distractors": [
+        "disconnect",
+        "repair",
+        "charge a fee"
+      ]
+    },
+    {
+      "id": "V-ph-023",
+      "deck": "phrasal",
+      "front": "fill in for",
+      "back": "substitute for",
+      "example": "Can you fill in for Jordan at the front desk tomorrow?",
+      "distractors": [
+        "complain about",
+        "compete with",
+        "train"
+      ]
+    },
+    {
+      "id": "V-ph-024",
+      "deck": "phrasal",
+      "front": "get by",
+      "back": "manage",
+      "example": "We can get by on one car if I take transit to work.",
+      "distractors": [
+        "thrive",
+        "pass",
+        "surrender"
+      ]
+    },
+    {
+      "id": "V-ph-025",
+      "deck": "phrasal",
+      "front": "kick off",
+      "back": "begin",
+      "example": "The winter carnival kicks off with fireworks on Friday.",
+      "distractors": [
+        "end",
+        "cancel",
+        "postpone"
+      ]
+    },
+    {
+      "id": "V-ph-026",
+      "deck": "phrasal",
+      "front": "wrap up",
+      "back": "conclude",
+      "example": "Let's wrap up the meeting; it's almost five.",
+      "distractors": [
+        "begin",
+        "extend",
+        "interrupt"
+      ]
+    },
+    {
+      "id": "V-ph-027",
+      "deck": "phrasal",
+      "front": "hold off on",
+      "back": "delay",
+      "example": "We're holding off on buying a car until the spring.",
+      "distractors": [
+        "rush",
+        "insist on",
+        "cancel"
+      ]
+    },
+    {
+      "id": "V-ph-028",
+      "deck": "phrasal",
+      "front": "weigh in",
+      "back": "give an opinion",
+      "example": "Several residents weighed in on the proposed tower at the public meeting.",
+      "distractors": [
+        "stay silent",
+        "measure",
+        "decide alone"
+      ]
+    },
+    {
+      "id": "V-ph-029",
+      "deck": "phrasal",
+      "front": "opt out",
+      "back": "choose not to participate",
+      "example": "You can opt out of the dental plan if your spouse's plan covers you.",
+      "distractors": [
+        "choose to join",
+        "be excluded",
+        "drop out of school"
+      ]
+    },
+    {
+      "id": "V-ph-030",
+      "deck": "phrasal",
+      "front": "set aside",
+      "back": "reserve",
+      "example": "Try to set aside a little money each month for your TFSA.",
+      "distractors": [
+        "spend",
+        "borrow",
+        "lend"
+      ]
+    },
+    {
+      "id": "V-ph-031",
+      "deck": "phrasal",
+      "front": "rule out",
+      "back": "exclude",
+      "example": "The doctor has ruled out a fracture, but she wants an MRI.",
+      "distractors": [
+        "confirm",
+        "govern",
+        "include"
+      ]
+    },
+    {
+      "id": "V-ph-032",
+      "deck": "phrasal",
+      "front": "step down",
+      "back": "resign",
+      "example": "The board chair announced she will step down in June.",
+      "distractors": [
+        "get promoted",
+        "walk downstairs",
+        "apologize"
+      ]
+    },
+    {
+      "id": "V-ph-033",
+      "deck": "phrasal",
+      "front": "crack down on",
+      "back": "enforce rules strictly against",
+      "example": "Police are cracking down on drivers using their phones.",
+      "distractors": [
+        "ignore",
+        "encourage",
+        "break apart"
+      ]
+    },
+    {
+      "id": "V-ph-034",
+      "deck": "phrasal",
+      "front": "drum up",
+      "back": "generate",
+      "example": "The bookstore held a reading to drum up interest in local authors.",
+      "distractors": [
+        "discourage",
+        "announce",
+        "lose"
+      ]
+    },
+    {
+      "id": "V-ph-035",
+      "deck": "phrasal",
+      "front": "brush up on",
+      "back": "refresh one's knowledge of",
+      "example": "I need to brush up on my French before the job interview.",
+      "distractors": [
+        "forget",
+        "clean",
+        "teach"
+      ]
+    },
+    {
+      "id": "V-ph-036",
+      "deck": "phrasal",
+      "front": "boil down to",
+      "back": "essentially be about",
+      "example": "The whole argument boils down to who pays for the fence.",
+      "distractors": [
+        "be unrelated to",
+        "be overheated",
+        "be exaggerated"
+      ]
+    },
+    {
+      "id": "V-ph-037",
+      "deck": "phrasal",
+      "front": "come down with",
+      "back": "catch",
+      "example": "Half the class came down with the flu last week.",
+      "distractors": [
+        "recover from",
+        "spread",
+        "prevent"
+      ]
+    },
+    {
+      "id": "V-ph-038",
+      "deck": "phrasal",
+      "front": "cut back on",
+      "back": "use less of",
+      "example": "We're cutting back on takeout to save for the trip.",
+      "distractors": [
+        "use more of",
+        "cut into pieces",
+        "give up entirely"
+      ]
+    },
+    {
+      "id": "V-ph-039",
+      "deck": "phrasal",
+      "front": "fend off",
+      "back": "repel",
+      "example": "The goalie fended off thirty shots in the third period.",
+      "distractors": [
+        "invite",
+        "attract",
+        "lose to"
+      ]
+    },
+    {
+      "id": "V-ph-040",
+      "deck": "phrasal",
+      "front": "dig into",
+      "back": "examine closely",
+      "example": "The auditor will dig into the hospital's spending records.",
+      "distractors": [
+        "ignore",
+        "bury",
+        "skim"
+      ]
+    },
+    {
+      "id": "V-ph-041",
+      "deck": "phrasal",
+      "front": "hash out",
+      "back": "negotiate in detail",
+      "example": "The two sides met overnight to hash out a deal.",
+      "distractors": [
+        "cook quickly",
+        "abandon",
+        "agree instantly"
+      ]
+    },
+    {
+      "id": "V-ph-042",
+      "deck": "phrasal",
+      "front": "pan out",
+      "back": "succeed as hoped",
+      "example": "If the job in Halifax doesn't pan out, I'll come back to Ottawa.",
+      "distractors": [
+        "fail completely",
+        "spread out",
+        "get cooked"
+      ]
+    },
+    {
+      "id": "V-ph-043",
+      "deck": "phrasal",
+      "front": "track down",
+      "back": "locate",
+      "example": "It took weeks to track down the original receipt.",
+      "distractors": [
+        "lose",
+        "follow loosely",
+        "report"
+      ]
+    },
+    {
+      "id": "V-ph-044",
+      "deck": "phrasal",
+      "front": "pull through",
+      "back": "recover",
+      "example": "The vet says the dog should pull through after surgery.",
+      "distractors": [
+        "collapse",
+        "pass through",
+        "relapse"
+      ]
+    },
+    {
+      "id": "V-ph-045",
+      "deck": "phrasal",
+      "front": "talk into",
+      "back": "persuade",
+      "example": "My coworker talked me into joining the hockey pool.",
+      "distractors": [
+        "discourage",
+        "lecture",
+        "interview"
+      ]
+    },
+    {
+      "id": "V-ph-046",
+      "deck": "phrasal",
+      "front": "frown upon",
+      "back": "disapprove of",
+      "example": "Leaving your cart in the parking lot is frowned upon here.",
+      "distractors": [
+        "approve of",
+        "ignore",
+        "be saddened by"
+      ]
+    },
+    {
+      "id": "V-ph-047",
+      "deck": "phrasal",
+      "front": "stock up on",
+      "back": "buy a large supply of",
+      "example": "People stocked up on bottled water before the storm.",
+      "distractors": [
+        "sell off",
+        "run out of",
+        "invest in"
+      ]
+    },
+    {
+      "id": "V-ph-048",
+      "deck": "phrasal",
+      "front": "jot down",
+      "back": "note quickly",
+      "example": "Let me jot down your licence plate number.",
+      "distractors": [
+        "erase",
+        "memorize",
+        "type carefully"
+      ]
+    },
+    {
+      "id": "V-ph-049",
+      "deck": "phrasal",
+      "front": "shell out",
+      "back": "spend reluctantly",
+      "example": "We had to shell out $400 for a new furnace filter system.",
+      "distractors": [
+        "earn",
+        "save",
+        "refund"
+      ]
+    },
+    {
+      "id": "V-ph-050",
+      "deck": "phrasal",
+      "front": "clear out",
+      "back": "empty",
+      "example": "We need to clear out the garage before the movers come.",
+      "distractors": [
+        "fill",
+        "lock",
+        "rent"
+      ]
+    },
+    {
+      "id": "V-st-001",
+      "deck": "stance",
+      "front": "is adamant that the fee must go",
+      "back": "insists the fee be removed",
+      "example": "The councillor is adamant that the fee must go before the next budget.",
+      "distractors": [
+        "tentatively suggests removing the fee",
+        "insists the fee be kept",
+        "is undecided about the fee"
+      ]
+    },
+    {
+      "id": "V-st-002",
+      "deck": "stance",
+      "front": "has reservations about the new schedule",
+      "back": "has some doubts about the schedule",
+      "example": "The union has reservations about the new schedule but will try it.",
+      "distractors": [
+        "is enthusiastic about the schedule",
+        "flatly rejects the schedule",
+        "is indifferent to the schedule"
+      ]
+    },
+    {
+      "id": "V-st-003",
+      "deck": "stance",
+      "front": "begs to differ",
+      "back": "politely disagrees",
+      "example": "The minister says wait times are improving, but the nurses' association begs to differ.",
+      "distractors": [
+        "strongly agrees",
+        "angrily refuses to listen",
+        "partly agrees"
+      ]
+    },
+    {
+      "id": "V-st-004",
+      "deck": "stance",
+      "front": "concedes that the plan has flaws",
+      "back": "admits the plan is imperfect",
+      "example": "The mayor concedes that the plan has flaws but says it's a start.",
+      "distractors": [
+        "denies the plan has flaws",
+        "insists the plan is a failure",
+        "suspects the plan has flaws"
+      ]
+    },
+    {
+      "id": "V-st-005",
+      "deck": "stance",
+      "front": "is wary of online lenders",
+      "back": "is cautious about online lenders",
+      "example": "The credit counsellor is wary of online lenders that promise instant approval.",
+      "distractors": [
+        "trusts online lenders",
+        "is terrified of online lenders",
+        "recommends online lenders"
+      ]
+    },
+    {
+      "id": "V-st-006",
+      "deck": "stance",
+      "front": "cautiously endorses the proposal",
+      "back": "gives the proposal guarded support",
+      "example": "The chamber of commerce cautiously endorses the proposal for a four-day week.",
+      "distractors": [
+        "gives the proposal full support",
+        "firmly opposes the proposal",
+        "has no view on the proposal"
+      ]
+    },
+    {
+      "id": "V-st-007",
+      "deck": "stance",
+      "front": "downplays the risks",
+      "back": "suggests the risks are minor",
+      "example": "The developer downplays the risks of building on the flood plain.",
+      "distractors": [
+        "exaggerates the risks",
+        "denies any risk exists",
+        "carefully explains the risks"
+      ]
+    },
+    {
+      "id": "V-st-008",
+      "deck": "stance",
+      "front": "is not entirely convinced",
+      "back": "has slight doubts",
+      "example": "The principal likes the idea but is not entirely convinced it will work.",
+      "distractors": [
+        "is completely sure",
+        "rejects the idea outright",
+        "has no opinion"
+      ]
+    },
+    {
+      "id": "V-st-009",
+      "deck": "stance",
+      "front": "flatly rejects the claim",
+      "back": "completely denies the claim",
+      "example": "The airline flatly rejects the claim that it overbooked the flight.",
+      "distractors": [
+        "partly accepts the claim",
+        "mildly questions the claim",
+        "fully accepts the claim"
+      ]
+    },
+    {
+      "id": "V-st-010",
+      "deck": "stance",
+      "front": "stops short of endorsing the candidate",
+      "back": "does not quite give the candidate support",
+      "example": "The newspaper praises her record but stops short of endorsing the candidate.",
+      "distractors": [
+        "gives the candidate full support",
+        "strongly opposes the candidate",
+        "endorses the candidate's opponent"
+      ]
+    },
+    {
+      "id": "V-st-011",
+      "deck": "stance",
+      "front": "is quick to point out",
+      "back": "eagerly notes",
+      "example": "The coach is quick to point out that the team is still young.",
+      "distractors": [
+        "reluctantly admits",
+        "fails to mention",
+        "quietly denies"
+      ]
+    },
+    {
+      "id": "V-st-012",
+      "deck": "stance",
+      "front": "grudgingly accepts the ruling",
+      "back": "reluctantly agrees to the ruling",
+      "example": "The landlord grudgingly accepts the ruling from the tenancy board.",
+      "distractors": [
+        "eagerly agrees to the ruling",
+        "firmly refuses the ruling",
+        "plans to appeal the ruling"
+      ]
+    },
+    {
+      "id": "V-st-013",
+      "deck": "stance",
+      "front": "is skeptical of the figures",
+      "back": "doubts the figures",
+      "example": "The opposition critic is skeptical of the figures in the budget update.",
+      "distractors": [
+        "trusts the figures",
+        "is certain the figures are false",
+        "has produced the figures"
+      ]
+    },
+    {
+      "id": "V-st-014",
+      "deck": "stance",
+      "front": "voices strong support for the plan",
+      "back": "backs the plan enthusiastically",
+      "example": "The fire chief voices strong support for the plan to add a station.",
+      "distractors": [
+        "backs the plan half-heartedly",
+        "speaks against the plan",
+        "stays neutral on the plan"
+      ]
+    },
+    {
+      "id": "V-st-015",
+      "deck": "stance",
+      "front": "takes issue with the wording",
+      "back": "objects to the wording",
+      "example": "The advocacy group takes issue with the wording of the new policy.",
+      "distractors": [
+        "agrees with the wording",
+        "is curious about the wording",
+        "is furious about the wording"
+      ]
+    },
+    {
+      "id": "V-st-016",
+      "deck": "stance",
+      "front": "acknowledges the concern",
+      "back": "accepts the worry is valid",
+      "example": "The superintendent acknowledges the concern about crowded classrooms.",
+      "distractors": [
+        "dismisses the worry",
+        "shares the worry deeply",
+        "exaggerates the worry"
+      ]
+    },
+    {
+      "id": "V-st-017",
+      "deck": "stance",
+      "front": "dismisses the criticism as unfounded",
+      "back": "rejects the criticism as baseless",
+      "example": "The company dismisses the criticism as unfounded and points to its safety record.",
+      "distractors": [
+        "accepts the criticism",
+        "partly agrees with the criticism",
+        "repeats the criticism"
+      ]
+    },
+    {
+      "id": "V-st-018",
+      "deck": "stance",
+      "front": "remains noncommittal",
+      "back": "will not take a clear position",
+      "example": "Asked about the pipeline, the premier remains noncommittal.",
+      "distractors": [
+        "strongly supports it",
+        "firmly opposes it",
+        "has openly changed position"
+      ]
+    },
+    {
+      "id": "V-st-019",
+      "deck": "stance",
+      "front": "warns against rushing the rollout",
+      "back": "advises caution about moving too fast",
+      "example": "The auditor general warns against rushing the rollout of the new payroll system.",
+      "distractors": [
+        "encourages moving as fast as possible",
+        "forbids any rollout at all",
+        "has no concern about timing"
+      ]
+    },
+    {
+      "id": "V-st-020",
+      "deck": "stance",
+      "front": "is lukewarm about the idea",
+      "back": "shows little enthusiasm for the idea",
+      "example": "My manager is lukewarm about the idea of hybrid work.",
+      "distractors": [
+        "is very excited about the idea",
+        "is strongly against the idea",
+        "is mildly curious about the idea"
+      ]
+    },
+    {
+      "id": "V-st-021",
+      "deck": "stance",
+      "front": "wholeheartedly agrees",
+      "back": "agrees completely",
+      "example": "The board chair wholeheartedly agrees with the recommendation.",
+      "distractors": [
+        "agrees partly",
+        "disagrees mildly",
+        "agrees reluctantly"
+      ]
+    },
+    {
+      "id": "V-st-022",
+      "deck": "stance",
+      "front": "questions whether the money is well spent",
+      "back": "doubts the spending is worthwhile",
+      "example": "One taxpayer group questions whether the money is well spent.",
+      "distractors": [
+        "is certain the spending is wasteful",
+        "is sure the spending is worthwhile",
+        "wants even more spending"
+      ]
+    },
+    {
+      "id": "V-st-023",
+      "deck": "stance",
+      "front": "is broadly supportive",
+      "back": "generally favours it",
+      "example": "The teachers' federation is broadly supportive of the new curriculum.",
+      "distractors": [
+        "opposes it completely",
+        "supports every detail of it",
+        "is indifferent to it"
+      ]
+    },
+    {
+      "id": "V-st-024",
+      "deck": "stance",
+      "front": "has misgivings about the deal",
+      "back": "feels uneasy about the deal",
+      "example": "Some shareholders have misgivings about the deal.",
+      "distractors": [
+        "feels confident about the deal",
+        "is horrified by the deal",
+        "is excited by the deal"
+      ]
+    },
+    {
+      "id": "V-st-025",
+      "deck": "stance",
+      "front": "insists the delay was unavoidable",
+      "back": "firmly maintains the delay couldn't be helped",
+      "example": "The contractor insists the delay was unavoidable because of the supply shortage.",
+      "distractors": [
+        "admits the delay could have been avoided",
+        "suggests the delay might have been avoidable",
+        "doubts the delay was necessary"
+      ]
+    },
+    {
+      "id": "V-st-026",
+      "deck": "stance",
+      "front": "readily admits the mistake",
+      "back": "openly acknowledges the mistake",
+      "example": "The store manager readily admits the mistake and offers a refund.",
+      "distractors": [
+        "reluctantly acknowledges the mistake",
+        "firmly denies the mistake",
+        "vaguely hints at the mistake"
+      ]
+    },
+    {
+      "id": "V-st-027",
+      "deck": "stance",
+      "front": "is cautiously optimistic",
+      "back": "is hopeful but careful",
+      "example": "The doctor is cautiously optimistic about my recovery.",
+      "distractors": [
+        "is certain of success",
+        "is quite pessimistic",
+        "is indifferent to the outcome"
+      ]
+    },
+    {
+      "id": "V-st-028",
+      "deck": "stance",
+      "front": "strongly objects to the rezoning",
+      "back": "firmly opposes the rezoning",
+      "example": "The neighbourhood association strongly objects to the rezoning.",
+      "distractors": [
+        "mildly questions the rezoning",
+        "firmly supports the rezoning",
+        "quietly accepts the rezoning"
+      ]
+    },
+    {
+      "id": "V-st-029",
+      "deck": "stance",
+      "front": "hints that cuts are coming",
+      "back": "suggests indirectly that cuts are coming",
+      "example": "The finance minister hints that cuts are coming in the spring.",
+      "distractors": [
+        "states openly that cuts are coming",
+        "denies outright that cuts are coming",
+        "promises firmly that cuts are coming"
+      ]
+    },
+    {
+      "id": "V-st-030",
+      "deck": "stance",
+      "front": "maintains his innocence",
+      "back": "continues to deny wrongdoing",
+      "example": "The former treasurer maintains his innocence despite the audit.",
+      "distractors": [
+        "admits to wrongdoing",
+        "is unsure whether he did wrong",
+        "has stopped denying wrongdoing"
+      ]
+    },
+    {
+      "id": "V-st-031",
+      "deck": "stance",
+      "front": "is torn between the two offers",
+      "back": "finds it hard to choose",
+      "example": "My cousin is torn between the two offers, one in Regina and one in Winnipeg.",
+      "distractors": [
+        "strongly prefers the first offer",
+        "rejects both offers",
+        "has already chosen"
+      ]
+    },
+    {
+      "id": "V-st-032",
+      "deck": "stance",
+      "front": "pushes back on the deadline",
+      "back": "resists the deadline",
+      "example": "The design team pushes back on the deadline set by head office.",
+      "distractors": [
+        "welcomes the deadline",
+        "mildly questions the deadline",
+        "accepts the deadline"
+      ]
+    },
+    {
+      "id": "V-st-033",
+      "deck": "stance",
+      "front": "is open to the idea",
+      "back": "is willing to consider it",
+      "example": "Our landlord is open to the idea of letting us paint.",
+      "distractors": [
+        "has already accepted it",
+        "refuses to consider it",
+        "is eager to adopt it"
+      ]
+    },
+    {
+      "id": "V-st-034",
+      "deck": "stance",
+      "front": "speaks highly of her former manager",
+      "back": "praises her former manager",
+      "example": "She speaks highly of her former manager at the credit union.",
+      "distractors": [
+        "criticizes her former manager",
+        "barely mentions her former manager",
+        "merely tolerates her former manager"
+      ]
+    },
+    {
+      "id": "V-st-035",
+      "deck": "stance",
+      "front": "can't rule out further delays",
+      "back": "admits more delays are possible",
+      "example": "The transit authority can't rule out further delays on the LRT line.",
+      "distractors": [
+        "insists more delays are certain",
+        "says more delays are impossible",
+        "says more delays are likely"
+      ]
+    },
+    {
+      "id": "V-co-001",
+      "deck": "collocation",
+      "front": "meet a deadline",
+      "back": "finish on time",
+      "example": "We worked through the weekend to meet the deadline for the grant application.",
+      "distractors": [
+        "extend a due date",
+        "miss a due date",
+        "set a due date"
+      ]
+    },
+    {
+      "id": "V-co-002",
+      "deck": "collocation",
+      "front": "come into force",
+      "back": "become legally effective",
+      "example": "The new distracted-driving penalties come into force on July 1.",
+      "distractors": [
+        "be repealed",
+        "be proposed",
+        "be enforced by police"
+      ]
+    },
+    {
+      "id": "V-co-003",
+      "deck": "collocation",
+      "front": "exercise caution",
+      "back": "be careful",
+      "example": "Drivers are asked to exercise caution near the school zone.",
+      "distractors": [
+        "work out safely",
+        "be reckless",
+        "issue a warning"
+      ]
+    },
+    {
+      "id": "V-co-004",
+      "deck": "collocation",
+      "front": "file a complaint",
+      "back": "make a formal objection",
+      "example": "She filed a complaint with the condo board about the noise.",
+      "distractors": [
+        "organize documents",
+        "withdraw an objection",
+        "reply to an objection"
+      ]
+    },
+    {
+      "id": "V-co-005",
+      "deck": "collocation",
+      "front": "carry a balance",
+      "back": "not pay a credit card off in full",
+      "example": "If you carry a balance on that card, the interest is almost 20 percent.",
+      "distractors": [
+        "pay the card off in full",
+        "transfer money between accounts",
+        "check one's account online"
+      ]
+    },
+    {
+      "id": "V-co-006",
+      "deck": "collocation",
+      "front": "launch an investigation",
+      "back": "begin an official inquiry",
+      "example": "The ombudsman has launched an investigation into the billing errors.",
+      "distractors": [
+        "conclude an official inquiry",
+        "publish an inquiry's results",
+        "refuse to hold an inquiry"
+      ]
+    },
+    {
+      "id": "V-co-007",
+      "deck": "collocation",
+      "front": "pose a risk",
+      "back": "create a danger",
+      "example": "Loose shingles pose a risk to people walking below.",
+      "distractors": [
+        "eliminate a danger",
+        "take a chance",
+        "measure a danger"
+      ]
+    },
+    {
+      "id": "V-co-008",
+      "deck": "collocation",
+      "front": "strike a balance",
+      "back": "find a fair compromise",
+      "example": "The new bylaw tries to strike a balance between nightlife and sleep.",
+      "distractors": [
+        "lose one's footing",
+        "favour one side",
+        "go on strike"
+      ]
+    },
+    {
+      "id": "V-co-009",
+      "deck": "collocation",
+      "front": "raise concerns",
+      "back": "express worries",
+      "example": "Parents raised concerns about the lack of crossing guards.",
+      "distractors": [
+        "ease worries",
+        "increase worries",
+        "collect complaints"
+      ]
+    },
+    {
+      "id": "V-co-010",
+      "deck": "collocation",
+      "front": "renew a lease",
+      "back": "extend a rental agreement",
+      "example": "We decided to renew the lease for another year.",
+      "distractors": [
+        "end a rental agreement",
+        "buy the property",
+        "rent a car"
+      ]
+    },
+    {
+      "id": "V-co-011",
+      "deck": "collocation",
+      "front": "submit an application",
+      "back": "formally apply",
+      "example": "You must submit an application before the end of March.",
+      "distractors": [
+        "approve an applicant",
+        "withdraw an application",
+        "download a form"
+      ]
+    },
+    {
+      "id": "V-co-012",
+      "deck": "collocation",
+      "front": "reach a consensus",
+      "back": "agree as a group",
+      "example": "The committee couldn't reach a consensus on the new logo.",
+      "distractors": [
+        "take a majority vote",
+        "end without agreement",
+        "survey opinions"
+      ]
+    },
+    {
+      "id": "V-co-013",
+      "deck": "collocation",
+      "front": "address a problem",
+      "back": "deal with an issue",
+      "example": "The new manager promised to address the problem of late shipments.",
+      "distractors": [
+        "ignore an issue",
+        "create an issue",
+        "mention an issue in passing"
+      ]
+    },
+    {
+      "id": "V-co-014",
+      "deck": "collocation",
+      "front": "bear the cost",
+      "back": "pay for something",
+      "example": "Homeowners will bear the cost of replacing their lead pipes.",
+      "distractors": [
+        "avoid paying",
+        "estimate the price",
+        "receive a refund"
+      ]
+    },
+    {
+      "id": "V-co-015",
+      "deck": "collocation",
+      "front": "take precedence",
+      "back": "be more important than other things",
+      "example": "Patient safety takes precedence over cost savings.",
+      "distractors": [
+        "come later",
+        "be equally important",
+        "take a break"
+      ]
+    },
+    {
+      "id": "V-co-016",
+      "deck": "collocation",
+      "front": "run a deficit",
+      "back": "spend more than one takes in",
+      "example": "The province will run a deficit for the third year in a row.",
+      "distractors": [
+        "have a surplus",
+        "cut spending",
+        "balance the budget"
+      ]
+    },
+    {
+      "id": "V-co-017",
+      "deck": "collocation",
+      "front": "seek medical attention",
+      "back": "see a doctor",
+      "example": "If the swelling gets worse, seek medical attention right away.",
+      "distractors": [
+        "avoid treatment",
+        "become a doctor",
+        "notice symptoms"
+      ]
+    },
+    {
+      "id": "V-co-018",
+      "deck": "collocation",
+      "front": "book a follow-up",
+      "back": "schedule another appointment",
+      "example": "The receptionist asked me to book a follow-up in six weeks.",
+      "distractors": [
+        "cancel an appointment",
+        "write a report",
+        "pay a bill"
+      ]
+    },
+    {
+      "id": "V-co-019",
+      "deck": "collocation",
+      "front": "make a down payment",
+      "back": "pay an initial portion of the price",
+      "example": "They saved for five years to make a down payment on a townhouse.",
+      "distractors": [
+        "pay the full price",
+        "lower the price",
+        "miss a payment"
+      ]
+    },
+    {
+      "id": "V-co-020",
+      "deck": "collocation",
+      "front": "fall behind on rent",
+      "back": "be late paying rent",
+      "example": "After losing his job, he started to fall behind on rent.",
+      "distractors": [
+        "pay rent early",
+        "move out",
+        "pay too much rent"
+      ]
+    },
+    {
+      "id": "V-co-021",
+      "deck": "collocation",
+      "front": "a heavy workload",
+      "back": "a large amount of work",
+      "example": "With two colleagues on leave, I have a heavy workload this month.",
+      "distractors": [
+        "physically demanding labour",
+        "a short shift",
+        "a large paycheque"
+      ]
+    },
+    {
+      "id": "V-co-022",
+      "deck": "collocation",
+      "front": "a steep learning curve",
+      "back": "something hard to learn quickly",
+      "example": "The new accounting software has a steep learning curve.",
+      "distractors": [
+        "something easy to master",
+        "a slow decline",
+        "an uphill path"
+      ]
+    },
+    {
+      "id": "V-co-023",
+      "deck": "collocation",
+      "front": "draw attention to",
+      "back": "highlight",
+      "example": "The campaign aims to draw attention to food insecurity on campus.",
+      "distractors": [
+        "distract from",
+        "sketch",
+        "hide"
+      ]
+    },
+    {
+      "id": "V-co-024",
+      "deck": "collocation",
+      "front": "a sharp decline",
+      "back": "a sudden drop",
+      "example": "There has been a sharp decline in bee populations in the region.",
+      "distractors": [
+        "a gradual drop",
+        "a sudden rise",
+        "a minor dip"
+      ]
+    },
+    {
+      "id": "V-co-025",
+      "deck": "collocation",
+      "front": "meet the criteria",
+      "back": "satisfy the requirements",
+      "example": "Only families who meet the criteria will receive the benefit.",
+      "distractors": [
+        "set the requirements",
+        "fail the requirements",
+        "discuss the requirements"
+      ]
+    },
+    {
+      "id": "V-co-026",
+      "deck": "collocation",
+      "front": "reduce emissions",
+      "back": "release less pollution",
+      "example": "The plan aims to reduce emissions from city buses by half.",
+      "distractors": [
+        "release more pollution",
+        "measure pollution",
+        "ban vehicles"
+      ]
+    },
+    {
+      "id": "V-co-027",
+      "deck": "collocation",
+      "front": "a carbon footprint",
+      "back": "the greenhouse gas one produces",
+      "example": "Taking the train instead of flying shrinks your carbon footprint.",
+      "distractors": [
+        "a pollution fine",
+        "a recycling program",
+        "a fossil record"
+      ]
+    },
+    {
+      "id": "V-co-028",
+      "deck": "collocation",
+      "front": "hold a public consultation",
+      "back": "ask residents for input",
+      "example": "The city will hold a public consultation on the new park design.",
+      "distractors": [
+        "announce a final decision",
+        "hold a private meeting",
+        "survey staff only"
+      ]
+    },
+    {
+      "id": "V-co-029",
+      "deck": "collocation",
+      "front": "pass a bylaw",
+      "back": "approve a municipal rule",
+      "example": "Council passed a bylaw banning gas leaf blowers.",
+      "distractors": [
+        "break a municipal rule",
+        "propose a federal law",
+        "repeal a municipal rule"
+      ]
+    },
+    {
+      "id": "V-co-030",
+      "deck": "collocation",
+      "front": "affordable housing",
+      "back": "homes people on modest incomes can pay for",
+      "example": "The project includes 120 units of affordable housing.",
+      "distractors": [
+        "luxury homes",
+        "free government housing",
+        "temporary shelters"
+      ]
+    },
+    {
+      "id": "V-co-031",
+      "deck": "collocation",
+      "front": "proof of address",
+      "back": "a document showing where you live",
+      "example": "Bring two pieces of ID and proof of address to the library.",
+      "distractors": [
+        "a postal code",
+        "a photo ID",
+        "a moving notice"
+      ]
+    },
+    {
+      "id": "V-co-032",
+      "deck": "collocation",
+      "front": "a security deposit",
+      "back": "money held against possible damage",
+      "example": "The landlord kept part of our security deposit for the stained carpet.",
+      "distractors": [
+        "a monthly rent payment",
+        "a non-refundable fee",
+        "an insurance policy"
+      ]
+    },
+    {
+      "id": "V-co-033",
+      "deck": "collocation",
+      "front": "take into account",
+      "back": "consider",
+      "example": "The judge took into account his clean record.",
+      "distractors": [
+        "ignore",
+        "calculate",
+        "blame"
+      ]
+    },
+    {
+      "id": "V-co-034",
+      "deck": "collocation",
+      "front": "pay close attention",
+      "back": "watch carefully",
+      "example": "Pay close attention to the signs on the detour route.",
+      "distractors": [
+        "pay a fee",
+        "ignore",
+        "glance"
+      ]
+    },
+    {
+      "id": "V-co-035",
+      "deck": "collocation",
+      "front": "a conflict of interest",
+      "back": "a clash between personal gain and duty",
+      "example": "The councillor stepped out of the vote because of a conflict of interest.",
+      "distractors": [
+        "a disagreement between colleagues",
+        "a lack of interest",
+        "a legal dispute"
+      ]
+    },
+    {
+      "id": "V-co-036",
+      "deck": "collocation",
+      "front": "under warranty",
+      "back": "still covered by a repair guarantee",
+      "example": "Luckily, the dishwasher is still under warranty.",
+      "distractors": [
+        "no longer covered",
+        "under investigation",
+        "awaiting repair"
+      ]
+    },
+    {
+      "id": "V-co-037",
+      "deck": "collocation",
+      "front": "a pre-existing condition",
+      "back": "a health problem one already had",
+      "example": "The travel insurance doesn't cover a pre-existing condition.",
+      "distractors": [
+        "a new illness",
+        "a contract term",
+        "a temporary injury"
+      ]
+    },
+    {
+      "id": "V-co-038",
+      "deck": "collocation",
+      "front": "a prescription refill",
+      "back": "a renewed supply of medication",
+      "example": "I called the pharmacy to order a prescription refill.",
+      "distractors": [
+        "a new diagnosis",
+        "a pharmacy refund",
+        "a change of medication"
+      ]
+    },
+    {
+      "id": "V-co-039",
+      "deck": "collocation",
+      "front": "a mandatory evacuation",
+      "back": "an order that everyone must leave",
+      "example": "A mandatory evacuation was issued for the area near the wildfire.",
+      "distractors": [
+        "a voluntary departure",
+        "a fire drill",
+        "an order to stay indoors"
+      ]
+    },
+    {
+      "id": "V-co-040",
+      "deck": "collocation",
+      "front": "fulfil a commitment",
+      "back": "do what one promised",
+      "example": "The government says it will fulfil its commitment to build more daycare spaces.",
+      "distractors": [
+        "break a promise",
+        "make a promise",
+        "delay a promise"
+      ]
+    },
+    {
+      "id": "V-fe-001",
+      "deck": "feeling",
+      "front": "'Three times I've explained the form, and they still send it back blank. I'm at my wits' end.'",
+      "back": "exasperated",
+      "example": "At the passport office, the clerk sounded exasperated: 'Three times I've explained the form, and they still send it back blank. I'm at my wits' end.'",
+      "distractors": [
+        "ruffled",
+        "nostalgic",
+        "indifferent"
+      ]
+    },
+    {
+      "id": "V-fe-002",
+      "deck": "feeling",
+      "front": "'Honestly, whatever the council decides is fine by me. It doesn't affect my street.'",
+      "back": "apathetic",
+      "example": "Asked about the new bike lanes, one resident shrugged: 'Honestly, whatever the council decides is fine by me. It doesn't affect my street.'",
+      "distractors": [
+        "accepting",
+        "outraged",
+        "relieved"
+      ]
+    },
+    {
+      "id": "V-fe-003",
+      "deck": "feeling",
+      "front": "When the biopsy came back clear, she exhaled properly for the first time in a week.",
+      "back": "relief",
+      "example": "When the biopsy came back clear, she exhaled properly for the first time in a week and called her sister in Kelowna.",
+      "distractors": [
+        "elation",
+        "dread",
+        "guilt"
+      ]
+    },
+    {
+      "id": "V-fe-004",
+      "deck": "feeling",
+      "front": "'Oh sure, another world-class transit plan. Maybe we'll ride it in 2060.'",
+      "back": "cynical",
+      "example": "A caller to the radio show was unimpressed: 'Oh sure, another world-class transit plan. Maybe we'll ride it in 2060.'",
+      "distractors": [
+        "doubtful",
+        "hopeful",
+        "grateful"
+      ]
+    },
+    {
+      "id": "V-fe-005",
+      "deck": "feeling",
+      "front": "'He gets the corner office after six months? I've been here eight years.'",
+      "back": "resentment",
+      "example": "In the break room, Dana muttered, 'He gets the corner office after six months? I've been here eight years.'",
+      "distractors": [
+        "irritation",
+        "admiration",
+        "pity"
+      ]
+    },
+    {
+      "id": "V-fe-006",
+      "deck": "feeling",
+      "front": "'I'm not saying the new budgeting app is a scam, but I'd want to read the fine print first.'",
+      "back": "wary",
+      "example": "My dad wasn't sold: 'I'm not saying the new budgeting app is a scam, but I'd want to read the fine print first.'",
+      "distractors": [
+        "terrified",
+        "trusting",
+        "thrilled"
+      ]
+    },
+    {
+      "id": "V-fe-007",
+      "deck": "feeling",
+      "front": "'The guy who parks across my driveway every morning? I can barely stand to look at him.'",
+      "back": "contempt",
+      "example": "She rolled her eyes: 'The guy who parks across my driveway every morning? I can barely stand to look at him.'",
+      "distractors": [
+        "annoyance",
+        "sympathy",
+        "amusement"
+      ]
+    },
+    {
+      "id": "V-fe-008",
+      "deck": "feeling",
+      "front": "'You drove all the way from Moncton just to help me move? I don't know what to say.'",
+      "back": "gratitude",
+      "example": "Opening the door, Luc said, 'You drove all the way from Moncton just to help me move? I don't know what to say.'",
+      "distractors": [
+        "acknowledgement",
+        "suspicion",
+        "embarrassment"
+      ]
+    },
+    {
+      "id": "V-fe-009",
+      "deck": "feeling",
+      "front": "'A free cruise just for answering a phone survey? Sure it is.'",
+      "back": "dubious",
+      "example": "Grandma hung up and laughed: 'A free cruise just for answering a phone survey? Sure it is.'",
+      "distractors": [
+        "uncertain",
+        "credulous",
+        "delighted"
+      ]
+    },
+    {
+      "id": "V-fe-010",
+      "deck": "feeling",
+      "front": "'If the layoffs come, they come. There's nothing I can do about it now.'",
+      "back": "resigned",
+      "example": "At the plant gate, one worker said quietly, 'If the layoffs come, they come. There's nothing I can do about it now.'",
+      "distractors": [
+        "content",
+        "defiant",
+        "panicked"
+      ]
+    },
+    {
+      "id": "V-fe-011",
+      "deck": "feeling",
+      "front": "'She ran the whole fundraiser alone and still found time to bake for the volunteers. How does she do it?'",
+      "back": "admiring",
+      "example": "Talking about the school fundraiser, he said, 'She ran the whole thing alone and still found time to bake for the volunteers. How does she do it?'",
+      "distractors": [
+        "envious",
+        "suspicious",
+        "bored"
+      ]
+    },
+    {
+      "id": "V-fe-012",
+      "deck": "feeling",
+      "front": "'I keep refreshing the weather app. What if the flight's cancelled and I miss the wedding?'",
+      "back": "anxious",
+      "example": "The night before leaving Winnipeg, she texted, 'I keep refreshing the weather app. What if the flight's cancelled and I miss the wedding?'",
+      "distractors": [
+        "terrified",
+        "excited",
+        "indifferent"
+      ]
+    },
+    {
+      "id": "V-fe-013",
+      "deck": "feeling",
+      "front": "'Oh, lovely. The plow buried my car again. Just what I needed this morning.'",
+      "back": "sarcastic",
+      "example": "Shovel in hand, my neighbour called over, 'Oh, lovely. The plow buried my car again. Just what I needed this morning.'",
+      "distractors": [
+        "amused",
+        "grateful",
+        "sincere"
+      ]
+    },
+    {
+      "id": "V-fe-014",
+      "deck": "feeling",
+      "front": "'The shelter's been on that corner for thirty years and nobody from this office has ever volunteered there?'",
+      "back": "incredulous",
+      "example": "At the team meeting, the new hire asked, 'The shelter's been on that corner for thirty years and nobody from this office has ever volunteered there?'",
+      "distractors": [
+        "surprised",
+        "proud",
+        "indifferent"
+      ]
+    },
+    {
+      "id": "V-fe-015",
+      "deck": "feeling",
+      "front": "'I was the one who forgot to lock up. The whole break-in is on me.'",
+      "back": "remorseful",
+      "example": "The shift supervisor admitted, 'I was the one who forgot to lock up. The whole break-in is on me.'",
+      "distractors": [
+        "uneasy",
+        "defensive",
+        "relieved"
+      ]
+    },
+    {
+      "id": "V-fe-016",
+      "deck": "feeling",
+      "front": "'Fine, we'll try it your way, but if it falls apart, don't say I didn't warn you.'",
+      "back": "reluctant",
+      "example": "Finally my business partner sighed, 'Fine, we'll try it your way, but if it falls apart, don't say I didn't warn you.'",
+      "distractors": [
+        "hostile",
+        "eager",
+        "amused"
+      ]
+    },
+    {
+      "id": "V-fe-017",
+      "deck": "feeling",
+      "front": "'Ugh, that smell from the compost plant gets into everything. It's revolting.'",
+      "back": "disgusted",
+      "example": "One resident told the reporter, 'Ugh, that smell from the compost plant gets into everything. It's revolting.'",
+      "distractors": [
+        "displeased",
+        "intrigued",
+        "nostalgic"
+      ]
+    },
+    {
+      "id": "V-fe-018",
+      "deck": "feeling",
+      "front": "'I miss the old corner store. Mr. Lau knew every kid in the neighbourhood by name.'",
+      "back": "nostalgic",
+      "example": "Walking past the new condo tower, she said, 'I miss the old corner store. Mr. Lau knew every kid in the neighbourhood by name.'",
+      "distractors": [
+        "homesick",
+        "bitter",
+        "envious"
+      ]
+    },
+    {
+      "id": "V-fe-019",
+      "deck": "feeling",
+      "front": "'Wait, the meeting's moved to Thursday? And to the other building? Since when?'",
+      "back": "bewildered",
+      "example": "Checking his calendar, Raj said, 'Wait, the meeting's moved to Thursday? And to the other building? Since when?'",
+      "distractors": [
+        "uncertain",
+        "indignant",
+        "pleased"
+      ]
+    },
+    {
+      "id": "V-fe-020",
+      "deck": "feeling",
+      "front": "'They cut the after-school program without even asking parents? That's outrageous.'",
+      "back": "indignant",
+      "example": "At the board meeting, one father stood up: 'They cut the after-school program without even asking parents? That's outrageous.'",
+      "distractors": [
+        "disappointed",
+        "relieved",
+        "apathetic"
+      ]
+    },
+    {
+      "id": "V-fe-021",
+      "deck": "feeling",
+      "front": "'I'm sure the new manager means well. Let's give her a few weeks before we judge.'",
+      "back": "charitable",
+      "example": "When the team started complaining, Mei said, 'I'm sure the new manager means well. Let's give her a few weeks before we judge.'",
+      "distractors": [
+        "adoring",
+        "dismissive",
+        "suspicious"
+      ]
+    },
+    {
+      "id": "V-fe-022",
+      "deck": "feeling",
+      "front": "'Well, look who finally showed up. Only forty minutes late. Again.'",
+      "back": "reproachful",
+      "example": "As her brother walked into the restaurant, she said, 'Well, look who finally showed up. Only forty minutes late. Again.'",
+      "distractors": [
+        "teasing",
+        "worried",
+        "grateful"
+      ]
+    },
+    {
+      "id": "V-fe-023",
+      "deck": "feeling",
+      "front": "'I don't care what the reviews say. That course changed my career, and I'd defend it to anyone.'",
+      "back": "devoted",
+      "example": "When a colleague mocked the night class, Ana said, 'I don't care what the reviews say. That course changed my career, and I'd defend it to anyone.'",
+      "distractors": [
+        "lukewarm",
+        "nostalgic",
+        "indifferent"
+      ]
+    },
+    {
+      "id": "V-fe-024",
+      "deck": "feeling",
+      "front": "'My neighbour's kid just got into McGill on a full scholarship. Must be nice.'",
+      "back": "envious",
+      "example": "Over coffee, Tom said with a tight smile, 'My neighbour's kid just got into McGill on a full scholarship. Must be nice.'",
+      "distractors": [
+        "admiring",
+        "fearful",
+        "apathetic"
+      ]
+    },
+    {
+      "id": "V-fe-025",
+      "deck": "feeling",
+      "front": "'The landlord swore he'd fix the heat by Friday. That was three Fridays ago.'",
+      "back": "disillusioned",
+      "example": "Wrapped in a blanket, my roommate said, 'The landlord swore he'd fix the heat by Friday. That was three Fridays ago.'",
+      "distractors": [
+        "doubtful",
+        "hopeful",
+        "furious"
+      ]
+    },
+    {
+      "id": "V-pr-001",
+      "deck": "precision",
+      "front": "the bus is bad a lot",
+      "back": "the bus is frequently late",
+      "example": "Honestly, the bus is bad a lot, so I've started cycling to work in Halifax.",
+      "distractors": [
+        "the bus is catastrophically dysfunctional",
+        "the bus is of a frequently late nature",
+        "the bus is always cancelled"
+      ]
+    },
+    {
+      "id": "V-pr-002",
+      "deck": "precision",
+      "front": "lots of people came to the thing",
+      "back": "the open house drew a large crowd",
+      "example": "Lots of people came to the thing at the community centre on Saturday.",
+      "distractors": [
+        "the open house drew an unprecedented multitude",
+        "lots of persons attended the event thing",
+        "the open house drew a few neighbours"
+      ]
+    },
+    {
+      "id": "V-pr-003",
+      "deck": "precision",
+      "front": "the apartment is kind of small",
+      "back": "the apartment is a bit cramped for two",
+      "example": "The apartment is kind of small, but the location near the subway is great.",
+      "distractors": [
+        "the apartment is claustrophobically minuscule",
+        "the apartment is of small-ish dimensions",
+        "the apartment is spacious for two"
+      ]
+    },
+    {
+      "id": "V-pr-004",
+      "deck": "precision",
+      "front": "my boss was not happy",
+      "back": "my manager was clearly frustrated",
+      "example": "When the shipment arrived late again, my boss was not happy.",
+      "distractors": [
+        "my manager was apoplectic with rage",
+        "my boss was in a state of unhappiness",
+        "my manager was quietly pleased"
+      ]
+    },
+    {
+      "id": "V-pr-005",
+      "deck": "precision",
+      "front": "it's good for the environment",
+      "back": "it keeps household waste out of landfill",
+      "example": "The green bin program is good for the environment, according to the city.",
+      "distractors": [
+        "it single-handedly saves the planet",
+        "it does environmental goodness",
+        "it sends more waste to landfill"
+      ]
+    },
+    {
+      "id": "V-pr-006",
+      "deck": "precision",
+      "front": "the price went up a lot",
+      "back": "the price nearly doubled over the year",
+      "example": "The price of my car insurance went up a lot after I moved to Brampton.",
+      "distractors": [
+        "the price skyrocketed astronomically",
+        "the price did a big going up",
+        "the price dipped slightly"
+      ]
+    },
+    {
+      "id": "V-pr-007",
+      "deck": "precision",
+      "front": "the park has stuff for kids",
+      "back": "the park has a splash pad and a climbing wall",
+      "example": "The park near our place has stuff for kids, so we go most evenings.",
+      "distractors": [
+        "the park offers an infinite array of juvenile amenities",
+        "the park has kid things and such stuff",
+        "the park has only an off-leash dog area"
+      ]
+    },
+    {
+      "id": "V-pr-008",
+      "deck": "precision",
+      "front": "he's good at his job",
+      "back": "he handles difficult customers calmly",
+      "example": "My brother is good at his job at the call centre.",
+      "distractors": [
+        "he is a peerless virtuoso of customer relations",
+        "he is very goodly in his job",
+        "he avoids difficult customers"
+      ]
+    },
+    {
+      "id": "V-pr-009",
+      "deck": "precision",
+      "front": "the weather was bad",
+      "back": "freezing rain made the sidewalks treacherous",
+      "example": "The weather was bad, so half the staff worked from home.",
+      "distractors": [
+        "apocalyptic weather devastated everything",
+        "the weather was of a bad nature",
+        "light drizzle fell briefly"
+      ]
+    },
+    {
+      "id": "V-pr-010",
+      "deck": "precision",
+      "front": "it helps you save money",
+      "back": "it lowers your monthly hydro bill",
+      "example": "Switching to LED bulbs helps you save money.",
+      "distractors": [
+        "it makes you fabulously wealthy",
+        "it is a helper of money saving",
+        "it raises your monthly hydro bill"
+      ]
+    },
+    {
+      "id": "V-pr-011",
+      "deck": "precision",
+      "front": "people don't like the new rule",
+      "back": "residents have pushed back against the bylaw",
+      "example": "People don't like the new rule about overnight street parking.",
+      "distractors": [
+        "the populace is in open revolt over the bylaw",
+        "people are not liking the rule thing",
+        "residents have welcomed the bylaw"
+      ]
+    },
+    {
+      "id": "V-pr-012",
+      "deck": "precision",
+      "front": "the class was boring",
+      "back": "the lecture was dry and repetitive",
+      "example": "The class was boring, but the textbook turned out to be useful.",
+      "distractors": [
+        "the lecture was soul-crushingly interminable",
+        "the class was in a boring way",
+        "the lecture was lively and varied"
+      ]
+    },
+    {
+      "id": "V-pr-013",
+      "deck": "precision",
+      "front": "she was really tired",
+      "back": "she was running on four hours' sleep",
+      "example": "After the night shift, she was really tired.",
+      "distractors": [
+        "she was utterly annihilated by exhaustion",
+        "she was very much tired-like",
+        "she was well rested"
+      ]
+    },
+    {
+      "id": "V-pr-014",
+      "deck": "precision",
+      "front": "the food was nice",
+      "back": "the soup was hearty and well seasoned",
+      "example": "The food was nice at that little diner outside Kamloops.",
+      "distractors": [
+        "the soup was a transcendent culinary revelation",
+        "the food was nice-tasting and good",
+        "the soup was bland and watery"
+      ]
+    },
+    {
+      "id": "V-pr-015",
+      "deck": "precision",
+      "front": "there was a lot of traffic",
+      "back": "it was bumper-to-bumper on the Gardiner",
+      "example": "There was a lot of traffic, so I missed the start of the game.",
+      "distractors": [
+        "an unfathomable ocean of vehicles engulfed us",
+        "there were much traffics on the road",
+        "traffic was light on the Gardiner"
+      ]
+    },
+    {
+      "id": "V-pr-016",
+      "deck": "precision",
+      "front": "the school has problems",
+      "back": "the school is short of qualified math teachers",
+      "example": "Everyone knows the school has problems, but nobody talks about them.",
+      "distractors": [
+        "the school is in irreversible educational collapse",
+        "the school has some problem issues",
+        "the school has a surplus of math teachers"
+      ]
+    },
+    {
+      "id": "V-pr-017",
+      "deck": "precision",
+      "front": "it's a big thing for families",
+      "back": "it eases the burden of daycare costs",
+      "example": "The $10-a-day child care plan is a big thing for families.",
+      "distractors": [
+        "it is a monumental paradigm shift",
+        "it is a big family thing",
+        "it raises daycare costs"
+      ]
+    },
+    {
+      "id": "V-pr-018",
+      "deck": "precision",
+      "front": "he changed jobs",
+      "back": "he moved from retail into logistics",
+      "example": "Last year he changed jobs and now works near the airport.",
+      "distractors": [
+        "he underwent a profound professional metamorphosis",
+        "he did a changing of jobs",
+        "he stayed in retail"
+      ]
+    },
+    {
+      "id": "V-pr-019",
+      "deck": "precision",
+      "front": "the neighbourhood is nice",
+      "back": "the neighbourhood is quiet and walkable",
+      "example": "The neighbourhood is nice, and the schools are close by.",
+      "distractors": [
+        "the neighbourhood is an idyllic utopia",
+        "the neighbourhood is nice-ish",
+        "the neighbourhood is busy and car-dependent"
+      ]
+    },
+    {
+      "id": "V-pr-020",
+      "deck": "precision",
+      "front": "it was a bad experience",
+      "back": "the delay cost us a night's hotel booking",
+      "example": "The trip to Montreal was a bad experience from start to finish.",
+      "distractors": [
+        "it was the most catastrophic ordeal imaginable",
+        "it was an experience of badness",
+        "the flight left exactly on time"
+      ]
+    },
+    {
+      "id": "V-pr-021",
+      "deck": "precision",
+      "front": "things are expensive now",
+      "back": "groceries cost noticeably more than last year",
+      "example": "Things are expensive now, so we've stopped eating out.",
+      "distractors": [
+        "groceries have become astronomically unaffordable",
+        "things are of a high expense",
+        "groceries cost slightly less than last year"
+      ]
+    },
+    {
+      "id": "V-pr-022",
+      "deck": "precision",
+      "front": "he said some stuff about the plan",
+      "back": "he raised two objections to the plan",
+      "example": "At the meeting, he said some stuff about the plan, but I didn't catch it all.",
+      "distractors": [
+        "he unleashed a devastating critique of the plan",
+        "he said plan-related stuffs",
+        "he praised every part of the plan"
+      ]
+    },
+    {
+      "id": "V-pr-023",
+      "deck": "precision",
+      "front": "it's hard to find a doctor",
+      "back": "few clinics are accepting new patients",
+      "example": "In our town, it's hard to find a doctor who's taking new patients.",
+      "distractors": [
+        "medical care has entirely vanished",
+        "doctor-finding is a hardness",
+        "most clinics are accepting new patients"
+      ]
+    },
+    {
+      "id": "V-pr-024",
+      "deck": "precision",
+      "front": "the house needs work",
+      "back": "the roof needs reshingling and the furnace is failing",
+      "example": "The house needs work, but the asking price reflects that.",
+      "distractors": [
+        "the house is a crumbling ruin beyond salvation",
+        "the house is needing some works",
+        "the house has just been fully renovated"
+      ]
+    },
+    {
+      "id": "V-pr-025",
+      "deck": "precision",
+      "front": "my friend is really into hiking",
+      "back": "my friend hikes the Bruce Trail most weekends",
+      "example": "My friend is really into hiking, so she knows all the trails near Owen Sound.",
+      "distractors": [
+        "my friend is obsessively consumed by hiking",
+        "my friend is into the hiking things",
+        "my friend hikes about once a year"
+      ]
+    },
+    {
+      "id": "V-pr-026",
+      "deck": "precision",
+      "front": "the meeting went badly",
+      "back": "the meeting ended without a decision",
+      "example": "The meeting went badly, and we have to start over next week.",
+      "distractors": [
+        "the meeting was an unmitigated catastrophe",
+        "the meeting went in bad ways",
+        "the meeting reached a clear decision"
+      ]
+    },
+    {
+      "id": "V-pr-027",
+      "deck": "precision",
+      "front": "it's convenient",
+      "back": "it's a five-minute walk from the SkyTrain",
+      "example": "The new apartment is convenient for both of our commutes.",
+      "distractors": [
+        "it is supremely and unbeatably accessible",
+        "it has a lot of convenience",
+        "it's a forty-minute drive from the SkyTrain"
+      ]
+    },
+    {
+      "id": "V-pr-028",
+      "deck": "precision",
+      "front": "the kids were loud",
+      "back": "the kids were shrieking in the hallway",
+      "example": "The kids were loud, so I couldn't hear the phone call.",
+      "distractors": [
+        "the kids generated a deafening cacophony",
+        "the kids were being loudly",
+        "the kids were whispering in the hallway"
+      ]
+    },
+    {
+      "id": "V-pr-029",
+      "deck": "precision",
+      "front": "there was a problem with my order",
+      "back": "the courier delivered the wrong size",
+      "example": "There was a problem with my order, so I called customer service.",
+      "distractors": [
+        "my order was a complete and utter disaster",
+        "my order had a problem thing",
+        "the courier delivered the right size early"
+      ]
+    },
+    {
+      "id": "V-pr-030",
+      "deck": "precision",
+      "front": "the city should do something about it",
+      "back": "the city should add a crosswalk at that corner",
+      "example": "Kids cross there every morning, so the city should do something about it.",
+      "distractors": [
+        "the city must revolutionize all urban infrastructure",
+        "the city should do a something about it",
+        "the city should remove the crosswalk at that corner"
+      ]
+    }
+  ]
+}

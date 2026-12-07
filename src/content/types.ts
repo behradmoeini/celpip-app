@@ -45,7 +45,13 @@ export interface ListeningPart {
   speakers: Speaker[];
   sections: { turns: Turn[]; questions: MCQ[] }[]; // Part 1 has 3 sections; other parts have 1
   tier: 1 | 2 | 3;       // 1 official-sample level, 2 harder, 3 hardest
-  audio?: { sections: string[]; questions: string[][]; context?: string }; // URLs, filled by scripts/build-audio.mjs
+  audio?: ListeningAudio; // filled from src/content/audio-manifest.json (scripts/build-audio.mjs)
+}
+
+export interface ListeningAudio {
+  sections: string[];    // one file per section
+  cues?: number[][];     // per section: start time (s) of each turn
+  questions: string[][]; // per section: one file per spoken question (Parts 1-3 only)
 }
 
 export interface Diagram {

@@ -1,0 +1,758 @@
+{
+  "listening": [
+    {
+      "id": "L-s1-p1",
+      "set": "s1",
+      "part": 1,
+      "title": "A bike repair that keeps changing",
+      "context": "A woman brings her bicycle to a repair shop. You will hear a conversation between her and the mechanic in three sections.",
+      "speakers": [
+        { "id": "W", "name": "Leah", "gender": "f" },
+        { "id": "M", "name": "Marco", "gender": "m" }
+      ],
+      "tier": 1,
+      "sections": [
+        {
+          "turns": [
+            { "s": "M", "text": "Morning! What can I do for you?" },
+            { "s": "W", "text": "Hi. My bike's making this awful squealing noise when I brake, and the gears keep slipping, mostly on hills. I ride it to the hospital every day for work, so, um, it's kind of urgent." },
+            { "s": "M", "text": "Okay, let's have a look. Yeah, the back brake pads are almost worn through. That's your squeal. And the chain's pretty stretched, which is probably why it's skipping. Wheels look fine, though. I'd do our basic tune-up, that's sixty-five dollars, plus new pads and a new chain. So, around a hundred and ten, all in." },
+            { "s": "W", "text": "Okay. And when could it be ready?" },
+            { "s": "M", "text": "We're pretty backed up this week. Realistically, Thursday afternoon." },
+            { "s": "W", "text": "Thursday? It's only Monday! Could you just do the brakes today, and the rest later?" },
+            { "s": "M", "text": "I could, but honestly, if that chain snaps on a hill, that's a much bigger problem than a squeak. I'd rather do it all in one go." },
+            { "s": "W", "text": "Yeah, I guess that makes sense. Thursday, then. I'll take the bus until then." }
+          ],
+          "questions": [
+            {
+              "id": "L-s1-p1-q1",
+              "stem": "Why does the woman say the repair is urgent?",
+              "options": [
+                "The brakes have stopped working completely.",
+                "The chain broke while she was on a hill.",
+                "She depends on the bike for her commute.",
+                "She has a medical appointment at the hospital."
+              ],
+              "answer": 2,
+              "explain": "She says, \"I ride it to the hospital every day for work, so … it's kind of urgent.\" The hospital option echoes the word \"hospital\" but she goes there to work, not for an appointment; the brakes only squeal, so \"stopped working completely\" is too strong.",
+              "qtype": "reason",
+              "trap": "echo"
+            },
+            {
+              "id": "L-s1-p1-q2",
+              "stem": "What does the mechanic recommend?",
+              "options": [
+                "Doing all of the work at the same time",
+                "Replacing only the brake pads today",
+                "Putting a new wheel on the back",
+                "Taking the bus until the bike is ready"
+              ],
+              "answer": 0,
+              "explain": "Marco says, \"I'd rather do it all in one go.\" Fixing only the brakes today was the woman's own idea, which he turned down; taking the bus is also her plan, not his advice.",
+              "qtype": "detail",
+              "trap": "rejected"
+            },
+            {
+              "id": "L-s1-p1-q3",
+              "stem": "Which statement about this conversation is true?",
+              "options": [
+                "The tune-up costs about a hundred and ten dollars.",
+                "The shop has few other repairs this week.",
+                "The mechanic thinks the squealing is dangerous.",
+                "The woman will be without her bike for a few days."
+              ],
+              "answer": 3,
+              "explain": "It is Monday, the bike will be ready Thursday, and she says she will take the bus until then. A hundred and ten dollars is the total; the tune-up alone is sixty-five. The shop is \"pretty backed up\", and he calls the squeak the smaller problem.",
+              "qtype": "true-statement",
+              "trap": "attribute-swap"
+            }
+          ]
+        },
+        {
+          "turns": [
+            { "s": "M", "text": "Hi, Leah? It's Marco from the bike shop." },
+            { "s": "W", "text": "Oh, hi! Is it ready early?" },
+            { "s": "M", "text": "Uh, not quite, sorry. When I took the old chain off, I spotted a crack in the back rim. I missed it on Monday because there was so much dirt caked on the wheel. Anyway, it's not safe to ride on." },
+            { "s": "W", "text": "Oh no. So what does that mean?" },
+            { "s": "M", "text": "Well, there are two ways to go. I can order the exact same wheel, but it won't get here until next Tuesday. Or, I've got a second-hand wheel here in the shop that would fit. It's in good shape, and it's forty dollars instead of ninety." },
+            { "s": "W", "text": "Hmm. And if I go with the used one, would it still be ready Thursday?" },
+            { "s": "M", "text": "Friday morning at the earliest. I'd have to adjust the gears to match." },
+            { "s": "W", "text": "Honestly, another week on the bus would drive me crazy. Let's do the used one." },
+            { "s": "M", "text": "Sounds good. I'll get started." }
+          ],
+          "questions": [
+            {
+              "id": "L-s1-p1-q4",
+              "stem": "Why is the mechanic calling the woman?",
+              "options": [
+                "To tell her the bike is ready early",
+                "To explain a problem he found while working",
+                "To admit he forgot to check the wheels",
+                "To ask her to pick up a part from a supplier"
+              ],
+              "answer": 1,
+              "explain": "He found \"a crack in the back rim\" when he took the old chain off. \"Ready early\" is only the woman's hopeful guess. He did check the wheels on Monday but missed the crack, so \"forgot to check\" goes too far.",
+              "qtype": "purpose",
+              "trap": "echo"
+            },
+            {
+              "id": "L-s1-p1-q5",
+              "stem": "Why didn't the mechanic notice the crack on Monday?",
+              "options": [
+                "The wheel was too dirty to see it.",
+                "He was too busy with other repairs.",
+                "He had only looked at the brakes and chain.",
+                "It appeared when he removed the chain."
+              ],
+              "answer": 0,
+              "explain": "He says he missed it \"because there was so much dirt caked on the wheel.\" The shop was busy, but he never gives that as the reason; he had looked at the wheels (\"Wheels look fine\"), and he found the crack when removing the chain, not because of it.",
+              "qtype": "reason",
+              "trap": "added-cause"
+            },
+            {
+              "id": "L-s1-p1-q6",
+              "stem": "What does the woman decide to do?",
+              "options": [
+                "Wait for a brand-new wheel to arrive",
+                "Pick up her bike on Thursday as planned",
+                "Choose the less expensive wheel option",
+                "Keep riding her bike until next Tuesday"
+              ],
+              "answer": 2,
+              "explain": "She says, \"Let's do the used one,\" which costs forty dollars instead of ninety. Ordering the same wheel was offered and rejected because of the wait; with the used wheel it will be ready Friday, not Thursday.",
+              "qtype": "detail",
+              "trap": "rejected"
+            }
+          ]
+        },
+        {
+          "turns": [
+            { "s": "W", "text": "Hi, I'm here to pick up my bike. Leah?" },
+            { "s": "M", "text": "Right, the blue one. All done. Take it for a spin if you like." },
+            { "s": "W", "text": "Oh wow, it's so smooth. And quiet!" },
+            { "s": "M", "text": "Good. Now, I also swapped your gear cables while I was in there. New cables stretch a little, so the gears might click for the first week or so. Bring it back in a couple of weeks and I'll adjust them, no charge." },
+            { "s": "W", "text": "Great. So, what do I owe you?" },
+            { "s": "M", "text": "Well, it came to a hundred and fifty, but since I should have caught that crack the first time, I took twenty off. So, a hundred and thirty." },
+            { "s": "W", "text": "Oh, you really didn't have to do that. That's so decent of you." },
+            { "s": "M", "text": "Hey, you've been on the bus all week because of us. Oh, and with that used wheel, keep an eye on the tire pressure. The valve's a bit older." },
+            { "s": "W", "text": "Will do. I'll see you the week after next, then." }
+          ],
+          "questions": [
+            {
+              "id": "L-s1-p1-q7",
+              "stem": "How does the woman feel about the final bill?",
+              "options": [
+                "Suspicious",
+                "Impatient",
+                "Disappointed",
+                "Grateful"
+              ],
+              "answer": 3,
+              "explain": "When he takes twenty dollars off, she says, \"You really didn't have to do that. That's so decent of you.\" Impatience fits her earlier comment about the bus driving her crazy, not her reaction to the bill.",
+              "qtype": "attitude",
+              "trap": "partly-true"
+            },
+            {
+              "id": "L-s1-p1-q8",
+              "stem": "What will the woman most likely do in about two weeks?",
+              "options": [
+                "Have the old valve on the wheel replaced",
+                "Bring the bike back for a free adjustment",
+                "Pay the twenty dollars that was taken off",
+                "Order the original wheel from the shop"
+              ],
+              "answer": 1,
+              "explain": "He tells her to bring it back \"in a couple of weeks\" so he can adjust the cables at no charge, and she answers, \"I'll see you the week after next.\" He only asks her to watch the tire pressure because of the older valve; he does not suggest replacing it.",
+              "qtype": "prediction",
+              "trap": "echo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s1-p2",
+      "set": "s1",
+      "part": 2,
+      "title": "The renovation next door",
+      "context": "You will hear a conversation between two neighbours who meet outside their homes in the morning.",
+      "speakers": [
+        { "id": "W", "name": "Nadia", "gender": "f" },
+        { "id": "M", "name": "Greg", "gender": "m" }
+      ],
+      "tier": 1,
+      "sections": [
+        {
+          "turns": [
+            { "s": "M", "text": "Morning, Nadia. You look about as tired as I feel." },
+            { "s": "W", "text": "Oh, hi Greg. Yeah, I'm exhausted. Was that drilling next door at seven o'clock this morning, or did I dream it?" },
+            { "s": "M", "text": "Nope, you didn't dream it. They're redoing the whole basement at number twelve. My wife's been working from home this week, and she says it's been non-stop. Saws, hammering, the works." },
+            { "s": "W", "text": "It's the early start that gets me. I work evenings at the restaurant, so I don't get to bed till about one. Seven a.m. is basically the middle of the night for me." },
+            { "s": "M", "text": "Right, of course. Have you said anything to them?" },
+            { "s": "W", "text": "Not yet. I don't even know who lives there now. The house sold in the spring, and all I've seen is the contractor's van." },
+            { "s": "M", "text": "I met the owner once, actually. Her name's Joanne. Seems nice enough. I think she's staying with her sister in Burnaby until the work's done." },
+            { "s": "W", "text": "So she probably has no idea how loud it is." },
+            { "s": "M", "text": "Could be. You know, the city has a noise bylaw, but I'm pretty sure construction is allowed from seven on weekdays. So technically, they're within the rules." },
+            { "s": "W", "text": "Seriously? Seven? Well, there goes that idea. I was going to call the city." },
+            { "s": "M", "text": "I mean, you could, but they'd probably just tell you the same thing. And it might start things off on the wrong foot with her." },
+            { "s": "W", "text": "True. I don't want to be the cranky neighbour before we've even met. Maybe I'll just leave a note on the door?" },
+            { "s": "M", "text": "She's not living there, though, remember? Why don't you ask the contractor for her number? Then you could call her and explain your situation. Most people would be happy to have the crew start at eight if they knew." },
+            { "s": "W", "text": "Hmm. I guess that's more personal than a note. How long is this supposed to go on, anyway?" },
+            { "s": "M", "text": "She told me about six weeks." },
+            { "s": "W", "text": "Six weeks! Okay, that settles it. I'll catch the crew when they stop for lunch today." },
+            { "s": "M", "text": "Good plan. And in the meantime, I've got a box of those foam earplugs, the good ones. I'll drop some off tonight." },
+            { "s": "W", "text": "You're a lifesaver, Greg. Thanks." }
+          ],
+          "questions": [
+            {
+              "id": "L-s1-p2-q1",
+              "stem": "What are the neighbours mainly discussing?",
+              "options": [
+                "Whether to report a contractor to the city",
+                "How to deal with noise from a nearby house",
+                "How to welcome a new owner to the street",
+                "What the bylaw says about basement renovations"
+              ],
+              "answer": 1,
+              "explain": "The whole conversation is about the early drilling at number twelve and what Nadia should do about it. Calling the city is only one idea, and it is dropped (\"there goes that idea\"), so that option covers just part of the talk.",
+              "qtype": "gist",
+              "trap": "partly-true"
+            },
+            {
+              "id": "L-s1-p2-q2",
+              "stem": "Why is the early noise especially hard on the woman?",
+              "options": [
+                "She has to get up at seven for her job.",
+                "Her bedroom is right beside the basement.",
+                "She works from home during the day.",
+                "Her job keeps her up very late at night."
+              ],
+              "answer": 3,
+              "explain": "She works evenings at a restaurant and does not get to bed till about one, so seven a.m. feels like the middle of the night. Working from home is true of Greg's wife, not Nadia.",
+              "qtype": "reason",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s1-p2-q3",
+              "stem": "What does the man suggest the woman do?",
+              "options": [
+                "Get the owner's phone number from the workers",
+                "Leave a message on the door of the house",
+                "Complain to the city about the start time",
+                "Ask the owner's sister to pass on a message"
+              ],
+              "answer": 0,
+              "explain": "Greg says, \"Why don't you ask the contractor for her number? Then you could call her.\" The note on the door was Nadia's idea, which Greg points out won't work because the owner isn't living there; calling the city was also dropped.",
+              "qtype": "detail",
+              "trap": "rejected"
+            },
+            {
+              "id": "L-s1-p2-q4",
+              "stem": "Why does the man mention the city's noise bylaw?",
+              "options": [
+                "To warn her that the crew is breaking the law",
+                "To prove that the owner is a careless neighbour",
+                "To show that a complaint to the city may not help",
+                "To explain why the work will take six weeks"
+              ],
+              "answer": 2,
+              "explain": "He says construction is allowed from seven, so \"technically, they're within the rules,\" and the city would \"probably just tell you the same thing.\" The crew is not breaking the law, which is the opposite of the first option; calling the owner careless is far stronger than anything he says.",
+              "qtype": "purpose",
+              "trap": "opposite"
+            },
+            {
+              "id": "L-s1-p2-q5",
+              "stem": "What will the woman probably do later today?",
+              "options": [
+                "Phone the city about the noise",
+                "Speak to the workers on their break",
+                "Pick up earplugs from the man's house",
+                "Call the owner's sister in Burnaby"
+              ],
+              "answer": 1,
+              "explain": "She says, \"I'll catch the crew when they stop for lunch today,\" to get the owner's number. Greg will bring the earplugs to her, so she does not need to collect them; calling the city was given up earlier.",
+              "qtype": "prediction",
+              "trap": "wrong-speaker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s1-p3",
+      "set": "s1",
+      "part": 3,
+      "title": "Sleep and shift work",
+      "context": "You will hear a radio host interviewing a guest about sleep and shift work.",
+      "speakers": [
+        { "id": "M", "name": "Kevin", "gender": "m" },
+        { "id": "W", "name": "Dr. Amira Haddad", "gender": "f" }
+      ],
+      "tier": 1,
+      "sections": [
+        {
+          "turns": [
+            { "s": "M", "text": "Welcome back to City Talk. My guest today studies sleep, and she's just wrapped up a two-year project with night-shift workers here in Halifax. Thanks for coming in." },
+            { "s": "W", "text": "Happy to be here, Kevin." },
+            { "s": "M", "text": "So, who exactly did you study?" },
+            { "s": "W", "text": "We followed about three hundred people: nurses, warehouse staff, and transit operators. Some worked permanent nights, and others rotated, so, days one week, nights the next." },
+            { "s": "M", "text": "And which group slept worse?" },
+            { "s": "W", "text": "People are often surprised by this, but it was the rotating group. Permanent night workers do adjust, at least partly. Their bodies figure out when sleep is coming. The people who switch every week never really get there, so they're always a bit jet-lagged." },
+            { "s": "M", "text": "What about the different jobs? Did that matter?" },
+            { "s": "W", "text": "It did, though not the way we expected. The nurses had the longest shifts, but the warehouse workers reported the most trouble falling asleep afterward. We think that's partly because their buildings are lit so brightly. Bright light at four in the morning tells your brain it's daytime." },
+            { "s": "M", "text": "Interesting. And the transit operators?" },
+            { "s": "W", "text": "They actually slept the longest of the three groups, mostly because many of them had fixed schedules and quiet bedrooms. A lot of them used blackout curtains, which help more than people think." },
+            { "s": "M", "text": "So, practical advice. If someone listening has just started nights, what should they do?" },
+            { "s": "W", "text": "The biggest thing is protecting the sleep you do get. Make the room truly dark, keep your phone in another room, and, this is the hard one, try to sleep at about the same time on your days off. Now, I'm not saying it's easy. Family and friends live on daytime schedules. But flipping back and forth every weekend basically turns you into a rotating worker." },
+            { "s": "M", "text": "What about coffee? I imagine that's how most people cope." },
+            { "s": "W", "text": "Coffee's fine at the start of a shift. The problem is a cup at five a.m. when you're planning to sleep at nine. It's still in your system." },
+            { "s": "M", "text": "And what's next for your team?" },
+            { "s": "W", "text": "We want to look at what employers can do. Our next study will change the lighting in a warehouse, dimmer, warmer light for the last few hours of the night, and see whether workers sleep better once they get home." },
+            { "s": "M", "text": "Fascinating. Thanks so much for joining us." }
+          ],
+          "questions": [
+            {
+              "id": "L-s1-p3-q1",
+              "stem": "Who is the woman most likely to be?",
+              "options": [
+                "A nurse who works permanent night shifts",
+                "A manager at a large warehouse",
+                "A scientist who led a study of workers",
+                "A doctor who treats patients with insomnia"
+              ],
+              "answer": 2,
+              "explain": "The host says she \"studies sleep\" and has finished a two-year project, and she says \"We followed about three hundred people\" and \"our next study.\" Nurses and warehouse staff were the people she studied, not her own job.",
+              "qtype": "inference",
+              "trap": "merged"
+            },
+            {
+              "id": "L-s1-p3-q2",
+              "stem": "According to the woman, which schedule was hardest on people's sleep?",
+              "options": [
+                "One that changed from week to week",
+                "One that was always at night",
+                "One with the longest hours",
+                "One that was fixed and predictable"
+              ],
+              "answer": 0,
+              "explain": "She says the rotating group slept worse because they \"switch every week\" and never adjust. Permanent night workers \"do adjust, at least partly\", and the longest shifts belonged to the nurses, who were not named as the worst sleepers.",
+              "qtype": "detail",
+              "trap": "attribute-swap"
+            },
+            {
+              "id": "L-s1-p3-q3",
+              "stem": "Why did the warehouse workers have trouble falling asleep?",
+              "options": [
+                "They worked longer shifts than the others.",
+                "They drank coffee near the end of their shifts.",
+                "Their bedrooms at home were too noisy.",
+                "Their workplaces had very strong lighting."
+              ],
+              "answer": 3,
+              "explain": "She links their trouble to buildings \"lit so brightly\" that the brain thinks it is daytime. The longest shifts belonged to the nurses; quiet bedrooms were mentioned for the transit operators.",
+              "qtype": "detail",
+              "trap": "attribute-swap"
+            },
+            {
+              "id": "L-s1-p3-q4",
+              "stem": "What helped the transit operators sleep longer than the other groups?",
+              "options": [
+                "Dimmer light during the last hours of work",
+                "Regular hours and a calm place to rest",
+                "Shorter shifts than the nurses had",
+                "Avoiding coffee completely"
+              ],
+              "answer": 1,
+              "explain": "She explains they had \"fixed schedules and quiet bedrooms.\" Dimmer, warmer light is what the next study will test in a warehouse, not something the operators had.",
+              "qtype": "detail",
+              "trap": "merged"
+            },
+            {
+              "id": "L-s1-p3-q5",
+              "stem": "What does the woman advise new night workers to do on their days off?",
+              "options": [
+                "Switch to daytime hours to see family",
+                "Never change their bedtime at all",
+                "Keep their sleep times fairly similar",
+                "Cut out coffee for the whole day"
+              ],
+              "answer": 2,
+              "explain": "She says to sleep \"at about the same time on your days off.\" She admits family lives on daytime schedules but warns that flipping back and forth is the problem; \"never change at all\" overstates her \"about the same time.\"",
+              "qtype": "detail",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s1-p3-q6",
+              "stem": "What will the woman's team study next?",
+              "options": [
+                "Whether blackout curtains help nurses",
+                "How coffee affects people on rotating shifts",
+                "Why rotating workers feel jet-lagged",
+                "Whether different workplace lighting improves sleep"
+              ],
+              "answer": 3,
+              "explain": "The next study will change a warehouse's lighting and check whether workers \"sleep better once they get home.\" Blackout curtains were mentioned for transit operators, and jet lag was used to describe results they already have.",
+              "qtype": "prediction",
+              "trap": "merged"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s1-p4",
+      "set": "s1",
+      "part": 4,
+      "title": "Borrow a drill from the library",
+      "context": "You will hear a news item from a local radio station.",
+      "speakers": [
+        { "id": "N", "name": "Claire Dubois", "gender": "f" }
+      ],
+      "tier": 1,
+      "sections": [
+        {
+          "turns": [
+            { "s": "N", "text": "The Riverside branch of the Thunder Bay Public Library is lending out something new this month: power tools. Since the program launched on October first, library card holders have been able to borrow drills, sanders, ladders and even a pressure washer, free of charge, for up to one week at a time." },
+            { "s": "N", "text": "The idea came from staff member Tom Okafor, who noticed patrons regularly asking where they could find tools for small home repairs. Okafor says many people in the neighbourhood rent apartments and simply don't have room to store equipment they might use twice a year." },
+            { "s": "N", "text": "So far, the response has been stronger than expected. Branch manager Lise Bergeron says all forty items were checked out within the first three days, and the waiting list for the pressure washer now has more than sixty names. Bergeron admits staff were nervous about damage, but she says only one item has come back broken: a ladder with a loose step." },
+            { "s": "N", "text": "The library is now asking residents to donate gently used tools, and it plans to offer free safety workshops starting in January. Borrowers must be eighteen or older and will be asked to sign a short agreement before taking anything home." }
+          ],
+          "questions": [
+            {
+              "id": "L-s1-p4-q1",
+              "stem": "The news item is mainly about",
+              "options": [
+                "a shortage of storage space in rented apartments",
+                "a workshop on using power tools safely",
+                "a staff member who repairs tools for the public",
+                "a new kind of borrowing at a local library"
+              ],
+              "answer": 3,
+              "explain": "The report opens with the library \"lending out something new … power tools\" and follows that program throughout. Storage space is only Okafor's reason for the idea, and the workshops are a future plan mentioned at the end.",
+              "qtype": "gist",
+              "trap": "partly-true"
+            },
+            {
+              "id": "L-s1-p4-q2",
+              "stem": "The program was first suggested by",
+              "options": [
+                "an employee who kept hearing the same question",
+                "the branch manager after a survey of residents",
+                "residents who wanted to donate their own tools",
+                "a renter who had no room for equipment"
+              ],
+              "answer": 0,
+              "explain": "Tom Okafor, a staff member, \"noticed patrons regularly asking\" where to find tools. Bergeron is the manager who reports the results, and renters without storage are the people Okafor describes, not the source of the idea.",
+              "qtype": "detail",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s1-p4-q3",
+              "stem": "Within its first few days, the program",
+              "options": [
+                "had sixty people borrowing the pressure washer",
+                "had begun accepting tools from residents",
+                "had lent out everything in its collection",
+                "had started a waiting list for ladders"
+              ],
+              "answer": 2,
+              "explain": "Bergeron says \"all forty items were checked out within the first three days.\" Sixty is the number of names now waiting for the pressure washer, not people who have borrowed it; donations are only being requested now.",
+              "qtype": "detail",
+              "trap": "echo"
+            },
+            {
+              "id": "L-s1-p4-q4",
+              "stem": "The branch manager's comments suggest she is",
+              "options": [
+                "confident that no tool will ever be damaged",
+                "relieved that so few tools have come back broken",
+                "frustrated by the length of the waiting list",
+                "unhappy with the quality of the library's ladders"
+              ],
+              "answer": 1,
+              "explain": "Two clues: staff \"were nervous about damage\", but \"only one item has come back broken.\" One broken ladder does not show she is unhappy with all the ladders, and \"no tool will ever be damaged\" is far too strong.",
+              "qtype": "inference",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s1-p4-q5",
+              "stem": "The report ends by",
+              "options": [
+                "describing plans and the rules for borrowers",
+                "asking listeners to join the waiting list",
+                "explaining why the program was created",
+                "praising the employee who had the idea"
+              ],
+              "answer": 0,
+              "explain": "The last paragraph covers future plans (donations, January workshops) and conditions (age eighteen, a signed agreement). The reason for the program comes in the second paragraph, not the ending.",
+              "qtype": "function",
+              "trap": "partly-true"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s1-p5",
+      "set": "s1",
+      "part": 5,
+      "title": "The garden's water bill",
+      "context": "Three volunteers at a community garden, Rosa, Owen and Jamal, stay behind after a work day to discuss a problem.",
+      "speakers": [
+        { "id": "A", "name": "Rosa", "gender": "f", "emoji": "👩", "tag": "the woman in the straw hat (left)" },
+        { "id": "B", "name": "Owen", "gender": "m", "emoji": "🧔", "tag": "the man with the grey beard (centre)" },
+        { "id": "C", "name": "Jamal", "gender": "m", "emoji": "👨", "tag": "the young man in the green hoodie (right)" }
+      ],
+      "tier": 1,
+      "sections": [
+        {
+          "turns": [
+            { "s": "A", "text": "Okay, thanks for staying after the work day, you two. I won't keep you long. So, the city sent our water bill for the season, and, well, it's gone from about six hundred dollars last year to eleven hundred." },
+            { "s": "B", "text": "Eleven hundred? Ouch. Is that because we used more?" },
+            { "s": "A", "text": "Not really. Our usage was about the same. They raised the rate for everyone in the spring." },
+            { "s": "B", "text": "Well, the simplest fix is the plot fees. We charge thirty dollars a season. If each of our forty plots paid twenty more, that's eight hundred dollars. Done, with some left over." },
+            { "s": "C", "text": "Hang on, though. Half our gardeners are retirees or families on tight budgets. The whole reason this garden exists is so people can grow food cheaply. A fifty-dollar plot isn't the end of the world for me, but for some folks it really is." },
+            { "s": "B", "text": "I hear you, but somebody has to pay the bill." },
+            { "s": "C", "text": "Sure, but what about rain barrels? The tool shed roof is huge. We could catch a lot of water off it for free." },
+            { "s": "B", "text": "In April, maybe. But it barely rains here in July, and that's when we water the most. I don't see barrels getting us very far." },
+            { "s": "A", "text": "They'd help a bit, though. And I was thinking about drip hoses on the bigger beds. Sprinklers lose a ton of water to evaporation." },
+            { "s": "B", "text": "Drip hoses aren't cheap, Rosa. For all the beds, we're talking four hundred dollars up front." },
+            { "s": "A", "text": "True. Okay, but one thing I don't want to do is cut back the watering days." },
+            { "s": "B", "text": "No, absolutely not. Remember two summers ago? Half the tomatoes died." },
+            { "s": "C", "text": "Agreed, that was a disaster. Oh, actually, the city has a green neighbourhoods grant. Up to a thousand dollars for projects that save water. The deadline's the end of the month." },
+            { "s": "B", "text": "Those grants take forever, though. And you never know if you'll get one." },
+            { "s": "C", "text": "Maybe, but drip hoses and barrels are exactly what it's for. I write applications like that at work. I could put one together this weekend." },
+            { "s": "A", "text": "Honestly, that would be amazing, Jamal. Here's what I suggest. We go ahead with the grant, and if we get it, it pays for the hoses and the barrels. As for the plot fees, that's not something the three of us should decide. Let's put it to all the members at the spring meeting." },
+            { "s": "B", "text": "Fair enough. I still think we'll end up raising them a bit, but okay." },
+            { "s": "C", "text": "That's all I'm asking." },
+            { "s": "A", "text": "Great. Jamal, could you send us a draft by Sunday night? Owen and I can read it over before it goes in." },
+            { "s": "C", "text": "Sure, no problem. I'll start on it tomorrow."}
+          ],
+          "questions": [
+            {
+              "id": "L-s1-p5-q1",
+              "stem": "What is the main purpose of the discussion?",
+              "options": [
+                "To decide how to cover a bigger water bill",
+                "To complain about the city's new water rates",
+                "To find out why the garden used more water",
+                "To set the plot fees for next season"
+              ],
+              "answer": 0,
+              "explain": "Rosa opens with the bill rising to eleven hundred dollars, and every proposal (fees, barrels, hoses, a grant) is a way to pay for or reduce it. Usage \"was about the same\", and the fee question is explicitly left for the members, so it is not decided here.",
+              "qtype": "gist",
+              "trap": "partly-true"
+            },
+            {
+              "id": "L-s1-p5-q2",
+              "stem": "According to the woman in the straw hat, why did the bill go up?",
+              "options": [
+                "The garden watered more often than before.",
+                "The sprinklers were wasting a lot of water.",
+                "The city began charging everyone more.",
+                "More plots were rented out this year."
+              ],
+              "answer": 2,
+              "explain": "Rosa says, \"They raised the rate for everyone in the spring,\" and that usage was about the same. Sprinklers losing water is her argument for drip hoses, not the cause of the increase.",
+              "qtype": "detail",
+              "trap": "added-cause"
+            },
+            {
+              "id": "L-s1-p5-q3",
+              "stem": "Why does the young man in the green hoodie object to higher plot fees?",
+              "options": [
+                "He could not afford a higher fee himself.",
+                "The extra money would not cover the bill.",
+                "All the members should be asked first.",
+                "Higher fees would defeat the garden's purpose."
+              ],
+              "answer": 3,
+              "explain": "Jamal says the garden exists \"so people can grow food cheaply\" and that many members are on tight budgets. He says the higher fee \"isn't the end of the world for me\", and asking all the members is Rosa's suggestion, not his reason.",
+              "qtype": "attribution",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s1-p5-q4",
+              "stem": "How does the man with the grey beard feel about the rain barrel idea?",
+              "options": [
+                "Enthusiastic",
+                "Sceptical",
+                "Hostile",
+                "Indifferent"
+              ],
+              "answer": 1,
+              "explain": "Owen says barrels might help in April but \"I don't see barrels getting us very far\" because July is dry. He doubts the idea but does not attack it, so \"hostile\" is too strong.",
+              "qtype": "attitude",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s1-p5-q5",
+              "stem": "What do all three volunteers agree on?",
+              "options": [
+                "Raising each plot fee by twenty dollars",
+                "Buying drip hoses for the larger beds",
+                "Not watering the garden any less often",
+                "Paying for the bill with a city grant"
+              ],
+              "answer": 2,
+              "explain": "Rosa does not want to \"cut back the watering days\", Owen says \"absolutely not\", and Jamal says \"Agreed.\" The fee rise is only Owen's idea, and Owen doubts the grant; the grant would also pay for hoses and barrels, not the bill.",
+              "qtype": "detail",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s1-p5-q6",
+              "stem": "By about how much has the garden's water bill gone up?",
+              "options": [
+                "$500",
+                "$600",
+                "$800",
+                "$1,100"
+              ],
+              "answer": 0,
+              "explain": "The bill went from about six hundred to eleven hundred dollars, an increase of about five hundred. Six hundred is last year's bill, eight hundred is what Owen's fee rise would raise, and eleven hundred is the new total.",
+              "qtype": "computed",
+              "trap": "echo"
+            },
+            {
+              "id": "L-s1-p5-q7",
+              "stem": "What does Owen, the man with the grey beard, think about the city grant?",
+              "options": [
+                "It is the simplest way to pay the bill.",
+                "It may be slow and is not guaranteed.",
+                "It is too small to pay for drip hoses.",
+                "It should only be spent on rain barrels."
+              ],
+              "answer": 1,
+              "explain": "Owen says, \"Those grants take forever, though. And you never know if you'll get one.\" He called the plot fees, not the grant, \"the simplest fix\", and a grant of up to a thousand dollars would cover four-hundred-dollar hoses.",
+              "qtype": "attribution",
+              "trap": "attribute-swap"
+            },
+            {
+              "id": "L-s1-p5-q8",
+              "stem": "Which question is left for a later meeting?",
+              "options": [
+                "Whether to apply for the city grant",
+                "Who will write the grant application",
+                "Whether to water the garden less often",
+                "Whether gardeners should pay more for plots"
+              ],
+              "answer": 3,
+              "explain": "Rosa says the plot fees are \"not something the three of us should decide\" and will go to all members at the spring meeting. The grant was approved, Jamal offered to write it, and all three rejected cutting watering days.",
+              "qtype": "detail",
+              "trap": "opposite"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s1-p6",
+      "set": "s1",
+      "part": 6,
+      "title": "Free weekend transit downtown?",
+      "context": "You will hear a radio report about a proposal for public transit in a Canadian city.",
+      "speakers": [
+        { "id": "N", "name": "Mark Ellison", "gender": "m" }
+      ],
+      "tier": 1,
+      "sections": [
+        {
+          "turns": [
+            { "s": "N", "text": "Should a bus ride downtown cost nothing on a Saturday? That's the question Saskatoon city council will debate next month, and it's already dividing people who usually find themselves on the same side." },
+            { "s": "N", "text": "The proposal comes from Councillor Daniel Osei, who wants to make all bus trips that begin or end in the downtown core free on Saturdays and Sundays for a two-year trial. Osei argues that weekend traffic downtown has become a real problem, with shoppers circling for parking and the main streets jammed with cars. “If we can get even a few thousand people out of their cars on weekends,” he says, “downtown becomes a nicer place to be for everyone.” He estimates the trial would cost about one point eight million dollars a year in lost fares, money he says could come from the city's parking revenue rather than from property taxes." },
+            { "s": "N", "text": "That funding plan is exactly what worries Hannah Kowalski, executive director of the Downtown Business Association. Kowalski says her members would welcome more weekend visitors, and she agrees that parking is a headache. But she points out that parking fees already pay for street cleaning and holiday events downtown. “We're not against free transit,” she says. “We're against paying for it by cutting the very services that bring people here.” Kowalski would like the province to share the cost, and she says her association will only back the plan if that happens." },
+            { "s": "N", "text": "Others question whether the trial would help the people who need transit most. Patricia Morrison, who chairs the group Bus Riders Saskatoon, points out that people who rely on buses every day tend to travel on weekdays, to jobs, classes and medical appointments. “Free rides to the farmers' market are nice,” Morrison says, “but a care aide taking two buses to work every morning won't save a cent.” Her group would prefer that the money go toward a cheaper monthly pass for low-income riders, a program Morrison says would cost about the same." },
+            { "s": "N", "text": "Osei responds that the two ideas aren't in competition. He says a free weekend trial would bring new riders onto the system, and that higher ridership would make the case for further fare discounts in the future. He also notes that several Canadian cities have tried free transit on certain days, though he admits the results have been mixed, with some seeing large jumps in ridership and others very little change." },
+            { "s": "N", "text": "Council will hear presentations from the public on November fourteenth. If the proposal is approved, the first free weekend would not come until next spring, as the transit department says it needs time to adjust schedules and add buses on the busiest routes." }
+          ],
+          "questions": [
+            {
+              "id": "L-s1-p6-q1",
+              "stem": "The report is mainly about",
+              "options": [
+                "a shortage of parking spaces in the downtown core",
+                "a new discount on monthly passes for low-income riders",
+                "a disagreement over a plan for free weekend bus trips",
+                "a council decision to make transit free on weekends"
+              ],
+              "answer": 2,
+              "explain": "The report presents Osei's proposal and the objections of Kowalski and Morrison; council has not yet voted. \"A council decision\" overstates a proposal that will only be debated next month, and the monthly-pass discount is Morrison's alternative, not the topic.",
+              "qtype": "gist",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s1-p6-q2",
+              "stem": "Kowalski's association will support the plan only if",
+              "options": [
+                "provincial money covers part of the cost",
+                "property taxes are used instead of parking fees",
+                "it brings more visitors downtown on weekends",
+                "parking downtown stays free on Saturdays"
+              ],
+              "answer": 0,
+              "explain": "Kowalski \"would like the province to share the cost\" and will \"only back the plan if that happens.\" Her members would welcome more visitors, but she does not make that the condition; property taxes are mentioned only by Osei.",
+              "qtype": "detail",
+              "trap": "partly-true"
+            },
+            {
+              "id": "L-s1-p6-q3",
+              "stem": "Morrison believes that free weekend transit would",
+              "options": [
+                "cost much more than a cheaper monthly pass",
+                "be paid for by cutting street cleaning",
+                "bring too many shoppers to the farmers' market",
+                "do little for people who ride to work on weekdays"
+              ],
+              "answer": 3,
+              "explain": "Morrison says daily riders travel on weekdays, and a care aide taking two buses to work \"won't save a cent.\" She says the pass program would cost \"about the same\"; the worry about street cleaning belongs to Kowalski.",
+              "qtype": "attribution",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s1-p6-q4",
+              "stem": "Osei thinks that a free weekend trial",
+              "options": [
+                "should be paid for out of property taxes",
+                "could help win lower fares later on",
+                "would double ridership, as in other cities",
+                "would compete with a cheaper monthly pass"
+              ],
+              "answer": 1,
+              "explain": "Osei says higher ridership \"would make the case for further fare discounts in the future.\" He admits results elsewhere were mixed, so \"double ridership\" is too strong, and he says the two ideas \"aren't in competition.\"",
+              "qtype": "attribution",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s1-p6-q5",
+              "stem": "If council approves the proposal, free weekend rides will",
+              "options": [
+                "be delayed while transit staff get ready",
+                "begin right after November fourteenth",
+                "be offered only on the busiest routes",
+                "go to low-income riders first"
+              ],
+              "answer": 0,
+              "explain": "The first free weekend \"would not come until next spring\" because the transit department needs time to adjust schedules and add buses. November fourteenth is the date of public presentations, and extra buses on the busiest routes are a preparation, not a limit on where rides are free.",
+              "qtype": "detail",
+              "trap": "merged"
+            },
+            {
+              "id": "L-s1-p6-q6",
+              "stem": "Which proposal would Morrison most likely support?",
+              "options": [
+                "Free parking downtown on Saturdays",
+                "Extra weekend buses to the farmers' market",
+                "Free transfers for people who take two buses to work",
+                "A free-transit trial on statutory holidays"
+              ],
+              "answer": 2,
+              "explain": "Two clues: Morrison wants help for weekday riders, and her example is a care aide \"taking two buses to work\" who gains nothing from free weekends. Weekend market buses and holiday trials have the same weakness she criticizes.",
+              "qtype": "extrapolation",
+              "trap": "echo"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

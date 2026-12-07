@@ -1,0 +1,553 @@
+{
+  "listening": [
+    {
+      "id": "L-s3-p1",
+      "set": "s3",
+      "part": 1,
+      "title": "The Missing Suitcase",
+      "context": "A woman whose suitcase did not arrive is speaking with a baggage-services agent at Saskatoon airport.",
+      "speakers": [
+        { "id": "M", "name": "Owen", "gender": "m" },
+        { "id": "W", "name": "Mireille", "gender": "f" }
+      ],
+      "tier": 3,
+      "sections": [
+        {
+          "turns": [
+            { "s": "M", "text": "Evening. You're the last one at the carousel, so I'm guessing something didn't show up?" },
+            { "s": "W", "text": "Yeah, my suitcase. Grey hard-shell, orange strap around the middle. I flew in from Toronto through Calgary, and, um, everybody else's bags came out but mine." },
+            { "s": "M", "text": "Okay, let me pull up your tag. Right... so it was checked in at Toronto, but there's no scan showing it was ever loaded. Most likely it's still sitting in Toronto. The first flight from there tomorrow lands at eleven-forty, and a courier would bring it to your hotel after that." },
+            { "s": "W", "text": "Eleven-forty? That's no good. I'm presenting to the city's utility board at nine, and the whole pitch is built around a demonstration. The prototype's in that bag. It's a little sensor that checks drinking water. Clothes I can live without." },
+            { "s": "M", "text": "Ah, that's a tough spot. I can't promise anything earlier, but I'll flag your file as urgent. In the meantime, if you need a toothbrush, a shirt, that kind of thing, hang on to the receipts. We reimburse up to a hundred dollars a day." },
+            { "s": "W", "text": "A shirt's the least of my worries, but fine." }
+          ],
+          "questions": [
+            {
+              "id": "L-s3-p1-q1",
+              "stem": "Which item in the suitcase matters most to the woman?",
+              "options": ["a toothbrush", "a device for testing water", "a change of clothes", "an orange luggage strap"],
+              "answer": 1,
+              "explain": "She says 'The prototype's in that bag. It's a little sensor that checks drinking water. Clothes I can live without.' The clothes are mentioned but explicitly dismissed, and the toothbrush and strap are only mentioned in passing.",
+              "qtype": "detail",
+              "trap": "echo"
+            },
+            {
+              "id": "L-s3-p1-q2",
+              "stem": "What does the agent offer to do for the woman?",
+              "options": ["pay for a replacement device", "guarantee delivery before nine", "give her a toothbrush and a shirt", "mark her file as a priority"],
+              "answer": 3,
+              "explain": "He says 'I'll flag your file as urgent.' 'Guarantee delivery before nine' is the most tempting but he says 'I can't promise anything earlier'; the toothbrush and shirt are things she may buy herself, not things he will give.",
+              "qtype": "detail",
+              "trap": "opposite"
+            },
+            {
+              "id": "L-s3-p1-q3",
+              "stem": "What does the agent say about the woman's expenses?",
+              "options": ["The airline will cover whatever the delay costs her.", "Receipts are only needed for amounts over a hundred dollars.", "She must buy her essentials at the airport shops.", "She can be repaid for basics, up to a daily limit."],
+              "answer": 3,
+              "explain": "'Hang on to the receipts. We reimburse up to a hundred dollars a day' means basics are repaid within a daily cap. 'Whatever the delay costs her' is too broad: the cover is limited to a hundred dollars a day and he gives no promise about her lost presentation.",
+              "qtype": "paraphrase",
+              "trap": "too-strong"
+            }
+          ]
+        },
+        {
+          "turns": [
+            { "s": "W", "text": "Hi, it's Mireille Tremblay again, the grey suitcase from last night? Sorry to call so early." },
+            { "s": "M", "text": "No worries, I'm back on the early shift. And I've actually got better news than I expected. Turns out it never stayed in Toronto at all. It made it to Calgary, and then somebody tossed it in the bin for the Regina flight. The night crew caught it before it went on the plane." },
+            { "s": "W", "text": "Oh, thank goodness. So where is it now?" },
+            { "s": "M", "text": "It's on the eight-oh-five out of Calgary, landing here at ten past nine." },
+            { "s": "W", "text": "Ten past nine. Of course. Ten minutes after I'm supposed to start." },
+            { "s": "M", "text": "Here's the thing, though. If it goes through the courier, it gets sorted with the morning deliveries and you might not see it till mid-afternoon. But if you come to the desk with photo ID and your file number, you can walk out with it twenty minutes after landing." },
+            { "s": "W", "text": "Okay... so if I can get my slot bumped to later in the morning, this might actually work. The board chair seemed pretty easygoing. I'll give her a shout right now." },
+            { "s": "M", "text": "Sounds like a plan. Ask for me when you get here." }
+          ],
+          "questions": [
+            {
+              "id": "L-s3-p1-q4",
+              "stem": "According to the agent, where was the suitcase overnight?",
+              "options": ["in Toronto", "in Regina", "in Calgary", "in Saskatoon"],
+              "answer": 2,
+              "explain": "'It made it to Calgary... The night crew caught it before it went on the plane', and it is now 'on the eight-oh-five out of Calgary'. Toronto was only his guess the night before ('it never stayed in Toronto at all'), and the Regina flight was caught before loading.",
+              "qtype": "detail",
+              "trap": "rejected"
+            },
+            {
+              "id": "L-s3-p1-q5",
+              "stem": "Why does the agent suggest the woman collect the suitcase herself?",
+              "options": ["She has to show photo ID before it can be released.", "Using the courier could leave her waiting for hours.", "The bag needs to be inspected after being misdirected.", "The night crew wants to return it to her personally."],
+              "answer": 1,
+              "explain": "'If it goes through the courier... you might not see it till mid-afternoon. But if you come to the desk... you can walk out with it twenty minutes after landing.' Photo ID is a condition of collecting, not the reason he suggests it.",
+              "qtype": "reason",
+              "trap": "partly-true"
+            },
+            {
+              "id": "L-s3-p1-q6",
+              "stem": "What will the woman probably do next?",
+              "options": ["ask to give her presentation later in the morning", "cancel the demonstration for the utility board", "wait at her hotel for the courier to arrive", "ask the agent to hold the bag until the afternoon"],
+              "answer": 0,
+              "explain": "'If I can get my slot bumped to later in the morning... I'll give her a shout right now' (her = the board chair). Waiting for the courier is the option the agent has just argued against, and nothing suggests she would cancel.",
+              "qtype": "prediction",
+              "trap": "rejected"
+            }
+          ]
+        },
+        {
+          "turns": [
+            { "s": "M", "text": "There you are. Grey shell, orange strap. That's yours, right?" },
+            { "s": "W", "text": "That's the one. Oh, hang on. The latch is cracked. And there's a huge scuff right across the... let me just open it. Okay. Okay, it powers up. The casing's a bit banged up, but it works." },
+            { "s": "M", "text": "Phew. Look, I'm really sorry about the latch. Here's a damage form. You don't have to fill it out now. You've got seven days, and you can do it online if that's easier." },
+            { "s": "W", "text": "Honestly, I'll take a scratched case over a no-show any day. The chair moved me to eleven-thirty, so I've even got time to grab a coffee." },
+            { "s": "M", "text": "Well, break a leg. And next time, maybe carry the gadget on with you." },
+            { "s": "W", "text": "Believe me, lesson learned." }
+          ],
+          "questions": [
+            {
+              "id": "L-s3-p1-q7",
+              "stem": "Which word best describes how the woman feels after checking the device?",
+              "options": ["indignant", "elated", "relieved", "indifferent"],
+              "answer": 2,
+              "explain": "She checks it nervously ('Okay. Okay, it powers up') and says 'I'll take a scratched case over a no-show any day'. 'Elated' is too strong for someone noting a cracked latch and a banged-up casing; 'indifferent' ignores her anxious check.",
+              "qtype": "attitude",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s3-p1-q8",
+              "stem": "Which statement is true?",
+              "options": ["She has a week to report the damage to her suitcase.", "The agent advises her to buy a sturdier suitcase.", "The device was too badly damaged to use.", "Her presentation has been put off until the next day."],
+              "answer": 0,
+              "explain": "'You've got seven days, and you can do it online'. The agent's advice is to 'carry the gadget on', not to buy a new case; the device 'works'; and the meeting moved to 'eleven-thirty' the same day.",
+              "qtype": "true-statement",
+              "trap": "too-strong"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s3-p2",
+      "set": "s3",
+      "part": 2,
+      "title": "After Mom's Fall",
+      "context": "A brother and sister are talking on the phone about their mother, who recently had a fall at home.",
+      "speakers": [
+        { "id": "M", "name": "Daniel", "gender": "m" },
+        { "id": "W", "name": "Roz", "gender": "f" }
+      ],
+      "tier": 3,
+      "sections": [
+        {
+          "turns": [
+            { "s": "M", "text": "So how's she doing today? Honestly." },
+            { "s": "W", "text": "Physically? Better. The cast comes off in three weeks. But Danny, I'm running on fumes. I'm over there every morning before work, I do her groceries, I sort her pills... and I've still got the kids. Something's gotta give." },
+            { "s": "M", "text": "I know. And I feel awful being five hours away. Look, what if I just paid for someone? A personal support worker a few mornings a week. It wouldn't break the bank for me." },
+            { "s": "W", "text": "That's generous, and I'm not saying no. But you know Mom. The last time somebody came in to do the floors, she followed the poor woman around the whole time and then redid half of it. She'd take it as us writing her off." },
+            { "s": "M", "text": "Fair. Okay, how about this. My job's fully remote now. I could come down one week a month and do the hands-on stuff, give you a real break." },
+            { "s": "W", "text": "That'd help, honestly. But what eats my time isn't just the hands-on stuff, it's the phone calls. The pharmacy, the physio clinic, the home-care forms from the province. I spend every lunch hour on hold." },
+            { "s": "M", "text": "Then hand all of that over to me. I can sit on hold in Ottawa just as easily as you can in Sudbury." },
+            { "s": "W", "text": "Deal. Gladly. Can I say something you won't like? At some point we should at least look at one of those retirement residences. Just look." },
+            { "s": "M", "text": "Roz, she'd never forgive us. She's lived in that house forty years." },
+            { "s": "W", "text": "I'm not saying move her tomorrow. I'm saying she fell on her own front steps and lay there twenty minutes before Mrs. Kowalski next door heard her." },
+            { "s": "M", "text": "Yeah. That part keeps me up at night too. Okay, what if we start smaller? One of those alarm pendants she can press if she goes down. That's not a nursing home, it's a necklace." },
+            { "s": "W", "text": "She'll call it a dog collar." },
+            { "s": "M", "text": "Probably. So we both sit her down. I'll drive down Friday, and we'll pitch the pendant together, and maybe float the cleaner as a treat rather than as help." },
+            { "s": "W", "text": "Two against one. She might actually go for it." }
+          ],
+          "questions": [
+            {
+              "id": "L-s3-p2-q1",
+              "stem": "What is the main issue the brother and sister are discussing?",
+              "options": ["sharing out their mother's care more evenly", "whether their mother should sell her house", "how to pay for their mother's medical treatment", "when their mother's cast will be removed"],
+              "answer": 0,
+              "explain": "Roz opens with 'I'm running on fumes... Something's gotta give', and the rest of the call is about what Daniel can take on. Selling the house is too broad: Roz only suggests they 'at least look at' a residence, and the cast is a passing detail.",
+              "qtype": "gist",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s3-p2-q2",
+              "stem": "What does Daniel agree to take over from his sister?",
+              "options": ["sorting out their mother's pills", "doing their mother's grocery shopping", "the calls to the clinics and agencies", "visiting their mother every second weekend"],
+              "answer": 2,
+              "explain": "Roz complains about 'the pharmacy, the physio clinic, the home-care forms... on hold', and Daniel says 'hand all of that over to me'. Pills and groceries are Roz's current tasks, and Daniel offered 'one week a month', not every second weekend.",
+              "qtype": "detail",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s3-p2-q3",
+              "stem": "Why does Roz doubt that hiring a support worker would work?",
+              "options": ["Her brother could not really afford it.", "The province would have to approve it first.", "Their mother already has someone to clean.", "Their mother would see it as being given up on."],
+              "answer": 3,
+              "explain": "'She'd take it as us writing her off', backed by the story of the floor cleaner. Cost is the most tempting distractor but Daniel says 'it wouldn't break the bank for me', so it is not Roz's reason.",
+              "qtype": "reason",
+              "trap": "opposite"
+            },
+            {
+              "id": "L-s3-p2-q4",
+              "stem": "What can we conclude about the mother's fall?",
+              "options": ["It was caused by ice on the front steps.", "She was on the ground for some time before help came.", "It has made her nervous about living alone.", "A neighbour saw it happen from next door."],
+              "answer": 1,
+              "explain": "She 'lay there twenty minutes before Mrs. Kowalski next door heard her', and Daniel's pendant idea ('she can press if she goes down') answers exactly that delay. Ice is never mentioned (an added cause), and it is Daniel, not the mother, who is said to be losing sleep.",
+              "qtype": "inference",
+              "trap": "added-cause"
+            },
+            {
+              "id": "L-s3-p2-q5",
+              "stem": "What do the brother and sister decide to do?",
+              "options": ["take their mother to see a retirement residence", "have Roz raise the pendant idea with their mother alone", "start a support worker on Friday morning", "speak to their mother together about an alarm device"],
+              "answer": 3,
+              "explain": "'So we both sit her down. I'll drive down Friday, and we'll pitch the pendant together.' Friday is when Daniel arrives, not when a worker starts; the residence was rejected for now ('she'd never forgive us').",
+              "qtype": "detail",
+              "trap": "rejected"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s3-p3",
+      "set": "s3",
+      "part": 3,
+      "title": "Why We Keep Paying",
+      "context": "A podcast host is interviewing a guest about why people keep paying for subscriptions they do not use.",
+      "speakers": [
+        { "id": "W", "name": "Hana", "gender": "f" },
+        { "id": "M", "name": "Ezra", "gender": "m" }
+      ],
+      "tier": 3,
+      "sections": [
+        {
+          "turns": [
+            { "s": "W", "text": "Welcome back to Small Change. My guest today teaches economics at a university in Winnipeg, and he's spent two years, quite literally, reading other people's bank statements. Ezra Whitlock, welcome." },
+            { "s": "M", "text": "Thanks, and to be clear, with their permission." },
+            { "s": "W", "text": "Of course. So what did you find?" },
+            { "s": "M", "text": "We followed about nine hundred households in Winnipeg and Brandon for a year. The typical household was paying for three subscriptions nobody had touched in at least two months. Streaming, a meal kit, a language app, that sort of thing. And when we asked people beforehand to estimate their monthly total, they lowballed it by roughly a third." },
+            { "s": "W", "text": "A third! Why would anyone keep paying for something they don't use?" },
+            { "s": "M", "text": "There are a few forces, and they work differently. The first is what I call the future-self problem. When people sign up for, say, a fitness app, they're buying it for the disciplined person they plan to become. Cancelling feels like admitting that person isn't going to show up. So it's less about money than about identity." },
+            { "s": "W", "text": "Ouch. That's a little close to home." },
+            { "s": "M", "text": "For me too. The second is the size of the charge. Eleven dollars a month slips under what we call the attention threshold. It never feels big enough to deal with today. And the third is plain friction. Companies make signing up one click and cancelling a phone call during business hours." },
+            { "s": "W", "text": "So is the answer regulation? Some people want to ban automatic renewal outright." },
+            { "s": "M", "text": "I'd be wary of a ban. Auto-renewal genuinely suits people who do use the service. Nobody wants their home insurance lapsing because they missed an email. What I'd back is a rule that cancelling can't be harder than signing up. Same channel, same number of steps." },
+            { "s": "W", "text": "And for our listeners, individually?" },
+            { "s": "M", "text": "Put one date in your calendar each year. I use the day after my birthday. Then go through your statements line by line. Participants who did that even once cut their total by about a quarter." },
+            { "s": "W", "text": "And what's next for you?" },
+            { "s": "M", "text": "Free trials. We suspect the trial that asks for your card number up front is where a lot of these zombie subscriptions are born, so we're comparing trials with and without that step." }
+          ],
+          "questions": [
+            {
+              "id": "L-s3-p3-q1",
+              "stem": "How did the guest's research team gather its information?",
+              "options": ["by examining households' records of payments", "by surveying companies that sell subscriptions", "by interviewing people who had cancelled services", "by tracking how often people used fitness apps"],
+              "answer": 0,
+              "explain": "He has spent two years 'reading other people's bank statements' and 'followed about nine hundred households'. The fitness app is only his example of the future-self problem, not a data source.",
+              "qtype": "detail",
+              "trap": "echo"
+            },
+            {
+              "id": "L-s3-p3-q2",
+              "stem": "What did participants get wrong before the study began?",
+              "options": ["They believed most charges were about eleven dollars.", "They expected to have three unused services.", "They thought their monthly costs were well below the real figure.", "They had no idea they were paying for any subscriptions."],
+              "answer": 2,
+              "explain": "'When we asked people beforehand to estimate their monthly total, they lowballed it by roughly a third.' 'Three' is the number of unused services the researchers found, not something participants predicted; 'no idea' is too strong.",
+              "qtype": "paraphrase",
+              "trap": "attribute-swap"
+            },
+            {
+              "id": "L-s3-p3-q3",
+              "stem": "According to the guest, why do people keep fitness apps they don't use?",
+              "options": ["The charge seems too small to bother about.", "Cancelling usually means calling during office hours.", "The service renews before they remember to stop it.", "Cancelling would mean giving up on who they hoped to become."],
+              "answer": 3,
+              "explain": "For the fitness app he says 'Cancelling feels like admitting that person isn't going to show up... it's less about money than about identity.' The small charge and the phone call are his second and third forces, which he presents as separate causes.",
+              "qtype": "reason",
+              "trap": "attribute-swap"
+            },
+            {
+              "id": "L-s3-p3-q4",
+              "stem": "What does the guest say about automatic renewal?",
+              "options": ["It has real benefits for people who use the service.", "It should be banned outright.", "It is the main reason subscriptions go unused.", "It mostly appears in home insurance policies."],
+              "answer": 0,
+              "explain": "'Auto-renewal genuinely suits people who do use the service.' A ban is what 'some people want', and he is 'wary' of it; he never ranks auto-renewal as the main cause, and insurance is only his example.",
+              "qtype": "attribution",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s3-p3-q5",
+              "stem": "What does the guest recommend listeners do?",
+              "options": ["cancel all their services the day after their birthday", "set aside one day a year to review their payments", "avoid free trials that ask for card details", "aim to reduce their subscription costs by a quarter"],
+              "answer": 1,
+              "explain": "'Put one date in your calendar each year... go through your statements line by line.' The birthday is just when he does his review, not a day to cancel everything, and 'a quarter' is the result participants got, not his advice.",
+              "qtype": "detail",
+              "trap": "echo"
+            },
+            {
+              "id": "L-s3-p3-q6",
+              "stem": "What will the guest's next study focus on?",
+              "options": ["how companies design their cancellation process", "whether a yearly review lowers people's spending", "whether a ban on automatic renewal would work", "whether asking for payment details at sign-up leads to forgotten subscriptions"],
+              "answer": 3,
+              "explain": "'We suspect the trial that asks for your card number up front is where a lot of these zombie subscriptions are born, so we're comparing trials with and without that step.' The yearly review is a finding from the study he has already done.",
+              "qtype": "prediction",
+              "trap": "partly-true"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s3-p4",
+      "set": "s3",
+      "part": 4,
+      "title": "Grain Elevator Gets a Reprieve",
+      "context": "You will hear a local news report.",
+      "speakers": [
+        { "id": "N", "name": "Newsreader", "gender": "f" }
+      ],
+      "tier": 3,
+      "sections": [
+        {
+          "turns": [
+            { "s": "N", "text": "In a decision that caught even its own supporters off guard, town council in Kestrel Creek, Alberta, voted five to two last night to keep the community's last wooden grain elevator rather than tear it down. The ninety-year-old structure, which has stood empty since the grain company pulled out in 2009, was slated for demolition next month after an engineer's report found that its foundation was shifting." },
+            { "s": "N", "text": "Councillor Bev Okafor, who had been expected to vote for demolition, changed her mind after hearing from residents. She said a petition with more than eleven hundred signatures, in a town of about three thousand, convinced her that the elevator was 'more than an old building. It's how people give directions around here.'" },
+            { "s": "N", "text": "Mayor Glen Sauvé, one of the two votes against, said he respected the result but warned that stabilizing the foundation could cost upwards of eight hundred thousand dollars, with no provincial money yet committed. 'Sentiment doesn't pour concrete,' he said." },
+            { "s": "N", "text": "The local heritage society has offered to raise a quarter of the cost. Council has given town staff until the end of March to report on available grants, and on whether the site can be safely fenced off in the meantime." }
+          ],
+          "questions": [
+            {
+              "id": "L-s3-p4-q1",
+              "stem": "The news item is mainly about",
+              "options": ["the closure of the town's grain company.", "a petition calling for an unsafe building to come down.", "a mayor's plan to restore a historic structure.", "an unexpected decision to preserve a local landmark."],
+              "answer": 3,
+              "explain": "The report opens with a vote that 'caught even its own supporters off guard... to keep the community's last wooden grain elevator'. The mayor voted against keeping it, so the plan is not his; the petition supported keeping it.",
+              "qtype": "gist",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s3-p4-q2",
+              "stem": "Before the vote, the elevator",
+              "options": ["was due to be pulled down within weeks.", "had been declared beyond repair by an engineer.", "had been bought by the local heritage society.", "had already been fenced off for safety reasons."],
+              "answer": 0,
+              "explain": "It 'was slated for demolition next month'. The engineer only found the foundation 'was shifting', which is not 'beyond repair' (too strong); fencing is something staff will now study, not something already done.",
+              "qtype": "detail",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s3-p4-q3",
+              "stem": "Councillor Okafor's comments suggest that she sees the elevator as",
+              "options": ["a costly burden on the town's budget.", "an old building of little practical use.", "a familiar point of reference in everyday life.", "a hazard that should be fenced off."],
+              "answer": 2,
+              "explain": "She calls it 'more than an old building. It's how people give directions around here', i.e. part of how residents navigate daily. 'An old building of little practical use' echoes her words while reversing her meaning; the cost concern is the mayor's.",
+              "qtype": "inference",
+              "trap": "echo"
+            },
+            {
+              "id": "L-s3-p4-q4",
+              "stem": "The mayor's remark about concrete implies that",
+              "options": ["the foundation cannot be repaired at any price.", "public affection alone will not pay for the repairs.", "he now regrets voting against the motion.", "the province has refused to fund the work."],
+              "answer": 1,
+              "explain": "'Sentiment doesn't pour concrete' follows his warning about an $800,000 bill 'with no provincial money yet committed'. 'Not yet committed' is not a refusal, so the province option overstates it; he 'respected the result' but voted against it and shows no regret.",
+              "qtype": "inference",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s3-p4-q5",
+              "stem": "The report ends by explaining",
+              "options": ["what council has asked its staff to look into.", "how much the heritage society has already raised.", "when demolition of the elevator will now begin.", "why two councillors voted against the motion."],
+              "answer": 0,
+              "explain": "The last sentence: council gave staff 'until the end of March to report on available grants, and on whether the site can be safely fenced off'. The heritage society has only 'offered to raise' money, so nothing has been raised yet.",
+              "qtype": "function",
+              "trap": "echo"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s3-p5",
+      "set": "s3",
+      "part": 5,
+      "title": "Going Fully Remote",
+      "context": "Three colleagues at a small architecture firm, Julien, Nadia and Marcus, are talking after the owner, Lorraine, announced that the office will close and everyone will work from home.",
+      "speakers": [
+        { "id": "J", "name": "Julien", "gender": "m", "emoji": "👨", "tag": "the man with the round glasses (left)" },
+        { "id": "N", "name": "Nadia", "gender": "f", "emoji": "👩", "tag": "the woman in the mustard cardigan (centre)" },
+        { "id": "M", "name": "Marcus", "gender": "m", "emoji": "👴", "tag": "the older man in the denim shirt (right)" }
+      ],
+      "tier": 3,
+      "sections": [
+        {
+          "turns": [
+            { "s": "J", "text": "Okay, I'll just say it. I'm kind of thrilled. An hour each way on the bus from West Kelowna? Gone. Lorraine basically handed me back ten hours a week." },
+            { "s": "N", "text": "Good for you, honestly. But don't get me wrong, I'm not celebrating. How are you going to learn to detail a staircase over a video call? Half of what I picked up as a junior was just overhearing Doug argue with contractors at the next desk." },
+            { "s": "J", "text": "I mean, screen sharing's pretty good now. And we're all getting the fifteen-hundred-dollar equipment allowance." },
+            { "s": "M", "text": "Fifteen hundred buys you a nice monitor. It doesn't buy you a model shop. Where am I supposed to put a laser cutter, my kitchen?" },
+            { "s": "N", "text": "That's exactly my point. Could we ask Lorraine to keep just the back room? Small lease, the model shop, a couple of desks." },
+            { "s": "M", "text": "I wouldn't hold your breath. The whole reason she's doing this is the lease. The landlord wants to nearly double it in July. She's not going to sign for a smaller piece of the same building." },
+            { "s": "J", "text": "What about clients, though? We could do walkthroughs in VR. The Hendersons would love that, they're total gadget people." },
+            { "s": "N", "text": "Some clients, sure. But the Kwans are in their eighties. They want to touch the tile and hold the model. You can't hand someone a headset and call it a site meeting." },
+            { "s": "M", "text": "Okay, here's a thought. The maker space on Ellis Street rents workshop bays by the month, and they've got a meeting room you can book. I'd run the models out of there, and we'd meet the old-school clients there too." },
+            { "s": "J", "text": "Oh, that's actually smart. Way cheaper than a lease." },
+            { "s": "N", "text": "I'd want more than a workshop, though. We need a set day in the same room every week, and for the juniors it should be compulsory." },
+            { "s": "J", "text": "Compulsory is where you lose me. If I'm getting dragged in every week, we've basically got a smaller office with worse coffee." },
+            { "s": "N", "text": "Every two weeks, then. That's non-negotiable for me." },
+            { "s": "J", "text": "Every two weeks I can live with." },
+            { "s": "M", "text": "Fine. So we put it to Lorraine together: the Ellis Street bay, plus a studio day every other week in their meeting room. She'll go for it as long as it comes in under what the new rent would've been." },
+            { "s": "N", "text": "And the materials library? Twenty years of samples. Somebody's got to keep it." },
+            { "s": "M", "text": "Not in my apartment, I'll tell you that." },
+            { "s": "J", "text": "Let's park that one for now." }
+          ],
+          "questions": [
+            {
+              "id": "L-s3-p5-q1",
+              "stem": "What are the speakers mainly doing?",
+              "options": ["deciding whether to oppose the owner's announcement", "working out how to make the new arrangement function", "comparing the costs of several office leases", "planning a presentation for an elderly couple"],
+              "answer": 1,
+              "explain": "Nobody challenges the closure; they float a back room, VR, the Ellis Street bay and a studio day, and agree on a plan to 'put it to Lorraine together'. 'Oppose the announcement' overstates Nadia's reservations ('I'm not celebrating'); only one lease is mentioned.",
+              "qtype": "gist",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s3-p5-q2",
+              "stem": "According to the older man in the denim shirt (right), why is the owner closing the office?",
+              "options": ["She wants to spare staff their long commutes.", "She would rather invest in home equipment.", "The cost of staying is about to rise steeply.", "The building is too large for the team."],
+              "answer": 2,
+              "explain": "Marcus: 'The whole reason she's doing this is the lease. The landlord wants to nearly double it in July.' The shorter commute is Julien's personal benefit, not the owner's reason, and the equipment allowance is a side effect.",
+              "qtype": "reason",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s3-p5-q3",
+              "stem": "What does the woman in the mustard cardigan (centre) believe about training junior staff?",
+              "options": ["Screen sharing can largely take its place.", "It should happen in a rented workshop.", "All staff should come in for it every week.", "Much of it comes from absorbing what colleagues nearby are doing."],
+              "answer": 3,
+              "explain": "Nadia: 'Half of what I picked up as a junior was just overhearing Doug argue with contractors at the next desk.' Screen sharing is Julien's answer; her weekly idea was for juniors only and she later accepts every two weeks, so 'all staff... every week' is too broad.",
+              "qtype": "attribution",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s3-p5-q4",
+              "stem": "What does Marcus believe about the owner?",
+              "options": ["She will accept a plan that costs less than the higher rent.", "She will agree to keep a smaller space in the building.", "She will turn down the idea of a shared studio day.", "She will pay to set up a model shop in his home."],
+              "answer": 0,
+              "explain": "'She'll go for it as long as it comes in under what the new rent would've been.' He explicitly doubts she will keep a smaller space ('I wouldn't hold your breath'), and the model shop in his kitchen is a sarcastic question.",
+              "qtype": "attribution",
+              "trap": "opposite"
+            },
+            {
+              "id": "L-s3-p5-q5",
+              "stem": "How does the man with the round glasses (left) feel about the announcement?",
+              "options": ["enthusiastic", "apprehensive", "ambivalent", "indifferent"],
+              "answer": 0,
+              "explain": "Julien: 'I'm kind of thrilled... Lorraine basically handed me back ten hours a week.' 'Ambivalent' describes Nadia ('Good for you... but I'm not celebrating'), not him.",
+              "qtype": "attitude",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s3-p5-q6",
+              "stem": "What do the woman in the mustard cardigan (centre) and the man with the round glasses (left) disagree about?",
+              "options": ["whether the equipment allowance is large enough", "whether the maker space is affordable", "how often in-person days should be required", "whether clients should be offered VR at all"],
+              "answer": 2,
+              "explain": "Nadia wants a compulsory weekly day; Julien says 'Compulsory is where you lose me' until they settle on every two weeks. On VR Nadia says 'Some clients, sure', so 'at all' is too strong; the allowance is criticized by Marcus, not Nadia.",
+              "qtype": "attribution",
+              "trap": "too-strong"
+            },
+            {
+              "id": "L-s3-p5-q7",
+              "stem": "What can be concluded about the Kwans?",
+              "options": ["They would probably be offered a VR walkthrough.", "They are likely to meet the team at the rented space.", "They have asked to keep samples from the materials library.", "They will stop being clients once the office closes."],
+              "answer": 1,
+              "explain": "Two clues: Nadia says the Kwans 'want to touch the tile and hold the model', and Marcus says 'we'd meet the old-school clients there too' at the Ellis Street maker space. VR is suggested for the Hendersons, who are 'gadget people'.",
+              "qtype": "inference",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s3-p5-q8",
+              "stem": "What issue is left unresolved?",
+              "options": ["how often the studio day will be held", "whether to approach the owner together", "who will run the model-making", "where the collection of samples will be kept"],
+              "answer": 3,
+              "explain": "Nadia asks about 'the materials library... Somebody's got to keep it', Marcus refuses, and Julien says 'Let's park that one for now.' The studio day ('every other week'), the joint approach and Marcus running models are all settled.",
+              "qtype": "detail",
+              "trap": "partly-true"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-s3-p6",
+      "set": "s3",
+      "part": 6,
+      "title": "Cooling the Rental Market",
+      "context": "You will hear a report about a proposal to require landlords to provide air conditioning.",
+      "speakers": [
+        { "id": "P", "name": "Presenter", "gender": "m" }
+      ],
+      "tier": 3,
+      "sections": [
+        {
+          "turns": [
+            { "s": "P", "text": "As summers grow hotter, a question once heard mainly in the far south of the continent is now being asked in apartment buildings across Ontario: should landlords be required to cool the homes they rent out? A private member's bill now before the provincial legislature would do exactly that. As drafted, it would oblige landlords to install air conditioning in every rental unit by 2029, keeping at least one room no warmer than twenty-six degrees. Owners of buildings constructed before 1980 would be given two extra years." },
+            { "s": "P", "text": "Dr. Helena Fournier, an emergency physician in Hamilton, has treated what she calls the quiet casualties of heat waves: older tenants living alone on upper floors. She supports the bill's goal without hesitation, but she questions its wording. In her view, the law should set a temperature that must not be exceeded and leave the means to the landlord, whether that is shading, insulation or a cooling unit. 'What protects a patient is the number on the thermometer, not the brand on the box,' she said." },
+            { "s": "P", "text": "That point is echoed, for quite different reasons, by Gordon Thiessen, who chairs an association of small landlords. Mr. Thiessen accepts that tenants need relief from extreme heat, but he argues that requiring a specific appliance ignores the fact that many older buildings simply lack the electrical capacity to run one in every unit. Upgrading the wiring, he estimates, could cost a typical fourplex owner forty thousand dollars. Without provincial rebates, he warns, those costs will find their way into rents." },
+            { "s": "P", "text": "Tenant organizer Priya Ramaswamy shares the concern about rents but draws the opposite conclusion. She wants the bill strengthened, not softened. Her fear is that some landlords will use the required upgrades as a pretext to push out long-term tenants and re-rent at market prices. She is calling for installation costs to be excluded from any rent increase above the provincial guideline. She also points out that it is usually tenants, not landlords, who pay the electricity bill, so efficiency matters to them." },
+            { "s": "P", "text": "On efficiency, independent energy engineer Samuel Achterberg offers a technical caution. Heat pumps, which both heat and cool, use far less power than window units and could lower winter heating bills as well. But if hundreds of thousands of units switch on at once during a heat wave, he says, parts of the grid could struggle. He recommends phasing the requirement in, starting with top-floor and south-facing units, where temperatures climb highest." },
+            { "s": "P", "text": "The bill passed first reading last week. A legislative committee will hold public hearings in February, and the bill's sponsor says she is open to amendments." }
+          ],
+          "questions": [
+            {
+              "id": "L-s3-p6-q1",
+              "stem": "The report is mainly about",
+              "options": ["competing views on how to protect renters from extreme heat.", "a new law making tenants pay for cooling equipment.", "a dispute between doctors and landlords over hospital costs.", "a plan to replace window air conditioners with heat pumps."],
+              "answer": 0,
+              "explain": "The report presents the bill and then four people's positions on it. The heat-pump option is too narrow (one point from Mr. Achterberg), and the bill is not yet a law and puts the duty on landlords, not tenants.",
+              "qtype": "gist",
+              "trap": "partly-true"
+            },
+            {
+              "id": "L-s3-p6-q2",
+              "stem": "Under the bill as drafted, owners of buildings built before 1980 would",
+              "options": ["be exempt from the requirement altogether.", "receive provincial rebates for rewiring.", "only have to cool their top-floor units.", "be allowed more time to comply."],
+              "answer": 3,
+              "explain": "'Owners of buildings constructed before 1980 would be given two extra years.' Rebates are what Mr. Thiessen wants, not what the bill offers; starting with top floors is Mr. Achterberg's recommendation; 'exempt' is too strong.",
+              "qtype": "detail",
+              "trap": "wrong-speaker"
+            },
+            {
+              "id": "L-s3-p6-q3",
+              "stem": "Dr. Fournier and Mr. Thiessen both believe that",
+              "options": ["tenants can cope with heat without new rules.", "landlords should receive help from the province.", "the law should not dictate a particular kind of equipment.", "the bill's aim deserves wholehearted support."],
+              "answer": 2,
+              "explain": "Fournier wants the law to 'leave the means to the landlord'; Thiessen says 'requiring a specific appliance ignores' older buildings' limits, and the presenter notes the point 'is echoed' by him. Wholehearted support is Fournier's alone (Thiessen only 'accepts' the need); rebates are Thiessen's alone.",
+              "qtype": "attribution",
+              "trap": "partly-true"
+            },
+            {
+              "id": "L-s3-p6-q4",
+              "stem": "Unlike Mr. Thiessen, Ms. Ramaswamy",
+              "options": ["does not expect the upgrades to affect rents.", "wants tighter rules rather than looser ones.", "thinks landlords should be given rebates.", "sees energy efficiency as mainly a landlord's concern."],
+              "answer": 1,
+              "explain": "She 'shares the concern about rents but draws the opposite conclusion. She wants the bill strengthened, not softened.' She does expect rent effects (she 'shares the concern'), and she says efficiency matters to tenants because they pay the bill.",
+              "qtype": "attribution",
+              "trap": "opposite"
+            },
+            {
+              "id": "L-s3-p6-q5",
+              "stem": "According to Mr. Achterberg, heat pumps",
+              "options": ["should be installed first in buildings from before 1980.", "would put no extra strain on the power grid.", "are cheaper to buy and install than window units.", "could also cut tenants' costs in the colder months."],
+              "answer": 3,
+              "explain": "Heat pumps 'could lower winter heating bills as well'. He says they use less power, not that they cost less to install (an added claim), and he warns the grid 'could struggle'; pre-1980 buildings are a detail of the bill, not his priority.",
+              "qtype": "detail",
+              "trap": "merged"
+            },
+            {
+              "id": "L-s3-p6-q6",
+              "stem": "Dr. Fournier would most likely approve of a landlord who",
+              "options": ["installed a brand-name air conditioner without checking room temperatures.", "kept every unit under the limit using awnings and insulation alone.", "cooled only the units on the top floor of the building.", "added the cost of a heat pump to the tenants' rent."],
+              "answer": 1,
+              "explain": "She wants a temperature limit 'and leave the means to the landlord, whether that is shading, insulation or a cooling unit' because 'what protects a patient is the number on the thermometer, not the brand on the box'. Cooling only top floors (Achterberg's phasing idea) would leave other units unprotected.",
+              "qtype": "extrapolation",
+              "trap": "wrong-speaker"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

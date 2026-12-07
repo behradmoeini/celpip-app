@@ -1,0 +1,538 @@
+{
+  "writing": [
+    {
+      "id": "W-t1-01",
+      "task": 1,
+      "scenario": "Last week you took your good wool winter coat to a dry cleaner near your home. When you picked it up, it had shrunk and one sleeve was stained. The employee at the counter said there was nothing they could do.",
+      "recipient": "the owner of the dry cleaner",
+      "register": "formal",
+      "bullets": [
+        "Describe the condition of the coat before and after cleaning.",
+        "Explain how the employee responded.",
+        "Say what you would like the business to do."
+      ],
+      "topic": "consumer"
+    },
+    {
+      "id": "W-t1-02",
+      "task": 1,
+      "scenario": "You recently hired a moving company to move you to a new apartment. The movers arrived five hours late, and your kitchen table was badly scratched during the move.",
+      "recipient": "the customer relations manager of the moving company",
+      "register": "formal",
+      "bullets": [
+        "Describe what happened on moving day.",
+        "Explain how these problems affected you.",
+        "Suggest how the company should compensate you."
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "W-t1-03",
+      "task": 1,
+      "scenario": "You are a part-time student at a local college. Your tuition payment is due at the end of this month, but your employer has delayed your pay because of a change in payroll systems.",
+      "recipient": "the college's student accounts office",
+      "register": "formal",
+      "bullets": [
+        "Explain your situation.",
+        "Ask for an extension on the payment deadline.",
+        "Describe when and how you will be able to pay."
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "W-t1-04",
+      "task": 1,
+      "scenario": "Your child will start at a new daycare next month. The daycare closes at 5:30 p.m., but your shift usually ends at 5:00 and your commute takes 45 minutes.",
+      "recipient": "your manager",
+      "register": "semi-formal",
+      "bullets": [
+        "Explain your new childcare situation.",
+        "Ask to change your working hours.",
+        "Describe how your work will still get done.",
+        "Suggest a date to start the new schedule."
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "W-t1-05",
+      "task": 1,
+      "scenario": "You had a meeting booked with your son's Grade 4 teacher yesterday afternoon to discuss his reading progress. You forgot about it and did not call to cancel. The teacher waited for twenty minutes.",
+      "recipient": "your son's teacher",
+      "register": "semi-formal",
+      "bullets": [
+        "Apologize for missing the meeting.",
+        "Explain what happened.",
+        "Suggest some times when you could meet instead."
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "W-t1-06",
+      "task": 1,
+      "scenario": "Your friend lent you her expensive camera for your trip to Banff. On the last day you dropped it, and now the lens is cracked. You are back home and have not told her yet.",
+      "recipient": "your friend Nadia",
+      "register": "informal",
+      "bullets": [
+        "Apologize and explain how the accident happened.",
+        "Describe the damage to the camera.",
+        "Offer a way to make things right."
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "W-t1-07",
+      "task": 1,
+      "scenario": "Your family has rented a cabin on a lake in Muskoka for the long weekend in August. There is an extra bedroom, and you would like an old friend you have not seen for a while to join you.",
+      "recipient": "your friend Jordan",
+      "register": "informal",
+      "bullets": [
+        "Invite your friend to the cabin.",
+        "Describe the cabin and what you plan to do there.",
+        "Explain how to get there and what to bring."
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "W-t1-08",
+      "task": 1,
+      "scenario": "You are a volunteer with your neighbourhood residents' association. The association is organizing a home safety evening at the local community centre next month, and many residents have questions about fire prevention.",
+      "recipient": "the chief of your local fire department",
+      "register": "formal",
+      "bullets": [
+        "Introduce yourself and the residents' association.",
+        "Describe the event and who will attend.",
+        "Invite the fire chief to speak at the event.",
+        "Explain which topics residents would like to hear about."
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "W-t1-09",
+      "task": 1,
+      "scenario": "An old friend from university is visiting your city for the first time next July. He will be there for four days and has asked you what he should see and do. You will be working during the day.",
+      "recipient": "your friend Sam",
+      "register": "informal",
+      "bullets": [
+        "Recommend some places he should visit.",
+        "Suggest the best way to get around the city.",
+        "Explain when you are free to meet him.",
+        "Recommend a restaurant or café you think he will like."
+      ],
+      "topic": "travel"
+    },
+    {
+      "id": "W-t1-10",
+      "task": 1,
+      "scenario": "Last year you completed an online bookkeeping course that helped you get a better job. A former co-worker has emailed you to say she is thinking of taking a course like it.",
+      "recipient": "your former co-worker, Ms. Tremblay",
+      "register": "semi-formal",
+      "bullets": [
+        "Describe the course you took.",
+        "Explain how it helped you.",
+        "Give her some advice about studying online while working."
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "W-t1-11",
+      "task": 1,
+      "scenario": "Your team moved to a new floor of the office building last week. One colleague was on vacation during the move and returns on Monday. Your supervisor has asked you to let him know about the changes.",
+      "recipient": "your colleague Martin",
+      "register": "semi-formal",
+      "bullets": [
+        "Explain where the team has moved and where his desk is now.",
+        "Describe any changes to equipment or procedures.",
+        "Tell him who to contact if he has problems."
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "W-t1-12",
+      "task": 1,
+      "scenario": "You have rented an apartment for three years and have decided to move out at the end of next month. Your lease requires you to give written notice. There is a crack in the bathroom tile that was there when you moved in.",
+      "recipient": "the property management company",
+      "register": "formal",
+      "bullets": [
+        "Give notice of the date you will move out.",
+        "Explain the existing damage in the bathroom.",
+        "Ask how and when your damage deposit will be returned."
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "W-t1-13",
+      "task": 1,
+      "scenario": "Your father recently spent a week in hospital after heart surgery. One nurse on the ward was especially kind and helpful to him and to your family during a stressful time.",
+      "recipient": "the hospital's patient relations office",
+      "register": "formal",
+      "bullets": [
+        "Explain why your father was in hospital.",
+        "Describe what the nurse did for your family.",
+        "Explain why this care meant so much to you.",
+        "Suggest how the hospital could recognize the nurse."
+      ],
+      "topic": "health"
+    },
+    {
+      "id": "W-t1-14",
+      "task": 1,
+      "scenario": "Last week you had the flu and could not look after your two young children. Your friend took care of them for three days so that you could rest.",
+      "recipient": "your friend Mei",
+      "register": "informal",
+      "bullets": [
+        "Thank your friend for her help.",
+        "Explain how her help made a difference.",
+        "Suggest a way to thank her in person."
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "W-t1-15",
+      "task": 1,
+      "scenario": "There is an outdoor skating rink in a park near your home. The lights are turned off at 8 p.m., but many residents, especially those who work during the day, would like to skate later.",
+      "recipient": "the city's parks and recreation department",
+      "register": "formal",
+      "bullets": [
+        "Describe the rink and who uses it.",
+        "Explain why the current hours are a problem.",
+        "Suggest a change to the lighting schedule."
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "W-t1-16",
+      "task": 1,
+      "scenario": "You buy coffee almost every day from a large coffee chain. You have noticed that very few customers bring their own reusable cups, and the garbage cans outside are always full of paper cups.",
+      "recipient": "the customer service department of the coffee company",
+      "register": "formal",
+      "bullets": [
+        "Describe what you have noticed.",
+        "Explain why you think this is a problem.",
+        "Suggest a way the company could encourage customers to use reusable cups."
+      ],
+      "topic": "environment"
+    },
+    {
+      "id": "W-t1-17",
+      "task": 1,
+      "scenario": "Your company has hired several new employees this year. Many of them have told you that they found their first few weeks confusing and did not know whom to ask for help.",
+      "recipient": "your manager, Ms. Okafor",
+      "register": "semi-formal",
+      "bullets": [
+        "Describe the problem new employees are having.",
+        "Suggest a mentoring program to help them.",
+        "Explain how the program would benefit the company.",
+        "Offer to help organize the program."
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "W-t1-18",
+      "task": 1,
+      "scenario": "You have played in a recreational soccer league for several years. The league organizer has asked if you would coach a children's team this season, but you have recently started a new job with longer hours.",
+      "recipient": "the league organizer, Mr. Haddad",
+      "register": "semi-formal",
+      "bullets": [
+        "Thank him for asking you.",
+        "Explain why you cannot coach this season.",
+        "Suggest another way you could help the league."
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "W-t1-19",
+      "task": 1,
+      "scenario": "Two months ago you hired a contractor to renovate your bathroom. The work was supposed to be finished three weeks ago, but the shower is still not installed, and the contractor has stopped answering your calls.",
+      "recipient": "the owner of the renovation company",
+      "register": "formal",
+      "bullets": [
+        "Remind the owner of the original agreement.",
+        "Describe what work is still not finished.",
+        "Explain how the delay is affecting your household.",
+        "Say what you expect the company to do and by when."
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "W-t1-20",
+      "task": 1,
+      "scenario": "Three weeks ago you had blood tests ordered by your family doctor. You were told you would get a call with the results within a week, but no one has contacted you.",
+      "recipient": "the office manager at your family doctor's clinic",
+      "register": "semi-formal",
+      "bullets": [
+        "Explain when you had the tests done.",
+        "Describe what you were told about the results.",
+        "Ask how you can get your results."
+      ],
+      "topic": "health"
+    },
+    {
+      "id": "W-t1-21",
+      "task": 1,
+      "scenario": "Your neighbour is having a new deck built. For the past two weeks, the contractor's truck has parked across your driveway almost every morning, and you have been late for work twice.",
+      "recipient": "your neighbour",
+      "register": "semi-formal",
+      "bullets": [
+        "Describe the problem with the truck.",
+        "Explain how it has affected you.",
+        "Suggest a solution that would work for everyone."
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "W-t1-22",
+      "task": 1,
+      "scenario": "You have applied for a job as an office administrator. The employer has asked for the names of two people who can describe your work. A good friend of yours was your supervisor at a summer job several years ago.",
+      "recipient": "your friend Chris",
+      "register": "informal",
+      "bullets": [
+        "Describe the job you have applied for.",
+        "Ask your friend to be a reference.",
+        "Explain what you would like him to mention about your work."
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "W-t1-23",
+      "task": 1,
+      "scenario": "On a recent flight from Montreal to Winnipeg, the airline lost your suitcase for four days. You had to buy clothes and toiletries, but the airline has refused to pay you back because you did not keep all of your receipts.",
+      "recipient": "the airline's customer relations department",
+      "register": "formal",
+      "bullets": [
+        "Give the details of your flight and the lost suitcase.",
+        "Explain why you disagree with the airline's decision.",
+        "Say what you would like the airline to do."
+      ],
+      "topic": "travel"
+    },
+    {
+      "id": "W-t1-24",
+      "task": 1,
+      "scenario": "Your friend has just opened a small bakery in your neighbourhood. You visited on the first weekend and enjoyed it, but you noticed that the line was very long and moved slowly.",
+      "recipient": "your friend Tomás",
+      "register": "informal",
+      "bullets": [
+        "Congratulate your friend on opening the bakery.",
+        "Describe what you enjoyed during your visit.",
+        "Suggest a way to make the line move faster."
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "W-t2-01",
+      "task": 2,
+      "scenario": "Your company has set aside $8,000 for this year's end-of-year celebration. Some staff have suggested giving the money to a local charity instead, so management is asking employees for their opinion.",
+      "surveyTitle": "Holiday Party or Charity Donation?",
+      "optionA": "Hold the usual holiday dinner party at a restaurant for all staff and their partners.",
+      "optionB": "Donate the full amount to a local charity chosen by staff, and hold a simple potluck lunch at the office.",
+      "topic": "work"
+    },
+    {
+      "id": "W-t2-02",
+      "task": 2,
+      "scenario": "Your town has enough money to build one new feature in its central park. The town council is running a survey to find out which one residents would use more.",
+      "surveyTitle": "Skating Rink or Splash Pad?",
+      "optionA": "Build a refrigerated outdoor skating rink that can open from November to March.",
+      "optionB": "Build a splash pad with water sprays for children that can open from June to September.",
+      "topic": "community"
+    },
+    {
+      "id": "W-t2-03",
+      "task": 2,
+      "scenario": "The condominium board in your building has budget for one upgrade to the underground garage. Residents have been asked to vote in an online survey.",
+      "surveyTitle": "EV Chargers or Bike Room?",
+      "optionA": "Install six electric-vehicle charging stations that residents can pay to use.",
+      "optionB": "Build a locked, secure bike storage room with space for 60 bicycles and a repair stand.",
+      "topic": "housing"
+    },
+    {
+      "id": "W-t2-04",
+      "task": 2,
+      "scenario": "The parent council at your child's elementary school has raised money for one new program next year. The council is asking parents which program the school should start.",
+      "surveyTitle": "Garden or Coding Club?",
+      "optionA": "Create a school vegetable garden that students plant and care for during science classes.",
+      "optionB": "Start an after-school coding club with new laptops and a trained instructor.",
+      "topic": "education"
+    },
+    {
+      "id": "W-t2-05",
+      "task": 2,
+      "scenario": "Your community health clinic can afford to expand its services in one way next year. The clinic is surveying its patients to help decide.",
+      "surveyTitle": "Evening Hours or Video Appointments?",
+      "optionA": "Stay open until 9 p.m. on three weeknights so patients can see a doctor in person after work.",
+      "optionB": "Offer daytime video appointments seven days a week for problems that do not need a physical exam.",
+      "topic": "health"
+    },
+    {
+      "id": "W-t2-06",
+      "task": 2,
+      "scenario": "Your employer is renovating your office floor and can afford only one major change. Employees have been asked to give their opinion in a survey.",
+      "surveyTitle": "Quiet Booths or Bigger Kitchen?",
+      "optionA": "Build several small, soundproof booths for private phone calls and focused work.",
+      "optionB": "Expand the staff kitchen into a larger lounge where employees can eat and socialize together.",
+      "topic": "work"
+    },
+    {
+      "id": "W-t2-07",
+      "task": 2,
+      "scenario": "Your city has a one-time budget for neighbourhood improvements in older areas. The city wants residents' opinions before the plan is approved.",
+      "surveyTitle": "Trees or Sidewalks?",
+      "optionA": "Plant 2,000 new trees along streets and in parks to provide shade and cleaner air.",
+      "optionB": "Repair cracked and uneven sidewalks so that they are safer for walkers, strollers and wheelchairs.",
+      "topic": "environment"
+    },
+    {
+      "id": "W-t2-08",
+      "task": 2,
+      "scenario": "Your local community centre has received a grant to offer one new free program. The centre manager is asking local residents which program to choose.",
+      "surveyTitle": "Youth Sports or Seniors' Fitness?",
+      "optionA": "Offer free after-school sports programs for children aged 8 to 14.",
+      "optionB": "Offer free daytime fitness and balance classes for adults over 65.",
+      "topic": "community"
+    },
+    {
+      "id": "W-t2-09",
+      "task": 2,
+      "scenario": "Your public library is redesigning its second floor and can create only one new space. The library board has asked members to complete a survey.",
+      "surveyTitle": "Makerspace or Study Room?",
+      "optionA": "Create a makerspace with 3D printers, sewing machines and tools that members can book.",
+      "optionB": "Create a large, silent study room with individual desks and power outlets.",
+      "topic": "education"
+    },
+    {
+      "id": "W-t2-10",
+      "task": 2,
+      "scenario": "Your employer has had a good year and wants to reward staff. Management can offer one of two options to all employees and is asking staff to choose.",
+      "surveyTitle": "Pay Raise or Extra Vacation?",
+      "optionA": "Give every employee a 2% pay raise starting next month.",
+      "optionB": "Give every employee one extra week of paid vacation each year, with no change in pay.",
+      "topic": "money"
+    },
+    {
+      "id": "W-t2-11",
+      "task": 2,
+      "scenario": "The old windows in your housing co-op let in cold air in winter. The co-op board is asking members how to deal with the problem before the annual meeting.",
+      "surveyTitle": "Replace Windows Now or Later?",
+      "optionA": "Raise monthly fees by $60 for two years so all the windows can be replaced next summer.",
+      "optionB": "Keep fees the same, make small repairs now, and replace the windows in about five years.",
+      "topic": "housing"
+    },
+    {
+      "id": "W-t2-12",
+      "task": 2,
+      "scenario": "Your town's events committee has a fixed budget for summer activities. It is asking residents how the money should be spent.",
+      "surveyTitle": "One Big Festival or Monthly Events?",
+      "optionA": "Hold one large three-day festival downtown with well-known musicians and food trucks.",
+      "optionB": "Hold smaller free events once a month in different neighbourhoods from May to September.",
+      "topic": "leisure"
+    },
+    {
+      "id": "W-t2-13",
+      "task": 2,
+      "scenario": "Your region's tourism office has money for one major advertising campaign next year. It has asked local residents and business owners for their opinion.",
+      "surveyTitle": "Promote Winter or Summer?",
+      "optionA": "Promote winter activities such as skiing, snowshoeing and ice fishing to attract visitors in the quiet season.",
+      "optionB": "Promote summer activities such as hiking, lakes and festivals, which already attract most visitors.",
+      "topic": "travel"
+    },
+    {
+      "id": "W-t2-14",
+      "task": 2,
+      "scenario": "Your local grocery chain is reviewing its pricing. It has sent a survey to customers asking which approach they would prefer.",
+      "surveyTitle": "Loyalty Points or Lower Prices?",
+      "optionA": "Keep the current prices and offer a loyalty card that gives points toward free groceries.",
+      "optionB": "Drop the loyalty card and lower the everyday prices of basic items by about 3%.",
+      "topic": "consumer"
+    },
+    {
+      "id": "W-t2-15",
+      "task": 2,
+      "scenario": "Your school board is reviewing the school-year calendar. It is asking parents and students to comment on two possible calendars.",
+      "surveyTitle": "Shorter Summer or Traditional Calendar?",
+      "optionA": "Shorten summer vacation to six weeks and add two extra one-week breaks during the school year.",
+      "optionB": "Keep the traditional calendar with a full two-month summer break.",
+      "topic": "education"
+    },
+    {
+      "id": "W-t2-16",
+      "task": 2,
+      "scenario": "Your city wants to reduce the amount of waste sent to the landfill and must change its collection schedule. It is asking households to choose between two plans.",
+      "surveyTitle": "Weekly Garbage or Weekly Green Bin?",
+      "optionA": "Collect green-bin food waste every week and regular garbage only every two weeks.",
+      "optionB": "Collect both regular garbage and green-bin food waste every week, with a $40 increase in yearly property taxes.",
+      "topic": "environment"
+    },
+    {
+      "id": "W-t2-17",
+      "task": 2,
+      "scenario": "Your employer has a new budget for employee wellness. The human resources department has asked all staff to complete a short survey.",
+      "surveyTitle": "Yoga Classes or Counselling Coverage?",
+      "optionA": "Offer free yoga and stretching classes at the office twice a week during lunch.",
+      "optionB": "Add coverage for up to eight private counselling sessions a year to the benefits plan.",
+      "topic": "health"
+    },
+    {
+      "id": "W-t2-18",
+      "task": 2,
+      "scenario": "Your apartment building is changing how it handles repairs. The building owner is asking tenants which option they prefer.",
+      "surveyTitle": "Building Superintendent or Maintenance Company?",
+      "optionA": "Hire a full-time superintendent who lives in the building, and increase rent by $25 a month.",
+      "optionB": "Use an outside maintenance company that responds within 48 hours, with no increase in rent.",
+      "topic": "housing"
+    },
+    {
+      "id": "W-t2-19",
+      "task": 2,
+      "scenario": "Your city has received funding for one digital project. The city is asking residents which project would benefit the community more.",
+      "surveyTitle": "Park Wi-Fi or Seniors' Computer Classes?",
+      "optionA": "Install free public Wi-Fi in the five largest parks in the city.",
+      "optionB": "Offer free computer and smartphone classes for seniors at all library branches.",
+      "topic": "technology"
+    },
+    {
+      "id": "W-t2-20",
+      "task": 2,
+      "scenario": "Your workplace parking lot is full by 8:30 every morning. Management has enough money for one solution and is asking employees what they think.",
+      "surveyTitle": "Bigger Parking Lot or Shuttle Bus?",
+      "optionA": "Expand the parking lot by 80 spaces, which will take up part of the green space behind the building.",
+      "optionB": "Run a free shuttle bus every 20 minutes between the nearest train station and the office.",
+      "topic": "work"
+    },
+    {
+      "id": "W-t2-21",
+      "task": 2,
+      "scenario": "Your city's indoor pool can only add a few more hours to its weekly schedule. The recreation department is surveying pool users.",
+      "surveyTitle": "Public Swim or Swimming Lessons?",
+      "optionA": "Add more public swim times so families and individuals can swim without registering.",
+      "optionB": "Add more swimming lessons for children and adults, which often have long waiting lists.",
+      "topic": "leisure"
+    },
+    {
+      "id": "W-t2-22",
+      "task": 2,
+      "scenario": "A local hardware store wants to attract more customers and can afford one new service. The owner has asked customers for feedback.",
+      "surveyTitle": "Free Delivery or Free Workshops?",
+      "optionA": "Offer free delivery on all orders over $100 within the city.",
+      "optionB": "Offer free weekend workshops on home repairs such as painting, tiling and basic plumbing.",
+      "topic": "consumer"
+    },
+    {
+      "id": "W-t2-23",
+      "task": 2,
+      "scenario": "The parent-teacher association at your local school has raised $15,000 this year. Parents are being asked how the money should be spent.",
+      "surveyTitle": "New Playground or More Field Trips?",
+      "optionA": "Replace the old playground equipment with new, safer structures.",
+      "optionB": "Use the money to pay for more field trips for every grade over the next three years.",
+      "topic": "family"
+    },
+    {
+      "id": "W-t2-24",
+      "task": 2,
+      "scenario": "Your city is facing a budget shortfall and must decide what to do about its six library branches. City council is asking residents for their opinion.",
+      "surveyTitle": "Higher Taxes or Fewer Library Branches?",
+      "optionA": "Increase property taxes by 2% so that all six branches can stay open.",
+      "optionB": "Keep taxes the same and close the least-used branch, moving its books to nearby branches.",
+      "topic": "money"
+    }
+  ]
+}

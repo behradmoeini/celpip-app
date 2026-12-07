@@ -1,0 +1,923 @@
+{
+  "speaking": [
+    {
+      "id": "S-t1-01",
+      "task": 1,
+      "prompt": "Your friend Marco has signed up for a 10 km charity run in May, but he has never run more than a few blocks. He works long hours and the race is four months away. Advise him about how to get ready for the race.",
+      "listener": "a close friend",
+      "checks": [
+        "speaks directly to Marco",
+        "gives at least three different training suggestions, each with a reason",
+        "takes his long work hours into account"
+      ],
+      "topic": "health"
+    },
+    {
+      "id": "S-t1-02",
+      "task": 1,
+      "prompt": "Your cousin Leah is moving to another province in September to start college. It will be the first time she pays her own rent and bills, and she is worried her savings will not last the year. Advise her about how to manage her money.",
+      "listener": "your younger cousin",
+      "checks": [
+        "speaks directly to Leah in a supportive tone",
+        "gives at least three money-management suggestions, each with a reason or example",
+        "mentions something she should avoid"
+      ],
+      "topic": "money"
+    },
+    {
+      "id": "S-t1-03",
+      "task": 1,
+      "prompt": "A new co-worker on your team tells you he feels buried by emails, chat messages and meetings in his first month. He is afraid he will miss something important. Advise him about how to stay organized at work.",
+      "listener": "a new co-worker",
+      "checks": [
+        "speaks directly to the co-worker",
+        "gives at least three practical organizing strategies, each with a reason",
+        "uses a friendly, professional tone suited to a colleague"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t1-04",
+      "task": 1,
+      "prompt": "Your neighbour Mrs. Kowalski, who is 78, would like to start video-calling her grandchildren in Vancouver. She has a new tablet but has never used one and is nervous about pressing the wrong button. Advise her about how to get comfortable with the tablet.",
+      "listener": "your elderly neighbour",
+      "checks": [
+        "speaks directly to Mrs. Kowalski in a patient, respectful tone",
+        "gives at least three suggestions, each with a reason",
+        "keeps the advice simple and non-technical"
+      ],
+      "topic": "technology"
+    },
+    {
+      "id": "S-t1-05",
+      "task": 1,
+      "prompt": "Your sister is planning a two-week road trip through the Rockies this August with her husband and their two children, aged four and seven. She has never driven long distances with the kids. Advise her about how to plan the trip.",
+      "listener": "your sister",
+      "checks": [
+        "speaks directly to the sister",
+        "gives at least three trip-planning suggestions, each with a reason",
+        "takes the young children into account"
+      ],
+      "topic": "travel"
+    },
+    {
+      "id": "S-t1-06",
+      "task": 1,
+      "prompt": "Your friend Aisha has worked in a bank for eight years, but she wants to go back to school full time to become a nurse. She is excited but worried about losing her steady income. Advise her about what she should think about before making this decision.",
+      "listener": "a close friend",
+      "checks": [
+        "speaks directly to Aisha",
+        "gives at least three points to consider, each with a reason",
+        "addresses the concern about income"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t1-07",
+      "task": 1,
+      "prompt": "Your roommate wants your apartment to produce less garbage. You live in a small one-bedroom unit with no balcony, and the building has only recycling bins. Advise him about ways the two of you could reduce your household waste.",
+      "listener": "your roommate",
+      "checks": [
+        "speaks directly to the roommate",
+        "gives at least three different waste-reduction ideas, each with a reason",
+        "takes the small space into account"
+      ],
+      "topic": "environment"
+    },
+    {
+      "id": "S-t1-08",
+      "task": 1,
+      "prompt": "Your colleague Ben has been asked to give a short speech at your manager's retirement party next Friday. He knows the manager well but hates speaking in front of people. Advise him about how to prepare and deliver the speech.",
+      "listener": "a colleague",
+      "checks": [
+        "speaks directly to Ben",
+        "gives at least three suggestions covering preparation and delivery",
+        "gives a reason or example for each suggestion"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t1-09",
+      "task": 1,
+      "prompt": "Your brother is looking for his first apartment and has four viewings booked next week. He has never rented before and does not know what to check. Advise him about what he should and should not do at the viewings.",
+      "listener": "your younger brother",
+      "checks": [
+        "speaks directly to the brother",
+        "includes both things to do and things to avoid",
+        "gives at least three suggestions, each with a reason"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t1-10",
+      "task": 1,
+      "prompt": "Your friend Daniel has been offered a well-paid job in a small town in northern Manitoba. He has lived in Toronto all his life and must decide within two weeks. Advise him about how to make this decision.",
+      "listener": "a close friend",
+      "checks": [
+        "speaks directly to Daniel",
+        "gives at least three ways to approach the decision, each with a reason",
+        "acknowledges both the opportunity and the risks"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t1-11",
+      "task": 1,
+      "prompt": "Your nephew, who is fifteen, has saved $600 from his part-time job and wants to buy a laptop for high school. He keeps getting distracted by gaming models that cost more than he has. Advise him about how to choose a laptop.",
+      "listener": "your teenage nephew",
+      "checks": [
+        "speaks directly to the nephew in a tone suited to a teenager",
+        "gives at least three buying suggestions, each with a reason",
+        "addresses the budget limit"
+      ],
+      "topic": "consumer"
+    },
+    {
+      "id": "S-t1-12",
+      "task": 1,
+      "prompt": "A classmate in your evening English class says she understands her textbook well, but she cannot follow people when they speak quickly at work. Advise her about ways to improve her listening outside of class.",
+      "listener": "a classmate",
+      "checks": [
+        "speaks directly to the classmate",
+        "gives at least three different listening activities, each with a reason",
+        "gives a concrete example for at least one activity"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t1-13",
+      "task": 1,
+      "prompt": "Your friend Priya had her first baby three months ago. She tells you she is exhausted and has not had a single hour to herself since the baby was born. Advise her about how to find some time to rest and recharge.",
+      "listener": "a close friend",
+      "checks": [
+        "speaks directly to Priya with empathy",
+        "gives at least three practical suggestions, each with a reason",
+        "avoids advice that is only encouragement with no steps"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t1-14",
+      "task": 1,
+      "prompt": "Your co-worker would like to start cycling to work to get more exercise. The ride is 12 kilometres each way, partly on a busy road, and there are no showers at your office. Advise him about how to start cycling to work.",
+      "listener": "a co-worker",
+      "checks": [
+        "speaks directly to the co-worker",
+        "gives at least three suggestions, each with a reason",
+        "deals with at least one of the problems mentioned (distance, traffic or no showers)"
+      ],
+      "topic": "health"
+    },
+    {
+      "id": "S-t1-15",
+      "task": 1,
+      "prompt": "Your aunt is retiring next month after thirty years as a school secretary. She is happy to stop working but worried that she will feel bored and lonely at home. Advise her about how to stay busy and connected after she retires.",
+      "listener": "your aunt",
+      "checks": [
+        "speaks directly to the aunt in a warm, respectful tone",
+        "gives at least three different kinds of activities, each with a reason",
+        "addresses the worry about loneliness"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t1-16",
+      "task": 1,
+      "prompt": "Your friend Kevin spent much more than he planned over the holidays and now has $4,000 on his credit card. He is only making the minimum payment each month. Advise him about how to pay off the debt.",
+      "listener": "a good friend",
+      "checks": [
+        "speaks directly to Kevin",
+        "gives at least three repayment suggestions, each with a reason",
+        "mentions at least one thing he should stop or avoid doing"
+      ],
+      "topic": "money"
+    },
+    {
+      "id": "S-t1-17",
+      "task": 1,
+      "prompt": "Your neighbour wants to grow vegetables in his backyard this summer. He has never gardened before, and part of the yard is shaded by a large tree. Advise him about how to start his first vegetable garden.",
+      "listener": "your next-door neighbour",
+      "checks": [
+        "speaks directly to the neighbour",
+        "gives at least three gardening suggestions, each with a reason",
+        "takes the shade into account"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t1-18",
+      "task": 1,
+      "prompt": "Your friend moved to your city six months ago. She would like to volunteer a few hours a week to meet people and give back, but she has no idea where to start. Advise her about how to find a volunteer role that suits her.",
+      "listener": "a friend who recently moved to your city",
+      "checks": [
+        "speaks directly to the friend",
+        "gives at least three ways to find or choose a role, each with a reason",
+        "links the advice to her goal of meeting people"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t2-01",
+      "task": 2,
+      "prompt": "Talk about a time when you tried a food or dish for the first time. Where were you and who were you with? What did you think of it, and would you eat it again?",
+      "checks": [
+        "describes one specific occasion with place and people",
+        "says what they thought of the food",
+        "answers whether they would eat it again and why"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t2-02",
+      "task": 2,
+      "prompt": "Talk about a time when someone gave you a gift that surprised you. What was the gift and why was it unexpected? How did you react?",
+      "checks": [
+        "describes the gift and the occasion",
+        "explains why it was unexpected",
+        "describes their reaction and feelings"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t2-03",
+      "task": 2,
+      "prompt": "Talk about a time when you made a mistake at work or school and had to fix it. What was the mistake? What did you do to fix it, and what did you learn?",
+      "checks": [
+        "describes one specific mistake using past tenses",
+        "explains the steps taken to fix it",
+        "says what they learned"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t2-04",
+      "task": 2,
+      "prompt": "Talk about a time when you taught someone how to do something. What did you teach and who was the learner? Was it easy or difficult, and why?",
+      "checks": [
+        "identifies the skill and the learner",
+        "describes how the teaching went",
+        "explains why it was easy or difficult"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t2-05",
+      "task": 2,
+      "prompt": "Talk about a time when a piece of technology stopped working at an important moment. What happened? How did you deal with the problem, and how did it turn out?",
+      "checks": [
+        "describes the situation and the failure",
+        "explains how they dealt with it",
+        "tells how it ended"
+      ],
+      "topic": "technology"
+    },
+    {
+      "id": "S-t2-06",
+      "task": 2,
+      "prompt": "Talk about a time when you moved to a new home. Why did you move? What was the hardest part of the move, and how did you feel once you had settled in?",
+      "checks": [
+        "explains the reason for the move",
+        "describes the hardest part with a concrete detail",
+        "describes feelings after settling in"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t2-07",
+      "task": 2,
+      "prompt": "Talk about a time when you felt proud of a family member. What did this person do? Why did it make you proud?",
+      "checks": [
+        "names the family member and what they did",
+        "explains why it made them proud",
+        "includes descriptive detail about the moment"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t2-08",
+      "task": 2,
+      "prompt": "Talk about a time when you had to wait much longer than you expected, for example at a clinic, an airport or a government office. Why did you have to wait? What did you do while you waited, and how did you feel?",
+      "checks": [
+        "describes one specific wait and the reason for it",
+        "says what they did during the wait",
+        "describes their feelings"
+      ],
+      "topic": "health"
+    },
+    {
+      "id": "S-t2-09",
+      "task": 2,
+      "prompt": "Talk about a time when you did something outside your comfort zone. What did you do and why did you decide to do it? How did you feel afterwards?",
+      "checks": [
+        "describes the activity and why it was difficult for them",
+        "explains why they decided to do it",
+        "describes how they felt afterwards"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t2-10",
+      "task": 2,
+      "prompt": "Talk about a time when an event in your neighbourhood or community brought people together. What was the event? What happened there, and why do you remember it?",
+      "checks": [
+        "describes the event and who took part",
+        "narrates what happened in the past tense",
+        "explains why it was memorable"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t2-11",
+      "task": 2,
+      "prompt": "Talk about a time when you saved money for something you really wanted. What were you saving for? How did you save the money, and was it worth it in the end?",
+      "checks": [
+        "names what they were saving for",
+        "describes how they saved",
+        "evaluates whether it was worth it"
+      ],
+      "topic": "money"
+    },
+    {
+      "id": "S-t2-12",
+      "task": 2,
+      "prompt": "Talk about a time when you met someone who later became a good friend. How and where did you meet? What made you become friends?",
+      "checks": [
+        "describes the first meeting with place and time",
+        "explains what made the friendship develop",
+        "uses past tenses consistently"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t2-13",
+      "task": 2,
+      "prompt": "Talk about a time when you had to speak in front of a group of people. What was the situation? How did you prepare, and how did it go?",
+      "checks": [
+        "describes the situation and audience",
+        "explains how they prepared",
+        "says how it went and how they felt"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t2-14",
+      "task": 2,
+      "prompt": "Talk about a time when you bought something that did not meet your expectations. What did you buy and what was wrong with it? What did you do about it?",
+      "checks": [
+        "describes the product and the problem",
+        "explains what they expected compared with what they got",
+        "describes what action they took"
+      ],
+      "topic": "consumer"
+    },
+    {
+      "id": "S-t2-15",
+      "task": 2,
+      "prompt": "Talk about a time when you spent a day in nature, such as at a lake, in a forest or in the mountains. Where did you go and who were you with? What made the day special?",
+      "checks": [
+        "names the place and companions",
+        "includes descriptive or sensory detail",
+        "explains what made the day special"
+      ],
+      "topic": "environment"
+    },
+    {
+      "id": "S-t2-16",
+      "task": 2,
+      "prompt": "Talk about a time when you had to choose between two good options, such as two jobs, two schools or two places to live. What were the options? What did you choose and why? Are you happy with your choice now?",
+      "checks": [
+        "describes both options",
+        "explains the choice and the reasons",
+        "reflects on whether they are happy with it now"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t2-17",
+      "task": 2,
+      "prompt": "Talk about a time when you got sick or hurt while you were away from home. Where were you and what happened? Who helped you, and what did you learn from the experience?",
+      "checks": [
+        "describes where they were and what happened",
+        "mentions who helped and how",
+        "says what they learned"
+      ],
+      "topic": "health"
+    },
+    {
+      "id": "S-t2-18",
+      "task": 2,
+      "prompt": "Talk about a time when you took part in a holiday or tradition for the first time. What was the occasion? What did you do, and what did you enjoy or find unusual about it?",
+      "checks": [
+        "names the holiday or tradition",
+        "describes what they did with specific details",
+        "says what they enjoyed or found unusual"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t6-01",
+      "task": 6,
+      "prompt": "This December, your mother has asked you and your partner to spend the whole holiday week at her house, three hours away. Your partner's parents have also invited you for the same week, and your partner says it is their turn this year. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your mother. Explain why you can only come for part of the week this year.",
+        "Talk to your partner. Explain why you want to spend this holiday with your mother."
+      ],
+      "checks": [
+        "addresses only the chosen person directly",
+        "states the decision clearly near the start",
+        "gives at least two reasons while showing understanding of the other side",
+        "uses a warm tone suited to a family member"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t6-02",
+      "task": 6,
+      "prompt": "You and your roommate both work from home. She plays music and takes loud phone calls all day in the living room, and you cannot concentrate on your video meetings. Your manager has said the team should stay remote to save on office costs. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your roommate. Explain why you need quiet hours during the workday.",
+        "Talk to your manager. Explain why you need to work from the office a few days a week."
+      ],
+      "checks": [
+        "addresses the chosen person directly",
+        "clearly outlines the problem",
+        "states a clear request with reasons",
+        "uses a tone suited to the listener (casual for the roommate, professional for the manager)"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t6-03",
+      "task": 6,
+      "prompt": "Your elderly neighbour has a large maple tree whose branches hang over your backyard and drop leaves into your swimming pool. She is very kind and loves the tree. Your spouse is tired of cleaning the pool and wants to ask her to cut the branches. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your neighbour. Explain why you would like to trim the branches and offer to share the cost.",
+        "Talk to your spouse. Explain why you would rather leave the tree alone and deal with the leaves yourselves."
+      ],
+      "checks": [
+        "speaks directly to the chosen person",
+        "is considerate but firm",
+        "gives at least two reasons for the decision",
+        "offers a concrete solution or compromise"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t6-04",
+      "task": 6,
+      "prompt": "A co-worker has asked you to take her Saturday shift so she can watch her son's hockey final. You had already promised to drive your parents to the airport early that same Saturday for their trip overseas. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your co-worker. Explain why you cannot take her shift.",
+        "Talk to your parents. Explain why they will need to take a taxi to the airport."
+      ],
+      "checks": [
+        "addresses the chosen person directly",
+        "states the decision without hesitation",
+        "gives reasons and acknowledges the inconvenience to the listener",
+        "offers a concrete alternative"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t6-05",
+      "task": 6,
+      "prompt": "Your manager has offered you a promotion, but it requires moving to the company's office in Calgary within two months. Your spouse has just started a new job in Halifax that they love. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your manager. Explain why you cannot accept the promotion at this time.",
+        "Talk to your spouse. Explain why you want to accept the promotion and move."
+      ],
+      "checks": [
+        "addresses the chosen person directly",
+        "uses a tone suited to the listener (professional for the manager, personal for the spouse)",
+        "gives at least two clear reasons",
+        "deals with the other person's likely concerns"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t6-06",
+      "task": 6,
+      "prompt": "You work at a bakery. A customer has come to pick up a custom birthday cake, but the name on it is spelled wrong. The party starts in two hours. Remaking the cake would mean delaying a large wedding order that is due this evening. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to the customer. Explain why you can fix the lettering but cannot bake a new cake.",
+        "Talk to your manager. Explain why you want to stay late to remake the cake and still finish the wedding order."
+      ],
+      "checks": [
+        "speaks as a staff member directly to the chosen person",
+        "apologizes or acknowledges the problem briefly and moves on to a decision",
+        "gives clear reasons",
+        "uses a polite, professional tone"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t6-07",
+      "task": 6,
+      "prompt": "You ordered a new sofa from a furniture store, but it arrived in the wrong colour. The store offers you a 20% refund if you keep it, or the correct sofa in eight weeks. Your partner likes the colour that arrived and wants to keep it. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to the store's customer service representative. Explain why you want the correct sofa delivered sooner.",
+        "Talk to your partner. Explain why you would prefer to send the sofa back."
+      ],
+      "checks": [
+        "addresses the chosen person directly",
+        "clearly explains the problem and the decision",
+        "uses a formal tone with the store or a personal tone with the partner",
+        "gives at least two reasons"
+      ],
+      "topic": "consumer"
+    },
+    {
+      "id": "S-t6-08",
+      "task": 6,
+      "prompt": "Your teenage daughter wants to join a school trip to Quebec City that costs $1,200. Your family budget is tight this year because of a large car repair bill. Your partner thinks the trip is a valuable experience and wants to use your emergency savings. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your daughter. Explain why she cannot go on the trip this year.",
+        "Talk to your partner. Explain why you do not want to use the emergency savings."
+      ],
+      "checks": [
+        "speaks directly to the chosen person",
+        "is kind but firm about the decision",
+        "gives at least two reasons",
+        "suggests a concrete alternative"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t6-09",
+      "task": 6,
+      "prompt": "Your best friend is getting married in Mexico and has asked you to be in the wedding party. Between flights, the hotel and the outfit, it will cost about $2,500. You and your spouse were planning to use that money for repairs to your house. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your best friend. Explain why you cannot be in the wedding party.",
+        "Talk to your spouse. Explain why you want to spend the money on the trip."
+      ],
+      "checks": [
+        "speaks directly to the chosen person",
+        "states the decision clearly without over-apologizing",
+        "gives reasons that show understanding of the listener's feelings",
+        "offers another way to show support or a plan for the money"
+      ],
+      "topic": "money"
+    },
+    {
+      "id": "S-t6-10",
+      "task": 6,
+      "prompt": "You coordinate volunteers at a local food bank. A volunteer who has helped for ten years keeps arriving 30 minutes late for the morning shift, and the shift leader says it is unfair to the others. The volunteer is very well liked. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to the long-time volunteer. Explain why he needs to move to the afternoon shift.",
+        "Talk to the shift leader. Explain why you want to give the volunteer one more chance."
+      ],
+      "checks": [
+        "addresses the chosen person directly and respectfully",
+        "clearly outlines the problem",
+        "states the decision and gives reasons",
+        "acknowledges the listener's contribution or concern"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t6-11",
+      "task": 6,
+      "prompt": "You are taking an evening course, and your group must give a presentation next Thursday. One group member has not done his part and does not answer messages. The instructor has said that all group members will receive the same mark. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your group member. Explain why he must finish his part by Monday.",
+        "Talk to your instructor. Explain why you would like to be marked separately."
+      ],
+      "checks": [
+        "speaks directly to the chosen person",
+        "uses a firm but respectful tone",
+        "gives specific reasons and a deadline or request",
+        "uses a more formal register with the instructor"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t6-12",
+      "task": 6,
+      "prompt": "Your landlord has told you that workers will replace the windows in your apartment next week, which will take three full days. You work from home and have an important project due that same week. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your landlord. Explain why the work should be moved to another week.",
+        "Talk to your manager. Explain why you need to work from the office or get more time for the project."
+      ],
+      "checks": [
+        "addresses the chosen person directly",
+        "clearly explains the conflict",
+        "makes a polite, specific request with reasons",
+        "uses a tone suited to a landlord or manager"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t6-13",
+      "task": 6,
+      "prompt": "You are leaving for a one-month trip. Your neighbour has asked if he can use your parking spot while you are away because his car keeps getting tickets on the street. Your brother has also asked to park his camping trailer in the same spot. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your neighbour. Explain why you cannot lend him your parking spot.",
+        "Talk to your brother. Explain why you are letting your neighbour use the spot."
+      ],
+      "checks": [
+        "speaks directly to the chosen person",
+        "states the decision clearly",
+        "gives reasons and shows consideration for the listener",
+        "suggests an alternative for the listener"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t6-14",
+      "task": 6,
+      "prompt": "Your 82-year-old mother fell at home last month. She wants to keep living alone in her house. Your sister thinks she should move into a retirement residence right away. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your mother. Explain why you think she should consider moving to a retirement residence.",
+        "Talk to your sister. Explain why your mother should stay at home with extra support."
+      ],
+      "checks": [
+        "addresses the chosen person directly with care and respect",
+        "clearly states the position",
+        "gives at least two reasons",
+        "suggests concrete next steps"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t6-15",
+      "task": 6,
+      "prompt": "You carpool to work every day with a co-worker who lives on your street. He is often 15 minutes late picking you up, so you have been late for work several times, and your supervisor has noticed. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to your co-worker. Explain why you will stop carpooling with him.",
+        "Talk to your supervisor. Explain why you would like to start your workday 15 minutes later."
+      ],
+      "checks": [
+        "speaks directly to the chosen person",
+        "explains the problem clearly without blaming harshly",
+        "gives reasons for the decision or request",
+        "uses a tone suited to a co-worker or a supervisor"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t6-16",
+      "task": 6,
+      "prompt": "You host a monthly book club in your living room. One member has started bringing her two young children, and they are noisy during the discussion. Some members have told you privately that they are frustrated. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to the member with children. Explain why the children cannot come to future meetings.",
+        "Talk to the other members. Explain why you want to move the club to the library, where there is a children's area."
+      ],
+      "checks": [
+        "addresses the chosen listener(s) directly",
+        "is considerate but clear about the decision",
+        "gives at least two reasons",
+        "describes how the new arrangement will work"
+      ],
+      "topic": "leisure"
+    },
+    {
+      "id": "S-t6-17",
+      "task": 6,
+      "prompt": "You and two friends planned a weekend camping trip in a provincial park. The forecast now shows heavy rain all weekend. One friend has already paid $90 for the campsite and wants to go. The other friend wants to cancel. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to the friend who paid. Explain why you want to cancel the trip.",
+        "Talk to the friend who wants to cancel. Explain why you think the three of you should still go."
+      ],
+      "checks": [
+        "speaks directly to the chosen friend in a casual, friendly tone",
+        "states the decision clearly",
+        "gives reasons that consider the friend's point of view",
+        "suggests a concrete plan (another date, or how to handle the rain)"
+      ],
+      "topic": "travel"
+    },
+    {
+      "id": "S-t6-18",
+      "task": 6,
+      "prompt": "You work at a hardware store. A regular customer wants to return a lawnmower he bought 45 days ago because it does not start easily. The store's policy allows returns only within 30 days. Choose ONE of the following options.",
+      "listener": "the person you choose",
+      "choices": [
+        "Talk to the customer. Explain why you cannot accept the return and offer another solution.",
+        "Talk to your store manager. Explain why the store should make an exception for this customer."
+      ],
+      "checks": [
+        "speaks as a staff member directly to the chosen person",
+        "uses a polite, professional tone",
+        "gives clear reasons for the decision or request",
+        "offers a concrete alternative or plan"
+      ],
+      "topic": "consumer"
+    },
+    {
+      "id": "S-t7-01",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think restaurants should include the cost of service in their menu prices instead of expecting customers to leave a tip? Explain your reasons.",
+      "checks": [
+        "states a clear position at the start",
+        "gives at least two developed reasons with examples",
+        "addresses the idea of including service in prices rather than tipping in general"
+      ],
+      "topic": "consumer"
+    },
+    {
+      "id": "S-t7-02",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think employers should be banned from contacting employees about work after 6 p.m., except in emergencies? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "gives at least two different kinds of reasons with details",
+        "deals with the 6 p.m. limit or the emergency exception"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t7-03",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think children should be allowed to walk to school on their own before the age of ten? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "engages with the age condition (under ten)",
+        "supports each reason with a specific example"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t7-04",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think high schools should start classes no earlier than 9:30 a.m.? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "gives at least two reasons with concrete details",
+        "considers effects on students and families"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t7-05",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think large cities should charge drivers a fee to enter the downtown core during rush hour? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "gives at least two developed reasons",
+        "addresses the rush-hour and downtown conditions"
+      ],
+      "topic": "environment"
+    },
+    {
+      "id": "S-t7-06",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think grocery stores should be required to donate food that is close to its best-before date instead of throwing it away? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "gives at least two reasons with examples",
+        "addresses the word 'required'"
+      ],
+      "topic": "environment"
+    },
+    {
+      "id": "S-t7-07",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think drivers over the age of 75 should have to pass a road test every two years to keep their licence? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "addresses the age-75 and every-two-years conditions",
+        "gives reasons supported by specific examples",
+        "responds respectfully to the opposite view"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t7-08",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think parents should limit teenagers to two hours of recreational screen time on school days? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "engages with the two-hour limit and school days",
+        "gives at least two reasons with examples"
+      ],
+      "topic": "technology"
+    },
+    {
+      "id": "S-t7-09",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think companies should give every employee at least two paid days off a year to volunteer in the community? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "gives at least two reasons with concrete details",
+        "considers both employers and the community"
+      ],
+      "topic": "work"
+    },
+    {
+      "id": "S-t7-10",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think smoking should be banned inside all units of apartment buildings, not only in the shared areas? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "addresses the difference between private units and shared areas",
+        "gives at least two reasons with examples"
+      ],
+      "topic": "housing"
+    },
+    {
+      "id": "S-t7-11",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think elementary schools should stop giving homework to children under the age of ten? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "engages with the under-ten condition",
+        "gives at least two reasons with examples"
+      ],
+      "topic": "education"
+    },
+    {
+      "id": "S-t7-12",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think stores and restaurant patios should allow customers to bring well-behaved dogs inside? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "gives at least two reasons with examples",
+        "considers other customers or staff"
+      ],
+      "topic": "community"
+    },
+    {
+      "id": "S-t7-13",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think couples who live together should put all of their income into one shared bank account? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "gives at least two developed reasons",
+        "supports reasons with concrete examples"
+      ],
+      "topic": "money"
+    },
+    {
+      "id": "S-t7-14",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think it is better to join an organized tour than to plan your own trip when you visit a country for the first time? Explain your reasons.",
+      "checks": [
+        "states a clear preference",
+        "focuses on a first visit to a country",
+        "gives at least two reasons with examples"
+      ],
+      "topic": "travel"
+    },
+    {
+      "id": "S-t7-15",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think online reviews are more useful than advice from friends when choosing a service such as a dentist or a mechanic? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "compares the two sources of information",
+        "gives at least two reasons with specific examples"
+      ],
+      "topic": "technology"
+    },
+    {
+      "id": "S-t7-16",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think employers should pay for their employees' gym or fitness memberships? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "gives at least two reasons with details",
+        "considers costs as well as benefits"
+      ],
+      "topic": "health"
+    },
+    {
+      "id": "S-t7-17",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think high school students should be limited to working no more than ten hours a week at part-time jobs during the school year? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "engages with the ten-hour limit and the school year",
+        "gives at least two reasons with examples"
+      ],
+      "topic": "family"
+    },
+    {
+      "id": "S-t7-18",
+      "task": 7,
+      "prompt": "Answer the following question. Do you think homeowners should be fined for watering their lawns during summer water shortages? Explain your reasons.",
+      "checks": [
+        "states a clear position",
+        "addresses the water-shortage condition and the idea of fines",
+        "gives at least two reasons with examples"
+      ],
+      "topic": "environment"
+    }
+  ]
+}
