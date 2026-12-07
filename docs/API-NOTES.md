@@ -24,7 +24,7 @@ r.output_text;
 await ai.interactions.create({
   model: "gemini-3.5-transcribe",
   input: [{ type: "audio", data: base64, mime_type }],
-  generationConfig: { transcriptionConfig: { mode: { type: "verbatim" } } },
+  generation_config: { transcription_config: { mode: { type: "verbatim" }, language_codes: ["en"] } },
 });
 
 // text to speech (unary → WAV 24 kHz mono 16-bit, base64 in output_audio.data)

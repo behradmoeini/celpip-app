@@ -758,7 +758,7 @@
             },
             {
               "s": "S",
-              "text": "A bottle drive? Kevin, at ten cents a bottle we'd need, what, forty thousand bottles?"
+              "text": "A bottle drive? Kevin, at ten cents a bottle we'd need, what, eighty thousand bottles?"
             },
             {
               "s": "K",
@@ -894,7 +894,7 @@
                 "Doubtful"
               ],
               "answer": 3,
-              "explain": "She works out that they would need \"forty thousand bottles\", showing she doubts it can raise enough. Later she accepts it (\"Fine, if you're running it\"), so \"hostile\" is too strong.",
+              "explain": "She works out that they would need \"eighty thousand bottles\", showing she doubts it can raise enough. Later she accepts it (\"Fine, if you're running it\"), so \"hostile\" is too strong.",
               "qtype": "attitude",
               "trap": "too-strong"
             },
@@ -981,7 +981,7 @@
             },
             {
               "s": "P",
-              "text": "Under a draft plan released this week by Education Minister Carla Fenwick, classes would begin in the third week of August instead of in September, after the Labour Day long weekend. In exchange, students would get a new one-week break in early November. The minister stresses that the total number of instructional days would not change; the year would simply be divided differently."
+              "text": "Under a draft plan released this week by Education Minister Carla Fenwick, classes would begin in the final week of August instead of in September, after the Labour Day long weekend. In exchange, students would get a new one-week break in early November. The minister stresses that the total number of instructional days would not change; the year would simply be divided differently."
             },
             {
               "s": "P",
@@ -993,7 +993,7 @@
             },
             {
               "s": "P",
-              "text": "For Lise Bergeron, executive director of the Northern Tourism Operators Association, the issue is staffing. Summer camps, lodges and campgrounds rely heavily on high school and university students, and August is often their busiest month. \"Take away the last two weeks of summer and some smaller operators may not make it,\" she warned. The minister has suggested a fall break could bring families to resorts in the quieter season, but Bergeron dismisses that, saying a single week in November won't replace August revenue."
+              "text": "For Lise Bergeron, executive director of the Northern Tourism Operators Association, the issue is staffing. Summer camps, lodges and campgrounds rely heavily on high school and university students, and August is often their busiest month. \"Take away the last week of summer and some smaller operators may not make it,\" she warned. The minister has suggested a fall break could bring families to resorts in the quieter season, but Bergeron dismisses that, saying a single week in November won't replace August revenue."
             },
             {
               "s": "P",
@@ -1024,7 +1024,7 @@
               "stem": "If the proposal is adopted, the number of days students spend in class will",
               "options": [
                 "remain the same as it is now",
-                "increase by about two weeks",
+                "increase by about one week",
                 "decrease by one week",
                 "vary from one school board to another"
               ],

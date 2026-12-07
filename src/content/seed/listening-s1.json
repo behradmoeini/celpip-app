@@ -524,7 +524,7 @@
             { "s": "C", "text": "Maybe, but drip hoses and barrels are exactly what it's for. I write applications like that at work. I could put one together this weekend." },
             { "s": "A", "text": "Honestly, that would be amazing, Jamal. Here's what I suggest. We go ahead with the grant, and if we get it, it pays for the hoses and the barrels. As for the plot fees, that's not something the three of us should decide. Let's put it to all the members at the spring meeting." },
             { "s": "B", "text": "Fair enough. I still think we'll end up raising them a bit, but okay." },
-            { "s": "C", "text": "That's all I'm asking." },
+            { "s": "C", "text": "Works for me." },
             { "s": "A", "text": "Great. Jamal, could you send us a draft by Sunday night? Owen and I can read it over before it goes in." },
             { "s": "C", "text": "Sure, no problem. I'll start on it tomorrow."}
           ],
@@ -576,7 +576,7 @@
               "stem": "How does the man with the grey beard feel about the rain barrel idea?",
               "options": [
                 "Enthusiastic",
-                "Sceptical",
+                "Skeptical",
                 "Hostile",
                 "Indifferent"
               ],

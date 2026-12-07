@@ -1,0 +1,7 @@
+{
+  "name": "celpip-coach-audio-tools",
+  "private": true,
+  "type": "module",
+  "description": "Build-time speech synthesis for the bundled listening tests. Install with: ONNXRUNTIME_NODE_INSTALL_CUDA=skip npm install",
+  "dependencies": { "kokoro-js": "^1.2.1" }
+}

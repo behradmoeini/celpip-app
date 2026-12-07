@@ -1,0 +1,6 @@
+{
+  "appId": "app.celpipcoach",
+  "appName": "CELPIP Coach",
+  "webDir": "dist",
+  "android": { "allowMixedContent": false }
+}

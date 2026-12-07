@@ -210,7 +210,7 @@ export async function generateSpeaking(task: number, progress: Progress): Promis
   type G = Omit<SpeakingPrompt, 'id' | 'task' | 'choices'> & { choices: string[] };
   const { data } = await textJson<G>(system, `Write one prompt for Task ${task}. ${SP_BRIEF[task]}\nDomain: ${pickDomain()}.\nAvoid these existing situations: ${avoid.join(' | ') || 'none'}.`, schema);
   const needScene = [3, 4, 8].includes(task);
-  if (needScene && !(data.scene?.items?.length >= 3 && data.scene.description)) throw new AiError('The generated prompt had no usable picture. Try again.');
+  if (needScene && !((data.scene?.items?.length ?? 0) >= 3 && data.scene?.description)) throw new AiError('The generated prompt had no usable picture. Try again.');
   if (task === 5 && !(data.compare?.a?.facts?.length && data.compare?.c?.facts?.length)) throw new AiError('The generated prompt had no option cards. Try again.');
   if (task === 6 && data.choices?.length !== 2) throw new AiError('The generated prompt did not have two choices. Try again.');
   const BGS = ['park', 'street', 'office', 'kitchen', 'beach', 'market', 'classroom', 'station', 'livingroom', 'restaurant', 'yard', 'store', 'plain'];

@@ -1,0 +1,68 @@
+# CELPIP Coach
+
+Practice app for CELPIP-General aimed at level 12 in all four skills. One codebase: a web app (PWA, works on a laptop) and an Android app (Capacitor).
+
+All content is original. Nothing is copied from official CELPIP materials. Level estimates are practice estimates, not official scores.
+
+## What is in it
+
+| Area | Content |
+|---|---|
+| Listening | 3 full sets (18 parts, 114 questions), bundled audio with several voices, questions after the audio, real timers |
+| Reading | 3 full sets (12 parts, 114 items), real timers per part |
+| Speaking | 128 prompts over the 8 tasks, timed, recorded, measured on the device, rated from the audio by Gemini |
+| Writing | 48 prompts over the 2 tasks, timer and word count, rated on the four CELPIP dimensions |
+| Vocabulary | 330 items in 7 decks, spaced repetition |
+| Shadowing | 80 model sentences |
+| Exam mode | Full test or one section, test order, no pause, no replay |
+| Drive mode | Audio only: listening, speaking, vocabulary, shadowing |
+| Coach | Weak cells per task and dimension, error log, readiness, next actions |
+| Generator | New listening, reading, speaking and writing items on demand; listening and reading items are kept only if a second model reproduces the whole answer key without seeing it |
+
+Research and design notes: `docs/CELPIP-12-PLAYBOOK.md`, `docs/APP-DESIGN.md`, `docs/API-NOTES.md`, `docs/research/`.
+
+## AI keys
+
+The app has no server. AI features use keys you enter in Settings; they are stored on the device only.
+
+- Gemini key (required for speaking feedback, transcription, HD voices, images): https://aistudio.google.com/apikey
+- Anthropic key (optional; used for writing feedback and item generation when present): https://console.anthropic.com/
+
+Without keys everything except AI feedback and generation works.
+
+## Run the web app
+
+```
+npm install
+npm run dev        # development
+npm run build      # production build in dist/
+npm run preview    # serve dist/
+```
+
+`dist/` is a static site and can be hosted anywhere. Microphone access needs HTTPS or localhost.
+
+## Build the Android app
+
+Needs JDK 17+ and the Android SDK (platform 35).
+
+```
+npm run build
+npx cap sync android
+cd android && ./gradlew assembleDebug
+# android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+## Content tools
+
+```
+npm run validate                       # schema and consistency checks on src/content/seed
+node scripts/blind-export.mjs export <dir>   # export items without keys for an independent solver
+node scripts/blind-export.mjs check <answers.json>
+cd scripts/audio && npm install && node build-audio.mjs   # rebuild bundled listening audio (Kokoro TTS, needs ffmpeg)
+```
+
+## Known limits
+
+- Speaking and writing bands are AI estimates given as ranges. They are calibrated against the published CELPIP level descriptors, not against official ratings.
+- The unscored extra part that the real test inserts in Listening or Reading is not simulated.
+- An exam in progress is not restored if the app is closed.
