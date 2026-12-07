@@ -151,3 +151,19 @@ th { background: var(--panel2); }
 .drive .btn.big { padding: 26px; font-size: 1.4rem; }
 .spin { display: inline-block; width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--accent); border-radius: 50%; animation: sp 1s linear infinite; vertical-align: -3px; }
 @keyframes sp { to { transform: rotate(360deg); } }
+
+/* ---- screen header and back control ---- */
+.head { margin-bottom: 14px; }
+.headrow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; min-height: 44px; }
+.headrow h1 { flex: 1 1 auto; min-width: 0; margin: 0; }
+.headright { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+.headsub { margin-top: 6px; }
+.backbtn { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 44px; min-width: 44px; padding: 0 16px 0 12px;
+  margin: 0 0 10px -4px; border-radius: 22px; background: var(--panel2); border: 1px solid var(--line); color: var(--text); font: inherit; font-weight: 600;
+  font-size: .95rem; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background .15s; }
+.backbtn svg { width: 22px; height: 22px; flex: none; }
+.backbtn.icon { width: 44px; padding: 0; margin: 0 0 0 -4px; border-radius: 50%; }
+.backbtn:hover { background: var(--line); }
+.backbtn:active { background: var(--line); transform: scale(.96); }
+.backbtn:focus-visible { outline: 2px solid var(--info); outline-offset: 2px; }
+@media (min-width: 900px) { .narrow-only { display: none !important; } }

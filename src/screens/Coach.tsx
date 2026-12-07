@@ -82,7 +82,7 @@ export function Coach() {
   const recent = [...attempts].sort((a, b) => b.ts - a.ts).slice(0, 25);
   return (
     <>
-      <Head title="Coach" sub="A 12 has no weak cell. This page finds yours." />
+      <Head title="Coach" back="/more" backNarrow sub="A 12 has no weak cell. This page finds yours." />
 
       {unrated.length > 0 && (
         <div className="card">
@@ -211,7 +211,7 @@ export function History({ id }: { id: string }) {
 export function Playbook() {
   return (
     <>
-      <Head title="Playbook" sub="What the research says about reaching level 12, by skill." />
+      <Head title="Playbook" back="/more" backNarrow sub="What the research says about reaching level 12, by skill." />
       <div className="card"><Md text={playbook.replace(/^# .*\n/, '')} /></div>
     </>
   );

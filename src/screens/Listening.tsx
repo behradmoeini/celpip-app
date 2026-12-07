@@ -6,7 +6,7 @@ import { useStore, saveAttempt, newId, addActivity, getState, cacheGet, cacheSet
 import { playAudio, say, sleep, isAbort, stopSpeech } from '../lib/tts';
 import { geminiSpeech, hasGemini } from '../lib/ai';
 import { generateListening, canGenerate } from '../lib/generate';
-import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Busy, useRoute } from '../ui/common';
+import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Busy, useRoute, BackButton } from '../ui/common';
 
 // ---------- audio ----------
 
@@ -354,7 +354,7 @@ export function ListeningPage({ id }: { id: string }) {
   const next = pickFresh(allListening().filter((p) => p.part === part.part && p.id !== id), c);
   return !done ? (
     <>
-      <Link to="/listening" className="small muted">← Listening</Link>
+      <BackButton to="/listening" label="Listening" />
       <ListeningRunner key={id} part={part} mode="section" onDone={(a) => setCurrent(a.id)} />
       {isGenerated(id) && <button className="btn small danger" onClick={() => { removeGenerated('listening', id); navigate('/listening'); }}>Delete this generated part</button>}
     </>

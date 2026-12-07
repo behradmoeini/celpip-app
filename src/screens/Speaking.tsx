@@ -7,7 +7,7 @@ import { startRecorder, analyse, beep, type Recorder, type Metrics } from '../li
 import { hasGemini, generateImage, TASK_MOVES, AiError } from '../lib/ai';
 import { evaluateSpeaking } from '../lib/evaluate';
 import { generateSpeaking, canGenerate } from '../lib/generate';
-import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Progress, SceneView, Card, Busy, BandPill, useRoute } from '../ui/common';
+import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Progress, SceneView, Card, Busy, BandPill, useRoute, BackButton } from '../ui/common';
 import { MetricsView, SpeakingFeedbackView, Recording } from '../ui/feedback';
 
 const counts = (attempts: Attempt[]) => {
@@ -357,7 +357,7 @@ export function SpeakingPage({ id }: { id: string }) {
     <div>
       {!current ? (
         <>
-          <Link to={`/speaking/task/${prompt.task}`} className="small muted">← Task {prompt.task}</Link>
+          <BackButton to={`/speaking/task/${prompt.task}`} label={`Task ${prompt.task}`} />
           <SpeakingRunner key={`${id}-${run}`} prompt={prompt} mode="section" redoTarget={target} onDone={(a) => setCurrent(a.id)} />
           {mine.length > 0 && (
             <div className="card">

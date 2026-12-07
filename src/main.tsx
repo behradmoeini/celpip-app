@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { initStore } from './lib/store';
 import { isNative } from './lib/tts';
+import { goBack } from './ui/common';
 import './styles.css';
 
 initStore();
@@ -11,4 +12,15 @@ createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictM
 // Offline support for the web version. The Android app ships its files inside the package.
 if (!isNative && 'serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => undefined); });
+}
+
+// Android back button or gesture: go to the previous screen; on the home screen, send the app to the background.
+if (isNative) {
+  import('@capacitor/app').then(({ App }) => {
+    App.addListener('backButton', () => {
+      const atHome = (window.location.hash.slice(1) || '/') === '/';
+      if (atHome && !document.documentElement.classList.contains('focus')) App.minimizeApp();
+      else goBack('/');
+    });
+  });
 }

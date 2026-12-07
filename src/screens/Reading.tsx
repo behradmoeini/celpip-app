@@ -4,7 +4,7 @@ import { READING_PARTS, levelFromRaw } from '../lib/exam';
 import { allReading, readingById, pickFresh, readingQuestionCount, setLabel, isGenerated } from '../lib/content';
 import { useStore, saveAttempt, newId, addActivity, removeGenerated, type Attempt, type Mode, type AnswerLog } from '../lib/store';
 import { generateReading, canGenerate } from '../lib/generate';
-import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Busy, useRoute } from '../ui/common';
+import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Busy, useRoute, BackButton } from '../ui/common';
 import { QuestionReview } from './Listening';
 
 const scoreOf = (a: Attempt) => `${a.answers!.filter((x) => x.correct).length}/${a.answers!.length}`;
@@ -225,7 +225,7 @@ export function ReadingPage({ id }: { id: string }) {
   const next = pickFresh(allReading().filter((p) => p.part === part.part && p.id !== id), c);
   return !done ? (
     <>
-      <Link to="/reading" className="small muted">← Reading</Link>
+      <BackButton to="/reading" label="Reading" />
       <ReadingRunner key={id} part={part} mode="section" onDone={(a) => setCurrent(a.id)} />
       {isGenerated(id) && <button className="btn small danger" style={{ marginTop: 10 }} onClick={() => { removeGenerated('reading', id); navigate('/reading'); }}>Delete this generated part</button>}
     </>

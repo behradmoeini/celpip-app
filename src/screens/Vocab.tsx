@@ -23,7 +23,7 @@ export function VocabHome() {
   const all = vocabStats(vocab, srs);
   return (
     <>
-      <Head title="Vocabulary" sub="There is no official word list. These decks train what costs marks at the top: recognising paraphrase, strength and attitude." />
+      <Head title="Vocabulary" back="/more" backNarrow sub="There is no official word list. These decks train what costs marks at the top: recognising paraphrase, strength and attitude." />
       <div className="card">
         <div className="row between">
           <div><b>{all.seen}</b> of {all.total} seen · <b>{all.due}</b> due · <b>{all.mature}</b> known well</div>

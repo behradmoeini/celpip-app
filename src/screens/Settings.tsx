@@ -66,7 +66,7 @@ export function Settings() {
   const scores = profile.scores || { L: 0, R: 0, W: 0, S: 0 };
   return (
     <>
-      <Head title="Settings" />
+      <Head title="Settings" back="/more" backNarrow />
 
       <div className="card">
         <h2>AI keys</h2>
@@ -149,7 +149,7 @@ export function Settings() {
           <button className="btn danger" onClick={() => { if (confirm('Delete all attempts, recordings, generated content, settings and keys on this device?')) wipeAll(); }}>Erase everything</button>
         </div>
         {msg.data && <div className="small" style={{ marginTop: 6 }}>{msg.data}</div>}
-        <p className="muted small" style={{ marginTop: 8 }}>Exports contain attempts, feedback, generated content and progress. Recordings stay on the device. {isNative ? 'Android app.' : 'Web app.'} Version 1.1.</p>
+        <p className="muted small" style={{ marginTop: 8 }}>Exports contain attempts, feedback, generated content and progress. Recordings stay on the device. {isNative ? 'Android app.' : 'Web app.'} Version 1.2.</p>
       </div>
     </>
   );

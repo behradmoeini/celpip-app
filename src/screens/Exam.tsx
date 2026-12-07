@@ -180,7 +180,7 @@ export function Exam() {
   ];
   return (
     <>
-      <Head title="Exam mode" sub="Test order, real timers, no pause, no replay, no going back. Feedback comes at the end." />
+      <Head title="Exam mode" back="/more" backNarrow sub="Test order, real timers, no pause, no replay, no going back. Feedback comes at the end." />
       {saved && (
         <div className="card" style={{ borderColor: 'var(--accent)' }}>
           <h3>Unfinished exam</h3>

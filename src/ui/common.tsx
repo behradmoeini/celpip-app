@@ -21,6 +21,43 @@ export function Link({ to, className, children }: { to: string; className?: stri
   return <a href={`#${to}`} className={className} onClick={() => window.scrollTo(0, 0)}>{children}</a>;
 }
 
+// ---------- back navigation ----------
+// Each in-app history entry carries its depth, so Back can return to the screen the user actually came from
+// and fall back to the parent screen when the app was opened directly on an inner page.
+
+const depthOf = () => (typeof history.state?.depth === 'number' ? (history.state.depth as number) : -1);
+let depth = 0;
+if (depthOf() < 0) history.replaceState({ ...(history.state || {}), depth: 0 }, '');
+depth = depthOf();
+window.addEventListener('hashchange', () => {
+  if (depthOf() < 0) history.replaceState({ ...(history.state || {}), depth: depth + 1 }, '');
+  depth = depthOf();
+});
+
+/** True while a timed task is running; leaving then loses that part. */
+export const inTask = () => document.documentElement.classList.contains('focus');
+
+export function goBack(fallback = '/'): void {
+  if (inTask() && !confirm('Leave now? The part in progress will not be saved.')) return;
+  if (depth > 0) history.back();
+  else navigate(fallback, true);
+}
+
+const Arrow = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M19 12H5" /><path d="M12 19l-7-7 7-7" />
+  </svg>
+);
+
+/** Back control: a round arrow button, or an arrow with a label when the screen has no title row. */
+export function BackButton({ to, label, className = '' }: { to: string; label?: string; className?: string }) {
+  return (
+    <button type="button" className={`backbtn${label ? '' : ' icon'} ${className}`} aria-label={label ? `Back to ${label}` : 'Back'} onClick={() => goBack(to)}>
+      <Arrow />{label && <span>{label}</span>}
+    </button>
+  );
+}
+
 // ---------- timing ----------
 
 /** Countdown driven by wall-clock time so it stays correct when the tab is throttled. */
@@ -75,15 +112,15 @@ export function BandPill({ band }: { band: Band }) {
   return <span className={`pill band ${m >= 10.5 ? 'good' : m >= 9 ? 'info' : 'warn'}`}>{bandText(band)}</span>;
 }
 
-export function Head({ title, sub, back, right }: { title: string; sub?: ReactNode; back?: string; right?: ReactNode }) {
+export function Head({ title, sub, back, backNarrow, right }: { title: string; sub?: ReactNode; back?: string; backNarrow?: boolean; right?: ReactNode }) {
   return (
-    <div style={{ marginBottom: 12 }}>
-      {back && <Link to={back} className="small muted">← Back</Link>}
-      <div className="row between">
+    <div className="head">
+      <div className="headrow">
+        {back && <BackButton to={back} className={backNarrow ? 'narrow-only' : ''} />}
         <h1>{title}</h1>
-        {right}
+        {right && <div className="headright">{right}</div>}
       </div>
-      {sub && <div className="muted">{sub}</div>}
+      {sub && <div className="muted headsub">{sub}</div>}
     </div>
   );
 }

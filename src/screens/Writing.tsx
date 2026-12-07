@@ -6,7 +6,7 @@ import { useStore, saveAttempt, newId, addActivity, type Attempt, type Mode } fr
 import { hasTextModel, AiError } from '../lib/ai';
 import { evaluateWriting } from '../lib/evaluate';
 import { generateWriting, canGenerate } from '../lib/generate';
-import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Busy, BandPill, useRoute } from '../ui/common';
+import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Busy, BandPill, useRoute, BackButton } from '../ui/common';
 import { WritingFeedbackView } from '../ui/feedback';
 
 const wc = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
@@ -228,7 +228,7 @@ export function WritingPage({ id }: { id: string }) {
   const done = current ? attempts.find((a) => a.id === current) : undefined;
   return !current ? (
     <>
-      <Link to="/writing" className="small muted">← Writing</Link>
+      <BackButton to="/writing" label="Writing" />
       <WritingRunner key={`${id}-${run}-${micro}`} prompt={prompt} mode={micro ? 'quick' : 'section'} micro={micro} redoTarget={target} onDone={(a) => setCurrent(a.id)} />
       {mine.length > 0 && (
         <div className="card">
