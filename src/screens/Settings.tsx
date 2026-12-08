@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useUpdate, checkForUpdate, restartNow, installApk } from '../lib/update';
-import { useStore, saveSettings, saveProfile, exportData, importData, wipeAll, DEFAULT_SETTINGS } from '../lib/store';
-import { testGemini, testClaude } from '../lib/ai';
+import { useStore, getState, saveSettings, saveProfile, exportData, importData, wipeAll, DEFAULT_SETTINGS } from '../lib/store';
+import { testGemini, testClaude, listModels, KNOWN_MODELS, type ModelRole } from '../lib/ai';
 import { allListening, allReading, allSpeaking, allWriting, vocab, shadow } from '../lib/content';
 import { isNative } from '../lib/tts';
 import { Head, Busy } from '../ui/common';
@@ -61,11 +61,9 @@ export function Settings() {
     if (!f) return;
     try { await importData(await f.text()); setMsg({ ...msg, data: 'Imported.' }); } catch (e) { setMsg({ ...msg, data: (e as Error).message }); }
   };
-  const model = (k: keyof typeof settings.models, label: string) => (
-    <div>
-      <label>{label}</label>
-      <input type="text" value={settings.models[k]} onChange={(e) => saveSettings({ models: { ...settings.models, [k]: e.target.value.trim() } })} spellCheck={false} />
-    </div>
+  const model = (k: ModelRole, label: string) => (
+    <ModelSelect role={k} label={label} value={settings.models[k]} keyed={k === 'writer' ? settings.anthropicKey : settings.geminiKey}
+      onChange={(v) => saveSettings({ models: { ...getState().settings.models, [k]: v } })} />
   );
   const scores = profile.scores || { L: 0, R: 0, W: 0, S: 0 };
   return (
@@ -188,6 +186,50 @@ function PlayCard() {
       <h2>Updates and ads</h2>
       <p className="muted small">This app is updated through Google Play. Ads keep it free; they appear only on menu screens and between practice sessions, never during a timed part, in exam mode or in drive mode.</p>
       {ads.privacyOptions && <button className="btn" style={{ marginTop: 8 }} onClick={() => { void openPrivacyOptions(); }}>Privacy options</button>}
+    </div>
+  );
+}
+
+const OTHER = '__other__';
+
+/** A model chosen from a list: the known ids first, then whatever the saved key can use. "Other" still allows typing an id. */
+function ModelSelect({ role, label, value, keyed, onChange }: { role: ModelRole; label: string; value: string; keyed: string; onChange: (v: string) => void }) {
+  const [live, setLive] = useState<string[]>([]);
+  const [note, setNote] = useState('');
+  const [typing, setTyping] = useState(false);
+  const [typed, setTyped] = useState('');
+  useEffect(() => {
+    let off = false;
+    setLive([]); setNote('');
+    if (!keyed.trim()) return;
+    // Wait until the key stops changing, so typing or pasting it doesn't send a request per keystroke.
+    const t = setTimeout(() => listModels(role).then((l) => { if (!off) setLive(l); })
+      .catch(() => { if (!off) setNote('Could not load the model list for this key; the usual models are listed.'); }), 800);
+    return () => { off = true; clearTimeout(t); };
+  }, [role, keyed]);
+  const known = KNOWN_MODELS[role];
+  const options = [...new Set([...known, ...(value ? [value] : []), ...live])];
+  const extra = options.filter((o) => !known.includes(o));
+  return (
+    <div>
+      <label>{label}</label>
+      <select value={typing ? OTHER : value} onChange={(e) => {
+        if (e.target.value === OTHER) { setTyped(value); setTyping(true); return; }
+        setTyping(false); onChange(e.target.value);
+      }}>
+        <optgroup label="Recommended">
+          {known.map((m, i) => <option key={m} value={m}>{m}{i === 0 ? ' (default)' : ''}</option>)}
+        </optgroup>
+        {extra.length > 0 && <optgroup label={live.length ? 'Available with your key' : 'Current'}>{extra.map((m) => <option key={m} value={m}>{m}</option>)}</optgroup>}
+        <option value={OTHER}>Other (type a model name)…</option>
+      </select>
+      {typing && (
+        <div className="row" style={{ marginTop: 6 }}>
+          <input className="grow" style={{ width: 'auto' }} type="text" value={typed} placeholder="model id" spellCheck={false} onChange={(e) => setTyped(e.target.value.trim())} />
+          <button className="btn small" disabled={!typed} onClick={() => { onChange(typed); setTyping(false); }}>Save</button>
+        </div>
+      )}
+      {note && <div className="muted small">{note}</div>}
     </div>
   );
 }

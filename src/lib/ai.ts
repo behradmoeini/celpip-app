@@ -452,3 +452,64 @@ export async function generateImage(description: string, task: number): Promise<
 }
 
 export { textJson };
+
+// ---------- model lists for Settings ----------
+
+export type ModelRole = 'rater' | 'transcribe' | 'writer' | 'tts' | 'image';
+
+/** Models picked without a key: the defaults, plus the Claude family. The provider's own list is added when a key is present. */
+export const KNOWN_MODELS: Record<ModelRole, string[]> = {
+  rater: ['gemini-4-hydrogen', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite', 'gemini-flash-latest'],
+  transcribe: ['gemini-3.5-transcribe', 'gemini-3.8-flash', 'gemini-3.5-flash-lite', 'gemini-flash-latest'],
+  tts: ['gemini-3.8-flash-tts'],
+  image: ['gemini-nano-banana-2.1'],
+  writer: ['claude-opus-5-5', 'claude-sonnet-5-5', 'claude-haiku-5-5'],
+};
+
+/** Which Gemini ids fit a role, by name and method (pure, for tests). */
+export function geminiFits(role: ModelRole, name: string, methods: string[] = ['generateContent']): boolean {
+  const id = name.replace(/^models\//, '');
+  if (!id.startsWith('gemini')) return false;
+  if (role === 'tts') return id.includes('tts');
+  if (role === 'image') return id.includes('image') || id.includes('banana');
+  if (role === 'writer') return false;
+  return methods.includes('generateContent') && !/tts|image|banana|embedding|live/.test(id);
+}
+
+// Cached per key, so the five pickers share one request and a new key fetches again.
+let geminiCache: { key: string; list: Promise<{ name: string; methods: string[] }[]> } | null = null;
+let claudeCache: { key: string; list: Promise<string[]> } | null = null;
+
+/** The ids the saved key can use for a role. Empty without a key. */
+export async function listModels(role: ModelRole): Promise<string[]> {
+  if (role === 'writer') {
+    if (!hasClaude()) return [];
+    const key = getState().settings.anthropicKey.trim();
+    if (claudeCache?.key !== key) {
+      const list = (async () => {
+        const { default: Anthropic } = await import('@anthropic-ai/sdk');
+        const client = new Anthropic({ apiKey: key, dangerouslyAllowBrowser: true });
+        const ids: string[] = [];
+        for await (const m of client.models.list({ limit: 100 })) ids.push(m.id);
+        return ids;
+      })();
+      claudeCache = { key, list };
+      list.catch(() => { if (claudeCache?.list === list) claudeCache = null; });
+    }
+    return claudeCache.list;
+  }
+  if (!hasGemini()) return [];
+  const key = getState().settings.geminiKey.trim();
+  if (geminiCache?.key !== key) {
+    const list = (async () => {
+      const ai = await gemini();
+      const all: { name: string; methods: string[] }[] = [];
+      const pager = await ai.models.list({ config: { pageSize: 1000 } });
+      for await (const m of pager) all.push({ name: (m.name || '').replace(/^models\//, ''), methods: m.supportedActions || ['generateContent'] });
+      return all;
+    })();
+    geminiCache = { key, list };
+    list.catch(() => { if (geminiCache?.list === list) geminiCache = null; });
+  }
+  return (await geminiCache.list).filter((m) => geminiFits(role, m.name, m.methods)).map((m) => m.name).sort();
+}
