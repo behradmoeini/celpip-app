@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useLayoutEffect, useRef } from 'react';
 import { useStore } from './lib/store';
 import { useRoute, Link, Head } from './ui/common';
 import { Home } from './screens/Home';
@@ -45,6 +45,24 @@ function SelfUpdateBanner() {
     return <div className="update"><span className="spin" /> <span>Downloading the update{u.progress ? ` ${Math.round(u.progress * 100)}%` : '…'}</span></div>;
   }
   return null;
+}
+
+// Short labels replace the full ones only when a phone's width and font size leave no room for the full words.
+const SHORT: Record<string, string> = { Speaking: 'Speak', Writing: 'Write', Listening: 'Listen', Reading: 'Read' };
+
+function useTightNav() {
+  const ref = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const nav = ref.current; if (!nav) return;
+    const fit = () => {
+      nav.classList.remove('tight');
+      const over = [...nav.querySelectorAll<HTMLElement>('a .full')].some((el) => el.offsetParent && el.scrollWidth > el.clientWidth + 1);
+      nav.classList.toggle('tight', over);
+    };
+    fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
+    return () => removeEventListener('resize', fit);
+  }, []);
+  return ref;
 }
 
 const NAV: [string, string, string, string][] = [
@@ -103,12 +121,13 @@ export function App() {
   useEffect(() => { document.title = `CELPIP Coach${parts[0] ? ` · ${parts[0]}` : ''}`; }, [parts]);
   const section = `/${parts[0] || ''}`;
   const moreOn = ['/vocab', '/exam', '/drive', '/coach', '/playbook', '/settings', '/more', '/history', '/shadow'].includes(section);
+  const navRef = useTightNav();
   return (
     <div className="shell">
-      <nav className="nav">
+      <nav className="nav" ref={navRef}>
         <span className="brand">CELPIP Coach</span>
         {NAV.map(([to, ico, name, cls]) => (
-          <Link key={to} to={to} className={`${cls} ${(to === '/more' ? moreOn : section === to) ? 'on' : ''}`}><span className="ico">{ico}</span>{name}</Link>
+          <Link key={to} to={to} className={`${cls} ${(to === '/more' ? moreOn : section === to) ? 'on' : ''}`}><span className="ico">{ico}</span><span className={SHORT[name] ? 'full has-short' : 'full'}>{name}</span>{SHORT[name] && <span className="short" aria-hidden="true">{SHORT[name]}</span>}</Link>
         ))}
       </nav>
       <main className="main" key={path.split('/').slice(0, 3).join('/')}>

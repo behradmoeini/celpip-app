@@ -22,7 +22,10 @@ button, select, input, textarea { font: inherit; color: inherit; }
 
 .shell { display: flex; min-height: 100dvh; }
 .nav { position: fixed; bottom: 0; left: 0; right: 0; display: flex; background: #0c131b; border-top: 1px solid var(--line); z-index: 20; padding-bottom: env(safe-area-inset-bottom); }
-.nav a { flex: 1; text-align: center; padding: 8px 2px 7px; color: var(--muted); text-decoration: none; font-size: .68rem; }
+.nav a { flex: 1; min-width: 0; text-align: center; padding: 8px 2px 7px; color: var(--muted); text-decoration: none; font-size: .68rem; white-space: nowrap; }
+.nav a .full, .nav a .short { display: block; overflow: hidden; text-overflow: ellipsis; }
+.nav a .short { display: none; }
+.nav.tight a .full.has-short { display: none; } .nav.tight a .short { display: block; }
 .nav a .ico { display: block; font-size: 1.25rem; line-height: 1.3; filter: grayscale(.7); }
 .nav a.on { color: var(--accent); } .nav a.on .ico { filter: none; }
 .main { flex: 1; min-width: 0; padding: 18px var(--pad) 96px; max-width: 980px; margin: 0 auto; width: 100%; padding-top: calc(18px + env(safe-area-inset-top)); }
@@ -32,6 +35,7 @@ html.focus .nav { display: none; } html.focus .main { padding-bottom: 24px; }
   .nav { position: sticky; top: 0; height: 100dvh; width: 200px; flex-direction: column; border-top: 0; border-right: 1px solid var(--line); padding: 18px 10px; justify-content: flex-start; gap: 2px; }
   .nav a { flex: 0; text-align: left; font-size: .95rem; padding: 9px 12px; border-radius: 10px; display: flex; gap: 10px; align-items: center; }
   .nav a .ico { display: inline; font-size: 1.1rem; }
+  .nav a .full { display: inline !important; } .nav a .short { display: none !important; }
   .nav a.on { background: var(--panel2); }
   .nav a.wide { display: flex; } .nav a.narrow { display: none; }
   .nav .brand { display: block; font-weight: 700; padding: 4px 12px 14px; color: var(--text); }
@@ -130,6 +134,13 @@ th { background: var(--panel2); }
 .avatar { text-align: center; padding: 10px; border-radius: 12px; border: 2px solid transparent; flex: 1; max-width: 200px; background: var(--panel2); }
 .avatar.on { border-color: var(--accent); }
 .avatar .e { font-size: 2.4rem; } .avatar .n { font-size: .8rem; color: var(--muted); }
+/* On phones three side-by-side cards squeeze "the woman in the straw hat" to one word per line: stack them as rows. */
+@media (max-width: 560px) {
+  .avatars { flex-direction: column; gap: 8px; }
+  .avatar { max-width: none; display: flex; align-items: center; gap: 12px; text-align: left; padding: 8px 12px; }
+  .avatar .e { font-size: 1.9rem; flex: none; }
+  .avatar .n { font-size: .9rem; }
+}
 
 .meter { height: 10px; background: var(--panel2); border-radius: 99px; overflow: hidden; }
 .meter > i { display: block; height: 100%; background: var(--bad); width: 0; transition: width .08s; }

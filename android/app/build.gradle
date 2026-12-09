@@ -65,8 +65,8 @@ android {
         }
         play {
             dimension 'dist'
-            versionCode 8
-            versionName "1.3.3"
+            versionCode 9
+            versionName "1.3.4"
             minSdkVersion 24 // Play automatic protection needs API 24+
             targetSdkVersion 36
             manifestPlaceholders = [admobAppId: admobAppId]
