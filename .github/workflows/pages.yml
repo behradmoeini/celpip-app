@@ -1,6 +1,7 @@
 name: Deploy web app to GitHub Pages
 
-# Builds the web app and pushes the result to the gh-pages branch, which GitHub Pages serves.
+# Builds the web app and deploys it to GitHub Pages. The repository's Pages source is "GitHub Actions", so the
+# deploy job below is what puts the build online; the same build is also kept on the gh-pages branch as a record.
 on:
   push:
     branches: [claude/selfie-prep-program-9lavnl]
@@ -9,13 +10,15 @@ on:
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -29,16 +32,30 @@ jobs:
         env:
           # Address of the activity server in server-events/ (repository variable SYNC_URL). Empty: the site sends nothing.
           VITE_SYNC_URL: ${{ vars.SYNC_URL }}
-      - name: Publish dist to gh-pages
+      - name: Add the APK to the site
+        run: |
+          cp release/CELPIP-Coach.apk dist/
+          touch dist/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+      - name: Keep the build on gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          cp release/CELPIP-Coach.apk dist/
           cd dist
-          touch .nojekyll
           git init -q -b gh-pages
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "Publish ${GITHUB_SHA::7}"
           git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

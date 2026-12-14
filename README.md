@@ -58,7 +58,7 @@ npm run preview    # serve dist/
 
 `dist/` is a static site and can be hosted anywhere. Microphone access needs HTTPS or localhost.
 
-The workflow in `.github/workflows/pages.yml` builds and deploys it to GitHub Pages on every push. It pushes the build to the `gh-pages` branch. Live at https://behradmoeini.github.io/celpip-app/
+The workflow in `.github/workflows/pages.yml` builds and deploys it to GitHub Pages on every push (the Pages source is "GitHub Actions"; the build is also kept on the `gh-pages` branch). Live at https://behradmoeini.github.io/celpip-app/
 
 ## Build the Android app
 
