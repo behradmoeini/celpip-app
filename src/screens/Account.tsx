@@ -68,7 +68,7 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
   const action = mode === 'in' ? 'Sign in' : mode === 'up' ? 'Create account' : 'Set new password';
 
   return (
-    <>
+    <div className="signin-wrap">
       {acc.notice && <div className="card tight"><span className="small">{acc.notice}</span></div>}
       <div className="card signin">
         <p className="lead">Keep your practice and use it on any device.</p>
@@ -102,17 +102,17 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
         )}
       </div>
       {first && (
-        <p className="small" style={{ margin: '14px 2px 0' }}>
+        <p className="small after">
           <button type="button" className="link" onClick={onSkip}>Continue without an account</button>
-          <span className="muted"> (your practice stays on this device only)</span>
+          <br /><span className="muted">Your practice then stays on this device only.</span>
         </p>
       )}
       {!first && (
-        <p className="muted small" style={{ margin: '14px 2px 0' }}>
+        <p className="muted small after">
           Without an account everything still works, but stays on this device. Your AI keys and voice recordings are never uploaded.
         </p>
       )}
-    </>
+    </div>
   );
 }
 

@@ -262,9 +262,11 @@ html.ad .shell { padding-bottom: var(--ad-h, 0px); }
 .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; letter-spacing: .06em; background: #f5f5f5; color: var(--ink);
   border: 1px dashed #999; padding: 12px 14px; user-select: all; overflow-wrap: anywhere; }
 a.pill { text-decoration: none; }
-.signin { max-width: 440px; }
-.signin .lead { margin: 0 0 14px; }
-.gsign { min-height: 44px; margin-bottom: 12px; }
+.signin-wrap { max-width: 440px; margin: 6vh auto 0; }
+.signin-wrap .after { margin: 16px 2px 0; text-align: center; line-height: 1.7; }
+.signin .lead { margin: 0 0 16px; text-align: center; }
+.gsign { min-height: 44px; margin-bottom: 12px; display: flex; justify-content: center; }
+.signin > .link { display: block; margin: 0 auto; }
 .signin .byemail { margin-top: 14px; padding-top: 12px; border-top: 1px dotted #aaa; }
 .signin h3 { margin: 0 0 4px; font-size: 1rem; }
 .signin .switch { margin: 12px 0 0; color: var(--muted); }
