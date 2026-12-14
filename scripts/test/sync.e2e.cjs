@@ -30,7 +30,7 @@ const serverDoc = (mail) => { const f = fs.readdirSync(STORE).map((x) => JSON.pa
   // --- device A: local use first, without an account ---
   await A.go('/');
   // First run: only the sign-in page (declined here), then the AI key page (declined; the warning comes first), then the scores.
-  assert.ok(await A.getByText('Sign in or create an account').first().isVisible());
+  assert.ok(await A.getByRole('heading', { name: 'Sign in' }).first().isVisible());
   assert.equal(await A.getByRole('link', { name: 'Listening' }).count(), 0, 'no menu before the sign-in page is answered');
   await A.getByRole('button', { name: 'Continue without an account' }).click();
   await A.getByRole('button', { name: 'I do not want to set this up now' }).click();
@@ -51,7 +51,7 @@ const serverDoc = (mail) => { const f = fs.readdirSync(STORE).map((x) => JSON.pa
   await A.go('/'); assert.match(await A.locator('a.pill').innerText(), /Sign in/);
   await A.locator('a.pill').click(); await A.waitForTimeout(300);
   await A.screenshot({ path: `${process.env.SHOTS || require('os').tmpdir()}/account-signed-out.png` });
-  await A.getByRole('tab', { name: 'Create account' }).click();
+  await A.getByRole('button', { name: 'Create an account' }).click();
   await A.locator('#acc-email').fill(email); await A.locator('#acc-pw').fill('short');
   await A.getByRole('button', { name: 'Create account' }).last().click(); await A.waitForTimeout(400);
   assert.equal(fs.existsSync(STORE) ? fs.readdirSync(STORE).length : 0, 0, 'short password must not create an account');

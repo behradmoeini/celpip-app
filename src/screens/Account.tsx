@@ -4,7 +4,7 @@ import {
   serviceConfig, googleButton, dataOwner,
 } from '../lib/account';
 import { isNative } from '../lib/tts';
-import { Head, Busy, Instruction, navigate } from '../ui/common';
+import { Head, Busy, navigate } from '../ui/common';
 import { hasGemini } from '../lib/ai';
 import { wasAsked } from '../lib/firstRun';
 
@@ -34,6 +34,8 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [google, setGoogle] = useState<string | null>(null);
+  // With Google available, the email form stays folded away until asked for.
+  const [useEmail, setUseEmail] = useState(isNative);
   const gref = useRef<HTMLDivElement>(null);
   const owner = dataOwner();
 
@@ -41,8 +43,12 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
     setBusy(true); setErr('');
     try { await job(); } catch (e) { setErr((e as Error).message || 'Something went wrong.'); } finally { setBusy(false); }
   };
+  const go = (m: Mode) => { setMode(m); setErr(''); setPassword(''); };
 
-  useEffect(() => { if (!isNative) serviceConfig().then((c) => setGoogle(c.googleClientId)); }, []);
+  useEffect(() => {
+    if (isNative) return;
+    serviceConfig().then((c) => { setGoogle(c.googleClientId); if (!c.googleClientId) setUseEmail(true); });
+  }, []);
   useEffect(() => {
     if (google && gref.current) googleButton(gref.current, google, (credential) => { void run(async () => { await signInWithGoogle(credential); onSignedIn(); }); });
   }, [google]);
@@ -58,49 +64,53 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
     });
   };
 
+  const title = mode === 'in' ? 'Sign in with email' : mode === 'up' ? 'Create an account' : 'Set a new password';
+  const action = mode === 'in' ? 'Sign in' : mode === 'up' ? 'Create account' : 'Set new password';
+
   return (
     <>
       {acc.notice && <div className="card tight"><span className="small">{acc.notice}</span></div>}
-      {first && <Instruction>Sign in, or create an account, to keep your practice and use it on any device.</Instruction>}
-      <div className="card">
-        {google && <div className="gsign"><div ref={gref} /><div className="muted small or">or with an email address</div></div>}
-        <div className="seg" role="tablist">
-          <button type="button" role="tab" aria-selected={mode === 'in'} className={mode === 'in' ? 'on' : ''} onClick={() => { setMode('in'); setErr(''); }}>Sign in</button>
-          <button type="button" role="tab" aria-selected={mode === 'up'} className={mode === 'up' ? 'on' : ''} onClick={() => { setMode('up'); setErr(''); }}>Create account</button>
-        </div>
-        <form onSubmit={submit}>
-          <label htmlFor="acc-email">Email</label>
-          <input id="acc-email" type="text" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} required />
-          {mode === 'reset' && <>
-            <label htmlFor="acc-code">Recovery code</label>
-            <input id="acc-code" type="text" autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="XXXXX-XXXXX-XXXXX-XXXXX" value={recovery} onChange={(e) => setRecovery(e.target.value)} required />
-          </>}
-          <label htmlFor="acc-pw">{mode === 'in' ? 'Password' : mode === 'up' ? 'Password (at least 8 characters)' : 'New password (at least 8 characters)'}</label>
-          <input id="acc-pw" type="password" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} minLength={mode === 'in' ? undefined : 8} value={password} onChange={(e) => setPassword(e.target.value)} required />
-          {err && <div className="err small" role="alert" style={{ marginTop: 8 }}>{err}</div>}
-          <div className="row" style={{ marginTop: 14 }}>
-            <button className="btn primary" type="submit" disabled={busy}>{mode === 'in' ? 'Sign in' : mode === 'up' ? 'Create account' : 'Set new password'}</button>
-            {mode === 'in' && <button className="btn" type="button" onClick={() => { setMode('reset'); setErr(''); }}>Forgot password</button>}
-            {busy && <Busy text="One moment…" />}
-          </div>
-        </form>
+      <div className="card signin">
+        <p className="lead">Keep your practice and use it on any device.</p>
+        {google && <div className="gsign" ref={gref} />}
+        {google && !useEmail && (
+          <button type="button" className="link small" onClick={() => setUseEmail(true)}>Use an email address instead</button>
+        )}
+        {useEmail && (
+          <form onSubmit={submit} className={google ? 'byemail' : ''}>
+            {google && <h3>{title}</h3>}
+            {!google && mode !== 'in' && <h3>{title}</h3>}
+            <label htmlFor="acc-email">Email</label>
+            <input id="acc-email" type="text" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} value={email} onChange={(e) => setEmail(e.target.value)} required />
+            {mode === 'reset' && <>
+              <label htmlFor="acc-code">Recovery code</label>
+              <input id="acc-code" type="text" autoComplete="off" autoCapitalize="characters" spellCheck={false} placeholder="XXXXX-XXXXX-XXXXX-XXXXX" value={recovery} onChange={(e) => setRecovery(e.target.value)} required />
+            </>}
+            <label htmlFor="acc-pw">{mode === 'in' ? 'Password' : mode === 'up' ? 'Choose a password (8 characters or more)' : 'New password (8 characters or more)'}</label>
+            <input id="acc-pw" type="password" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} minLength={mode === 'in' ? undefined : 8} value={password} onChange={(e) => setPassword(e.target.value)} required />
+            {err && <div className="err small" role="alert" style={{ marginTop: 8 }}>{err}</div>}
+            <div className="row" style={{ marginTop: 14 }}>
+              <button className="btn primary" type="submit" disabled={busy}>{action}</button>
+              {busy && <Busy text="One moment…" />}
+            </div>
+            <p className="small switch">
+              {mode === 'in' && <>New here? <button type="button" className="link" onClick={() => go('up')}>Create an account</button>
+                <span className="sep">·</span><button type="button" className="link" onClick={() => go('reset')}>Forgot password?</button></>}
+              {mode !== 'in' && <>Have an account? <button type="button" className="link" onClick={() => go('in')}>Sign in</button></>}
+            </p>
+          </form>
+        )}
       </div>
       {first && (
         <p className="small" style={{ margin: '14px 2px 0' }}>
           <button type="button" className="link" onClick={onSkip}>Continue without an account</button>
-          <span className="muted"> Your practice then stays on this device only. You can sign in later.</span>
+          <span className="muted"> (your practice stays on this device only)</span>
         </p>
       )}
       {!first && (
-        <div className="card">
-          <h2>What an account does</h2>
-          <p className="muted small">
-            Without an account everything stays on this device and the whole app works. With an account your attempts, feedback, scores, vocabulary progress,
-            generated practice content and settings are also kept online, so they follow you to another phone or browser and survive a reinstall.
-            Practice already on this device is added to the account when you sign in.
-          </p>
-          <p className="muted small">Your AI keys and your voice recordings are never uploaded. Use any email address, a Gmail address included; it is not verified and no email is sent.</p>
-        </div>
+        <p className="muted small" style={{ margin: '14px 2px 0' }}>
+          Without an account everything still works, but stays on this device. Your AI keys and voice recordings are never uploaded.
+        </p>
       )}
     </>
   );
@@ -191,7 +201,7 @@ export function Account({ first, onSkip }: { first?: boolean; onSkip?: () => voi
   };
   return (
     <>
-      <Head title={first ? 'Sign in or create an account' : 'Account'} />
+      <Head title={first ? 'Sign in' : 'Account'} />
       {recovery ? <RecoveryCode code={recovery} onDone={saved} />
         : acc.session ? <SignedIn />
           : <SignedOut first={first} onSkip={onSkip} onSignedIn={() => { if (began.current) navigate('/'); }}
