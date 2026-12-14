@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./web-Bv2JD0kW.js","./index-B_2dw5TP.js","./index-Bz3YaZiO.css"])))=>i.map(i=>d[i]);
+import{i as e,t}from"./index-B_2dw5TP.js";var n=e(`FileOpener`,{web:()=>t(()=>import(`./web-Bv2JD0kW.js`).then(e=>new e.FileOpenerWeb),__vite__mapDeps([0,1,2]),import.meta.url)});export{n as FileOpener};
