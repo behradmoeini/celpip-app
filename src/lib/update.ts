@@ -1,6 +1,6 @@
 // Self-update.
 //
-// The website (GitHub Pages) publishes version.json with every build: the build id of the app files, the Android
+// The website (Vercel project celpip-coach) publishes version.json with every build: the build id of the app files, the Android
 // versionCode they were built with, and the SHA-256 of every file.
 //
 // Android app:
@@ -17,7 +17,9 @@ import { PLAY } from './build';
 
 // The Google Play build (PLAY) never updates itself: every entry point below returns at once.
 
-export const SITE = 'https://behradmoeini.github.io/celpip-app/';
+// Until 14 December 2026 the site was on GitHub Pages (behradmoeini.github.io/celpip-app). Apps installed before then
+// still look there, so that address has to keep serving a build with this constant until they have updated.
+export const SITE = 'https://celpipcoach.vercel.app/';
 const AUTO_EVERY = 20 * 60 * 1000;
 
 interface FileEntry { file_name: string; file_hash: string }

@@ -346,6 +346,6 @@ export async function wipeAll() {
   for (const k of await keys()) await del(k);
   track('data_erased');
   await flush(true);
-  ['cc.settings', 'cc.profile', 'cc.srs', 'cc.days', 'cc.exam', 'cc.meta', 'cc.account', 'cc.owner', 'cc.dirty', 'cc.keyAsked'].forEach((k) => localStorage.removeItem(k));
+  ['cc.settings', 'cc.profile', 'cc.srs', 'cc.days', 'cc.exam', 'cc.meta', 'cc.account', 'cc.owner', 'cc.dirty', 'cc.keyAsked', 'cc.accountAsked'].forEach((k) => localStorage.removeItem(k));
   location.reload();
 }

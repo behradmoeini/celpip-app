@@ -1,7 +1,9 @@
-name: Deploy web app to GitHub Pages
+name: Old address (GitHub Pages)
 
-# Builds the web app and deploys it to GitHub Pages. The repository's Pages source is "GitHub Actions", so the
-# deploy job below is what puts the build online; the same build is also kept on the gh-pages branch as a record.
+# The site lives on Vercel now (https://celpipcoach.vercel.app, project celpip-coach, deployed by Vercel on every push).
+# This workflow only keeps the old GitHub Pages address serving the same build, so that Android apps installed before
+# the move can update once and learn the new address, and browsers there see the "moved" notice. Delete this file
+# and turn Pages off when the old address is no longer needed.
 on:
   push:
     branches: [claude/selfie-prep-program-9lavnl]
@@ -9,7 +11,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  contents: read
   pages: write
   id-token: write
 
@@ -39,17 +41,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - name: Keep the build on gh-pages
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          cd dist
-          git init -q -b gh-pages
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Publish ${GITHUB_SHA::7}"
-          git push -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
   deploy:
     needs: build
     runs-on: ubuntu-latest

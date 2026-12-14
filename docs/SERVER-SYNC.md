@@ -105,7 +105,7 @@ Each step can ship on its own. Website first.
 5. **Android app.** The same code already runs there; it needs native Google sign-in, the Play data-safety update and a new build for the closed testing track.
 6. **Recordings**, if decided.
 
-Steps 1 to 3 need two things only the owner can do: create a Cloudflare account (free, no card) and sign in to it once with `npx wrangler login`; create an OAuth client id in Google Cloud Console (free, no billing account) with `https://behradmoeini.github.io` as the allowed origin.
+Steps 1 to 3 need two things only the owner can do: create a Cloudflare account (free, no card) and sign in to it once with `npx wrangler login`; create an OAuth client id in Google Cloud Console (free, no billing account) with `https://celpipcoach.vercel.app` (the site's address since 14 December 2026) as the allowed origin.
 
 ## Decisions for the owner
 

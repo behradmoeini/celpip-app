@@ -8,6 +8,7 @@ import { Link, Head, Instruction, Points, NextButton, navigate } from '../ui/com
 import { isNative } from '../lib/tts';
 import { syncOn } from '../lib/sync';
 import { useAccount } from '../lib/account';
+import { wasAsked, markAsked } from '../lib/firstRun';
 import { Cloud, CloudOff, CloudAlert, RefreshCw, CircleUser } from 'lucide-react';
 
 const KEY_PAGE = 'https://aistudio.google.com/api-keys';
@@ -26,11 +27,9 @@ const WITHOUT_KEY = [
 ];
 
 /** First-run step: help the person create a Gemini API key and save it. Declining shows what will be missing first. */
-/** Set once the key page has been answered (saved or declined), so that it is not shown twice at the start. */
-const keyAsked = () => { try { return localStorage.getItem('cc.keyAsked') === '1'; } catch { return false; } };
-
-export function KeySetup({ onDone: after, step }: { onDone: () => void; step?: string }) {
-  const onDone = () => { try { localStorage.setItem('cc.keyAsked', '1'); } catch { /* private mode */ } after(); };
+export function KeySetup({ onDone: after }: { onDone: () => void }) {
+  // Answered once (saved or declined), the key page is not shown again by itself.
+  const onDone = () => { markAsked('key'); after(); };
   const { settings } = useStore();
   const acc = useAccount();
   const [key, setKey] = useState(settings.geminiKey);
@@ -50,7 +49,7 @@ export function KeySetup({ onDone: after, step }: { onDone: () => void; step?: s
       setErr(`The key did not work: ${(e as Error).message}`);
     } finally { setBusy(false); }
   };
-  const title = `Set-up${step ? ` (${step})` : ''}: AI feedback`;
+  const title = 'Set-up: AI feedback';
   if (ok) {
     return (
       <>
@@ -99,13 +98,13 @@ export function KeySetup({ onDone: after, step }: { onDone: () => void; step?: s
       </div>
       <div className="row between">
         <button className="link" onClick={() => setWarn(true)}>I do not want to set this up now</button>
-        {step && !acc.session && <Link to="/account">Already have an account? Sign in</Link>}
+        {!acc.session && <Link to="/account">Sign in or create an account</Link>}
       </div>
     </>
   );
 }
 
-function Scores({ onDone, step }: { onDone: () => void; step?: string }) {
+function Scores({ onDone }: { onDone: () => void }) {
   const [s, setS] = useState({ L: '', R: '', W: '', S: '' });
   const [next, setNext] = useState('');
   const done = (skip: boolean) => {
@@ -116,7 +115,7 @@ function Scores({ onDone, step }: { onDone: () => void; step?: string }) {
   };
   return (
     <>
-      <Head title={`Set-up${step ? ` (${step})` : ''}: your last result`} right={<NextButton onClick={() => done(false)} label="Save" />} />
+      <Head title="Set-up: your last result" right={<NextButton onClick={() => done(false)} label="Save" />} />
       <Instruction>Enter the scores from your last CELPIP test, if you have them. They decide what the app puts first.</Instruction>
       <div className="well">
         <div className="grid g4">
@@ -140,14 +139,6 @@ function Scores({ onDone, step }: { onDone: () => void; step?: string }) {
   );
 }
 
-/** What a new person sees first: the key, then their last scores. */
-function Welcome() {
-  const [step, setStep] = useState<'key' | 'scores'>(hasGemini() || keyAsked() ? 'scores' : 'key');
-  return step === 'key'
-    ? <KeySetup step="1 of 2" onDone={() => { setStep('scores'); window.scrollTo(0, 0); }} />
-    : <Scores step="2 of 2" onDone={() => window.scrollTo(0, 0)} />;
-}
-
 /** The key step on its own, for someone who skipped it at the start (#/setup). */
 export function Setup() {
   return <KeySetup onDone={() => navigate('/')} />;
@@ -156,6 +147,8 @@ export function Setup() {
 export function Home() {
   const { profile, attempts, days, srs, settings } = useStore();
   const acc = useAccount();
+  // After the sign-in page (App): the Gemini key if none is set and it was not asked yet, then the last scores.
+  const [keyDone, setKeyDone] = useState(() => hasGemini() || wasAsked('key'));
   const st = streak(days);
   const week = minutesLastDays(days, 7);
   const today = Math.round((days[dayKey()] || 0) / 60);
@@ -166,7 +159,8 @@ export function Home() {
   const r = readiness(attempts, profile);
   const unrated = unratedSpeaking(attempts).length;
   const daysLeft = profile.nextTest ? Math.ceil((new Date(profile.nextTest).getTime() - Date.now()) / 86400000) : null;
-  if (!profile.onboarded) return <Welcome />;
+  if (!keyDone) return <KeySetup onDone={() => { setKeyDone(true); window.scrollTo(0, 0); }} />;
+  if (!profile.onboarded) return <Scores onDone={() => window.scrollTo(0, 0)} />;
   const sections: [string, string, string, 'L' | 'R' | 'W' | 'S', string][] = [
     ['/listening', 'Listening', '6 parts · 38 questions · about 47 minutes', 'L', '%'],
     ['/reading', 'Reading', '4 parts · 38 questions · 43 minutes', 'R', '%'],

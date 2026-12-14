@@ -29,7 +29,10 @@ const serverDoc = (mail) => { const f = fs.readdirSync(STORE).map((x) => JSON.pa
 
   // --- device A: local use first, without an account ---
   await A.go('/');
-  // First run: the AI key page (declined here; the warning must be shown first), then the scores page.
+  // First run: only the sign-in page (declined here), then the AI key page (declined; the warning comes first), then the scores.
+  assert.ok(await A.getByText('Sign in or create an account').first().isVisible());
+  assert.equal(await A.getByRole('link', { name: 'Listening' }).count(), 0, 'no menu before the sign-in page is answered');
+  await A.getByRole('button', { name: 'Continue without an account' }).click();
   await A.getByRole('button', { name: 'I do not want to set this up now' }).click();
   assert.ok(await A.getByText('this is what you will miss').isVisible());
   await A.getByRole('button', { name: 'Continue without AI feedback' }).click();
@@ -70,13 +73,17 @@ const serverDoc = (mail) => { const f = fs.readdirSync(STORE).map((x) => JSON.pa
   ok('sign-up: recovery code shown, local practice uploaded, keys and password not on the server');
 
   // --- device B: wrong password, then sign in and receive everything ---
-  await B.go('/'); assert.ok(await B.getByText('Turn on AI feedback').isVisible());
-  await B.go('/account');
+  await B.go('/'); await B.locator('#acc-email').waitFor(); assert.equal(await B.getByText('Turn on AI feedback').count(), 0);
   await B.locator('#acc-email').fill(email); await B.locator('#acc-pw').fill('wrong password');
   await B.getByRole('button', { name: 'Sign in' }).last().click();
   await B.getByRole('alert').waitFor(); assert.match(await B.getByRole('alert').innerText(), /Wrong email or password/);
   await B.locator('#acc-pw').fill(pw);
   await B.getByRole('button', { name: 'Sign in' }).last().click();
+  // Signed in from the first page: on into the app, where the key page comes next because this device has no key.
+  await B.getByText('Turn on AI feedback').waitFor({ timeout: 15000 });
+  await B.getByRole('button', { name: 'I do not want to set this up now' }).click();
+  await B.getByRole('button', { name: 'Continue without AI feedback' }).click();
+  await B.go('/account');
   await B.waitForFunction(() => /^Synced/.test(document.querySelector('[data-testid=acc-status]')?.textContent || ''), null, { timeout: 15000 });
   assert.equal(await B.attempts(), 3);
   assert.equal(await B.locator('input[type=password]').first().inputValue(), '', 'the API key of device A must not appear on device B');
@@ -131,8 +138,6 @@ const serverDoc = (mail) => { const f = fs.readdirSync(STORE).map((x) => JSON.pa
   assert.match(B.dialogs.at(-1), /holds the practice data of/); assert.equal(fs.readdirSync(STORE).length, 1, 'declining the warning creates nothing');
   B.answer = true; await B.getByRole('button', { name: 'Create account' }).last().click();
   await B.getByTestId('recovery').waitFor({ timeout: 15000 }); await B.getByRole('button', { name: 'I saved it' }).click();
-  // A new account on a device without an AI key is taken to the key set-up page.
-  await B.waitForFunction(() => location.hash === '#/setup'); await B.go('/account');
   await B.waitForFunction(() => /^Synced/.test(document.querySelector('[data-testid=acc-status]')?.textContent || ''), null, { timeout: 15000 });
   assert.equal(await B.attempts(), 0);
   assert.equal(serverDoc(email2).data.attempts.length, 0, "the first account's practice must not leak into the second account");

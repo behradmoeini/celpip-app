@@ -4,8 +4,9 @@ import {
   serviceConfig, googleButton, dataOwner,
 } from '../lib/account';
 import { isNative } from '../lib/tts';
-import { Head, Busy, navigate } from '../ui/common';
+import { Head, Busy, Instruction, navigate } from '../ui/common';
 import { hasGemini } from '../lib/ai';
+import { wasAsked } from '../lib/firstRun';
 
 type Mode = 'in' | 'up' | 'reset';
 
@@ -24,7 +25,7 @@ function RecoveryCode({ code, onDone }: { code: string; onDone: () => void }) {
   );
 }
 
-function SignedOut({ onRecovery }: { onRecovery: (code: string, fresh?: boolean) => void }) {
+function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (code: string, fresh?: boolean) => void; onSignedIn: () => void; first?: boolean; onSkip?: () => void }) {
   const acc = useAccount();
   const [mode, setMode] = useState<Mode>('in');
   const [email, setEmail] = useState(dataOwner() || '');
@@ -43,7 +44,7 @@ function SignedOut({ onRecovery }: { onRecovery: (code: string, fresh?: boolean)
 
   useEffect(() => { if (!isNative) serviceConfig().then((c) => setGoogle(c.googleClientId)); }, []);
   useEffect(() => {
-    if (google && gref.current) googleButton(gref.current, google, (credential) => { void run(() => signInWithGoogle(credential)); });
+    if (google && gref.current) googleButton(gref.current, google, (credential) => { void run(async () => { await signInWithGoogle(credential); onSignedIn(); }); });
   }, [google]);
 
   const submit = (e: FormEvent) => {
@@ -51,7 +52,7 @@ function SignedOut({ onRecovery }: { onRecovery: (code: string, fresh?: boolean)
     const addr = email.trim().toLowerCase();
     if (owner && owner !== addr && !confirm(`This device holds the practice data of ${owner}. Signing in as ${addr} removes it from this device (it stays in that account if it was synced). Continue?`)) return;
     void run(async () => {
-      if (mode === 'in') await signIn(addr, password);
+      if (mode === 'in') { await signIn(addr, password); onSignedIn(); }
       else if (mode === 'up') onRecovery(await signUp(addr, password), true);
       else onRecovery(await resetPassword(addr, recovery, password));
     });
@@ -60,6 +61,7 @@ function SignedOut({ onRecovery }: { onRecovery: (code: string, fresh?: boolean)
   return (
     <>
       {acc.notice && <div className="card tight"><span className="small">{acc.notice}</span></div>}
+      {first && <Instruction>Sign in, or create an account, to keep your practice and use it on any device.</Instruction>}
       <div className="card">
         <div className="seg" role="tablist">
           <button type="button" role="tab" aria-selected={mode === 'in'} className={mode === 'in' ? 'on' : ''} onClick={() => { setMode('in'); setErr(''); }}>Sign in</button>
@@ -83,15 +85,23 @@ function SignedOut({ onRecovery }: { onRecovery: (code: string, fresh?: boolean)
         </form>
         {google && <div style={{ marginTop: 16 }}><div className="muted small" style={{ marginBottom: 8 }}>or</div><div ref={gref} /></div>}
       </div>
-      <div className="card">
-        <h2>What an account does</h2>
-        <p className="muted small">
-          Without an account everything stays on this device and the whole app works. With an account your attempts, feedback, scores, vocabulary progress,
-          generated practice content and settings are also kept online, so they follow you to another phone or browser and survive a reinstall.
-          Practice already on this device is added to the account when you sign in.
+      {first && (
+        <p className="small" style={{ margin: '14px 2px 0' }}>
+          <button type="button" className="link" onClick={onSkip}>Continue without an account</button>
+          <span className="muted"> Your practice then stays on this device only. You can sign in later.</span>
         </p>
-        <p className="muted small">Your AI keys and your voice recordings are never uploaded. Use any email address, a Gmail address included; it is not verified and no email is sent.</p>
-      </div>
+      )}
+      {!first && (
+        <div className="card">
+          <h2>What an account does</h2>
+          <p className="muted small">
+            Without an account everything stays on this device and the whole app works. With an account your attempts, feedback, scores, vocabulary progress,
+            generated practice content and settings are also kept online, so they follow you to another phone or browser and survive a reinstall.
+            Practice already on this device is added to the account when you sign in.
+          </p>
+          <p className="muted small">Your AI keys and your voice recordings are never uploaded. Use any email address, a Gmail address included; it is not verified and no email is sent.</p>
+        </div>
+      )}
     </>
   );
 }
@@ -165,17 +175,27 @@ function SignedIn() {
   );
 }
 
-export function Account() {
+/** `first`: shown by itself as the first page of the app, before anything else (see App). */
+export function Account({ first, onSkip }: { first?: boolean; onSkip?: () => void }) {
   const acc = useAccount();
+  // Opened as the first page: once signed in, go on into the app instead of staying on this page.
+  const began = useRef(false);
+  if (first) began.current = true;
   const [recovery, setRecovery] = useState('');
   const [fresh, setFresh] = useState(false);
-  // A new account goes on to the AI key set-up once the recovery code is saved, unless this device already has a key.
-  const saved = () => { setRecovery(''); if (fresh && !hasGemini()) navigate('/setup'); setFresh(false); };
+  // A new account goes on to the AI key set-up once the recovery code is saved, unless this device has a key or was asked already.
+  const saved = () => {
+    setRecovery('');
+    if (fresh && !hasGemini() && !wasAsked('key')) navigate('/setup'); else if (began.current) navigate('/');
+    setFresh(false);
+  };
   return (
     <>
-      <Head title="Account" back="/more" backNarrow />
+      <Head title={first ? 'Sign in or create an account' : 'Account'} />
       {recovery ? <RecoveryCode code={recovery} onDone={saved} />
-        : acc.session ? <SignedIn /> : <SignedOut onRecovery={(code, isNew) => { setFresh(!!isNew); setRecovery(code); }} />}
+        : acc.session ? <SignedIn />
+          : <SignedOut first={first} onSkip={onSkip} onSignedIn={() => { if (began.current) navigate('/'); }}
+            onRecovery={(code, isNew) => { setFresh(!!isNew); setRecovery(code); }} />}
     </>
   );
 }

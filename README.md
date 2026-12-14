@@ -29,9 +29,10 @@ and the answers on pale blue, a grey box for Playing, Preparation Time and Recor
 Only the layout is followed. No official text, question, recording, picture or logo is used anywhere, and instructions are in
 the app's own words. The font is Fira Sans (SIL Open Font License), bundled with the app.
 
-A new person first gets two set-up pages: creating a Gemini API key (with a link to Google AI Studio; declining shows what
-will be missing before continuing), then the scores from their last test. `#/setup` shows the key page again later, and a
-new account is taken there once its recovery code is saved, if the device has no key.
+The app asks for things in this order (`src/lib/firstRun.ts`): first only to sign in or create an account (the menu is
+hidden until that is answered; "Continue without an account" keeps everything on the device), then, only if no Gemini API
+key is set, the key page (with a link to Google AI Studio; declining shows what will be missing before continuing), then
+the scores from the last test. Each question is asked once. `#/setup` shows the key page again later.
 
 ## AI keys
 
@@ -58,7 +59,9 @@ npm run preview    # serve dist/
 
 `dist/` is a static site and can be hosted anywhere. Microphone access needs HTTPS or localhost.
 
-The workflow in `.github/workflows/pages.yml` builds and deploys it to GitHub Pages on every push (the Pages source is "GitHub Actions"; the build is also kept on the `gh-pages` branch). Live at https://behradmoeini.github.io/celpip-app/
+Live at https://celpipcoach.vercel.app. It is the Vercel project `celpip-coach`, connected to this repository: Vercel builds every push to `claude/selfie-prep-program-9lavnl` with the settings in `vercel.json` (Hobby plan, no cost; `celpip-coach.vercel.app` itself belongs to someone else's project).
+
+Until 14 December 2026 the site was on GitHub Pages (https://behradmoeini.github.io/celpip-app/). `.github/workflows/pages.yml` still deploys the same build there, only so that Android apps installed before the move update once and learn the new address (`SITE` in `src/lib/update.ts`); a browser at the old address sees a "moved" notice. Practice saved in a browser belongs to the address it was saved at, so it does not move by itself: signing in at both addresses carries it over.
 
 ## Build the Android app
 
@@ -111,7 +114,7 @@ The app works fully without an account; all data is then on the device. Signing 
 - Service: `server/`, deployed as the Vercel project `celpip-coach-api` (https://celpip-coach-api.vercel.app). One endpoint, `POST /api/rpc` with `{ op, ... }`; one private JSON document per user in a private Vercel Blob store (`celpip-coach-users`).
 - Sign-in is email and password. Passwords are hashed with scrypt; sessions are signed tokens kept in the app; a password change ends other sessions. The service sends no email and does not verify addresses, so a forgotten password is reset with the recovery code shown at sign-up.
 - Sync (`src/lib/account.ts`, `src/lib/merge.ts`): the device copy is merged with the account copy when the app opens, when it returns to the foreground and shortly after a change. Attempts are merged by id (newest version wins, deletions are remembered), vocabulary cards by last review, practice time per day by the larger value, settings and profile by last change. Writes to the server are conditional on the version read, so two devices cannot overwrite each other.
-- Google sign-in: the button appears in the web app once the Vercel project has a `GOOGLE_CLIENT_ID` environment variable. Create an OAuth client ID of type "Web application" in the Google Cloud console with `https://behradmoeini.github.io` as an authorized JavaScript origin, add the variable, redeploy. It does not work inside the Android app (Google blocks sign-in in embedded web views).
+- Google sign-in: the button appears in the web app once the Vercel project has a `GOOGLE_CLIENT_ID` environment variable. Create an OAuth client ID of type "Web application" in the Google Cloud console with `https://celpipcoach.vercel.app` as an authorized JavaScript origin, add the variable, redeploy. It does not work inside the Android app (Google blocks sign-in in embedded web views).
 - Deploying the service: `cd server && vercel deploy --prod`, or deploy the repository's `server/` directory to the project from the Vercel dashboard. The project is not connected to Git, so a push does not redeploy it.
 
 ```
