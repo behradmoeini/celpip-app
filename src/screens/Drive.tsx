@@ -7,6 +7,7 @@ import { vocabQueue } from '../lib/coach';
 import { SPEAKING_TASKS, LISTENING_PARTS } from '../lib/exam';
 import { Head, useFocusMode } from '../ui/common';
 import { playSection, playQuestion } from './Listening';
+import { Play } from 'lucide-react';
 
 type Program = 'mix' | 'listening' | 'speaking' | 'vocab' | 'shadow';
 const PROGRAMS: [Program, string, string][] = [
@@ -159,7 +160,7 @@ export function Drive() {
             ))}
           </div>
           {!hasTts() && <div className="err">This browser has no speech voice, so prompts and answers cannot be read aloud here. Bundled listening audio still plays.</div>}
-          <button className="btn primary big" onClick={start}>▶ Start</button>
+          <button className="btn primary big" onClick={start}><Play aria-hidden /> Start</button>
           <p className="muted small">
             Speaking responses recorded here are marked low-confidence: car and Bluetooth microphones distort delivery measurements. Rate them later from Coach.
             The screen is kept awake while this runs. Keep your eyes on the road; do not operate the phone while driving.

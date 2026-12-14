@@ -4,7 +4,8 @@ import { useStore, saveSettings, saveProfile, exportData, importData, wipeAll, D
 import { testGemini, testClaude } from '../lib/ai';
 import { allListening, allReading, allSpeaking, allWriting, vocab, shadow } from '../lib/content';
 import { isNative } from '../lib/tts';
-import { Head, Busy } from '../ui/common';
+import { Head, Busy, Link } from '../ui/common';
+import { useAccount } from '../lib/account';
 import { PLAY } from '../lib/build';
 import { useAds, openPrivacyOptions } from '../lib/ads-state';
 
@@ -18,6 +19,7 @@ const OFFICIAL = [
 
 export function Settings() {
   const upd = useUpdate();
+  const acc = useAccount();
   const { settings, profile, attempts, generated } = useStore();
   const [msg, setMsg] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState('');
@@ -73,8 +75,16 @@ export function Settings() {
       <Head title="Settings" back="/more" backNarrow />
 
       <div className="card">
+        <h2>Account</h2>
+        <div className="row between">
+          <span className="small">{acc.session ? `Signed in as ${acc.session.email}. Your practice is synced to your account.` : 'Not signed in. Sign in to keep your practice online and use it on another device.'}</span>
+          <Link to="/account" className="btn">{acc.session ? 'Manage' : 'Sign in'}</Link>
+        </div>
+      </div>
+
+      <div className="card">
         <h2>AI keys</h2>
-        <p className="muted small">Keys are stored only on this device and sent only to the provider. The app has no server. Without keys everything except AI feedback and generation still works.</p>
+        <p className="muted small">Keys are stored only on this device and sent only to the provider. They are never part of your account or its online copy. Without keys everything except AI feedback and generation still works.</p>
         <label>Gemini API key: speech feedback from the audio, transcripts, generation, illustrations</label>
         <div className="row">
           <input className="grow" style={{ width: 'auto' }} type="password" value={settings.geminiKey} placeholder="from aistudio.google.com" onChange={(e) => saveSettings({ geminiKey: e.target.value.trim() })} autoComplete="off" />
@@ -171,10 +181,10 @@ export function Settings() {
           <button className="btn" onClick={() => file.current?.click()}>Import file</button>
           <button className="btn" onClick={doPaste}>Import pasted text</button>
           <input ref={file} type="file" accept="application/json" hidden onChange={(e) => doImport(e.target.files?.[0])} />
-          <button className="btn danger" onClick={() => { if (confirm('Delete all attempts, recordings, generated content, settings and keys on this device?')) wipeAll(); }}>Erase everything</button>
+          <button className="btn danger" onClick={() => { if (confirm(acc.session ? 'Delete all attempts, recordings, generated content, settings and keys on this device and sign out? The online copy in your account stays; delete the account on the Account page to remove that too.' : 'Delete all attempts, recordings, generated content, settings and keys on this device?')) wipeAll(); }}>Erase everything</button>
         </div>
         {msg.data && <div className="small" style={{ marginTop: 6 }}>{msg.data}</div>}
-        <p className="muted small" style={{ marginTop: 8 }}>Exports contain attempts, feedback, generated content and progress. Recordings stay on the device. {isNative ? 'Android app.' : 'Web app.'} Version 1.3.</p>
+        <p className="muted small" style={{ marginTop: 8 }}>Exports contain attempts, feedback, generated content and progress. Recordings stay on the device. {isNative ? 'Android app.' : 'Web app.'} Version 1.4.</p>
       </div>
     </>
   );

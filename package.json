@@ -11,7 +11,10 @@
     "audio": "node scripts/build-audio.mjs",
     "android": "npm run build && npx cap sync android && cd android && ./gradlew assembleSideloadDebug",
     "build:play": "tsc --noEmit && vite build --mode play",
-    "android:play": "npm run build:play && npx cap sync android && cd android && ./gradlew bundlePlayRelease && cd .. && mkdir -p release/play && cp android/app/build/outputs/bundle/playRelease/app-play-release.aab release/play/CELPIP-Coach-play.aab"
+    "android:play": "npm run build:play && npx cap sync android && cd android && ./gradlew bundlePlayRelease && cd .. && mkdir -p release/play && cp android/app/build/outputs/bundle/playRelease/app-play-release.aab release/play/CELPIP-Coach-play.aab",
+    "test:merge": "rolldown src/lib/merge.ts --format esm --platform node --file node_modules/.cache/merge.test.bundle.mjs && node scripts/test/merge.test.mjs \"$PWD/node_modules/.cache/merge.test.bundle.mjs\"",
+    "test:sync": "bash scripts/test/sync-e2e.sh",
+    "test:api": "cd server && npm install --no-audit --no-fund && node test/api.test.mjs"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
@@ -28,6 +31,7 @@
     "@capgo/capacitor-updater": "^7.53.0",
     "@google/genai": "^3.7.0",
     "idb-keyval": "^6.3.0",
+    "lucide-react": "^1.91.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

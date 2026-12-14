@@ -1,6 +1,6 @@
 // Local persistence. Settings, profile, activity and spaced-repetition state live in localStorage;
-// attempts, recordings, generated content and cached audio live in IndexedDB. Nothing leaves the device
-// except the AI calls the user triggers with their own key.
+// attempts, recordings, generated content and cached audio live in IndexedDB. The device copy is the working copy.
+// When the user signs in (see account.ts), everything except API keys and recordings is also kept in their account.
 import { get, set, del, keys } from 'idb-keyval';
 import { useSyncExternalStore } from 'react';
 import type { ListeningPart, ReadingPart, SpeakingPrompt, WritingPrompt } from '../content/types';
@@ -46,6 +46,7 @@ export interface AnswerLog { q: string; picked: number; correct: boolean; qtype:
 
 export interface Attempt {
   id: string;
+  u?: number;          // last change, for merging copies from two devices
   kind: Kind;
   ref: string;          // content id
   ts: number;
@@ -75,7 +76,10 @@ export interface Generated {
   writing: WritingPrompt[];
 }
 
-export interface SrsCard { due: number; interval: number; ease: number; reps: number; lapses: number }
+export interface SrsCard { due: number; interval: number; ease: number; reps: number; lapses: number; t?: number }
+
+/** When settings and profile last changed, and what was deleted, so that two devices can be merged. */
+export interface Meta { settingsAt: number; profileAt: number; del: Record<string, number> }
 
 interface State {
   settings: Settings;
@@ -84,6 +88,7 @@ interface State {
   generated: Generated;
   srs: Record<string, SrsCard>;
   days: Record<string, number>; // YYYY-MM-DD -> seconds practised
+  meta: Meta;
   ready: boolean;
 }
 
@@ -97,18 +102,21 @@ const ls = {
   write(k: string, v: unknown) { try { localStorage.setItem(k, JSON.stringify(v)); } catch { /* quota */ } },
 };
 
-const emptyGen = (): Generated => ({ listening: [], reading: [], speaking: [], writing: [] });
+export const emptyGen = (): Generated => ({ listening: [], reading: [], speaking: [], writing: [] });
+const emptyMeta = (): Meta => ({ settingsAt: 0, profileAt: 0, del: {} });
+const emptyProfile = (): Profile => ({ onboarded: false, target: 12 });
 
 let state: State = {
   settings: (() => {
     const s = ls.read<Settings>('cc.settings', DEFAULT_SETTINGS);
     return { ...s, models: { ...DEFAULT_SETTINGS.models, ...(s.models || {}) } };
   })(),
-  profile: ls.read<Profile>('cc.profile', { onboarded: false, target: 12 }),
+  profile: ls.read<Profile>('cc.profile', emptyProfile()),
   attempts: [],
   generated: emptyGen(),
   srs: ls.readRaw<Record<string, SrsCard>>('cc.srs', {}),
   days: ls.readRaw<Record<string, number>>('cc.days', {}),
+  meta: (() => { const m = ls.read<Meta>('cc.meta', emptyMeta()); return { ...m, del: m.del || {} }; })(),
   ready: false,
 };
 
@@ -122,6 +130,19 @@ const subscribe = (l: () => void) => { listeners.add(l); return () => { listener
 export function useStore(): State { return useSyncExternalStore(subscribe, () => state); }
 export const getState = () => state;
 
+// ---- change tracking for the account copy ----
+// Every change the user makes on this device bumps the counter; changes that arrive from the account do not.
+let changes = 0;
+const changeListeners = new Set<() => void>();
+export const changeCount = () => changes;
+export const onLocalChange = (l: () => void) => { changeListeners.add(l); return () => { changeListeners.delete(l); }; };
+function touched() { changes++; changeListeners.forEach((l) => l()); }
+function saveMeta(patch: Partial<Meta>) {
+  const meta = { ...state.meta, ...patch };
+  ls.write('cc.meta', meta);
+  return meta;
+}
+
 export async function initStore() {
   try {
     const [attempts, generated] = await Promise.all([get<Attempt[]>('attempts'), get<Generated>('generated')]);
@@ -134,13 +155,17 @@ export async function initStore() {
 export function saveSettings(patch: Partial<Settings>) {
   const settings = { ...state.settings, ...patch };
   ls.write('cc.settings', settings);
-  commit({ settings });
+  // API keys never leave the device, so a key change alone is not a change to the account copy.
+  const shared = Object.keys(patch).some((k) => k !== 'geminiKey' && k !== 'anthropicKey');
+  commit(shared ? { settings, meta: saveMeta({ settingsAt: Date.now() }) } : { settings });
+  if (shared) touched();
 }
 
 export function saveProfile(patch: Partial<Profile>) {
   const profile = { ...state.profile, ...patch };
   ls.write('cc.profile', profile);
-  commit({ profile });
+  commit({ profile, meta: saveMeta({ profileAt: Date.now() }) });
+  touched();
 }
 
 export const dayKey = (d = new Date()) =>
@@ -152,13 +177,15 @@ export function addActivity(secs: number) {
   const days = { ...state.days, [k]: (state.days[k] || 0) + Math.round(secs) };
   ls.write('cc.days', days);
   commit({ days });
+  touched();
 }
 
 export const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
 export async function saveAttempt(a: Attempt, audio?: Blob) {
-  const attempts = [...state.attempts.filter((x) => x.id !== a.id), a];
+  const attempts = [...state.attempts.filter((x) => x.id !== a.id), { ...a, u: Date.now() }];
   commit({ attempts });
+  touched();
   try {
     await set('attempts', attempts);
     if (audio) await set(`rec:${a.id}`, audio);
@@ -166,14 +193,16 @@ export async function saveAttempt(a: Attempt, audio?: Blob) {
 }
 
 export async function updateAttempt(id: string, patch: Partial<Attempt>) {
-  const attempts = state.attempts.map((x) => (x.id === id ? { ...x, ...patch } : x));
+  const attempts = state.attempts.map((x) => (x.id === id ? { ...x, ...patch, u: Date.now() } : x));
   commit({ attempts });
+  touched();
   try { await set('attempts', attempts); } catch { /* ignore */ }
 }
 
 export async function deleteAttempt(id: string) {
   const attempts = state.attempts.filter((x) => x.id !== id);
-  commit({ attempts });
+  commit({ attempts, meta: saveMeta({ del: { ...state.meta.del, [id]: Date.now() } }) });
+  touched();
   try { await set('attempts', attempts); await del(`rec:${id}`); } catch { /* ignore */ }
 }
 
@@ -182,19 +211,22 @@ export const loadRecording = (id: string) => get<Blob>(`rec:${id}`).catch(() => 
 export async function addGenerated<K extends keyof Generated>(kind: K, item: Generated[K][number]) {
   const generated = { ...state.generated, [kind]: [...state.generated[kind], item] } as Generated;
   commit({ generated });
+  touched();
   try { await set('generated', generated); } catch { /* ignore */ }
 }
 
 export async function removeGenerated<K extends keyof Generated>(kind: K, id: string) {
   const generated = { ...state.generated, [kind]: (state.generated[kind] as { id: string }[]).filter((x) => x.id !== id) } as Generated;
-  commit({ generated });
+  commit({ generated, meta: saveMeta({ del: { ...state.meta.del, [`g:${id}`]: Date.now() } }) });
+  touched();
   try { await set('generated', generated); } catch { /* ignore */ }
 }
 
 export function saveSrs(id: string, card: SrsCard) {
-  const srs = { ...state.srs, [id]: card };
+  const srs = { ...state.srs, [id]: { ...card, t: Date.now() } };
   ls.write('cc.srs', srs);
   commit({ srs });
+  touched();
 }
 
 export const cacheGet = <T,>(k: string) => get<T>(`cache:${k}`).catch(() => undefined);
@@ -233,12 +265,57 @@ export async function importData(json: string) {
   ls.write('cc.settings', settings); ls.write('cc.profile', d.profile || state.profile);
   ls.write('cc.srs', d.srs || {}); ls.write('cc.days', d.days || {});
   await set('attempts', d.attempts || []); await set('generated', { ...emptyGen(), ...(d.generated || {}) });
+  const now = Date.now();
   commit({ settings, profile: d.profile || state.profile, attempts: d.attempts || [], srs: d.srs || {}, days: d.days || {},
-    generated: { ...emptyGen(), ...(d.generated || {}) } });
+    generated: { ...emptyGen(), ...(d.generated || {}) }, meta: saveMeta({ settingsAt: now, profileAt: now }) });
+  touched();
+}
+
+// ---- the account copy ----
+
+/** What is kept in the user's account: everything except API keys, recordings and cached audio. */
+export interface CloudDoc {
+  v: 1;
+  settings: Omit<Settings, 'geminiKey' | 'anthropicKey'>;
+  settingsAt: number;
+  profile: Profile;
+  profileAt: number;
+  attempts: Attempt[];
+  generated: Generated;
+  srs: Record<string, SrsCard>;
+  days: Record<string, number>;
+  del: Record<string, number>;
+}
+
+export function snapshot(): CloudDoc {
+  const { geminiKey: _g, anthropicKey: _a, ...settings } = state.settings;
+  return { v: 1, settings, settingsAt: state.meta.settingsAt, profile: state.profile, profileAt: state.meta.profileAt,
+    attempts: state.attempts, generated: state.generated, srs: state.srs, days: state.days, del: state.meta.del };
+}
+
+/** Replaces the device copy with a merged copy from the account. API keys and recordings on the device are kept. */
+export async function applyCloud(d: CloudDoc) {
+  const settings: Settings = { ...DEFAULT_SETTINGS, ...d.settings, models: { ...DEFAULT_SETTINGS.models, ...(d.settings?.models || {}) },
+    geminiKey: state.settings.geminiKey, anthropicKey: state.settings.anthropicKey };
+  const meta: Meta = { settingsAt: d.settingsAt || 0, profileAt: d.profileAt || 0, del: d.del || {} };
+  const gone = state.attempts.filter((a) => meta.del[a.id]).map((a) => a.id);
+  commit({ settings, profile: d.profile, attempts: d.attempts, generated: d.generated, srs: d.srs, days: d.days, meta });
+  ls.write('cc.settings', settings); ls.write('cc.profile', d.profile); ls.write('cc.srs', d.srs); ls.write('cc.days', d.days); ls.write('cc.meta', meta);
+  try {
+    await set('attempts', d.attempts); await set('generated', d.generated);
+    for (const id of gone) await del(`rec:${id}`);
+  } catch { /* storage full: the merged copy stays in memory for this session */ }
+}
+
+/** Empties the practice data on this device without reloading (used when a different account signs in). Cached audio stays. */
+export async function resetLocal() {
+  try { for (const k of await keys()) if (!String(k).startsWith('cache:')) await del(k); } catch { /* ignore */ }
+  ['cc.settings', 'cc.profile', 'cc.srs', 'cc.days', 'cc.exam', 'cc.meta'].forEach((k) => localStorage.removeItem(k));
+  commit({ settings: DEFAULT_SETTINGS, profile: emptyProfile(), attempts: [], generated: emptyGen(), srs: {}, days: {}, meta: emptyMeta() });
 }
 
 export async function wipeAll() {
   for (const k of await keys()) await del(k);
-  ['cc.settings', 'cc.profile', 'cc.srs', 'cc.days', 'cc.exam'].forEach((k) => localStorage.removeItem(k));
+  ['cc.settings', 'cc.profile', 'cc.srs', 'cc.days', 'cc.exam', 'cc.meta', 'cc.account', 'cc.owner', 'cc.dirty'].forEach((k) => localStorage.removeItem(k));
   location.reload();
 }

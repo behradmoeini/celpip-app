@@ -7,6 +7,7 @@ import { playAudio, say, sleep, isAbort, stopSpeech } from '../lib/tts';
 import { geminiSpeech, hasGemini } from '../lib/ai';
 import { generateListening, canGenerate } from '../lib/generate';
 import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Busy, useRoute, BackButton } from '../ui/common';
+import { UserRound, Headphones, Volume2 } from 'lucide-react';
 
 // ---------- audio ----------
 
@@ -124,7 +125,7 @@ function Avatars({ part, speaking }: { part: ListeningPart; speaking?: string })
     <div className="avatars">
       {part.speakers.map((s) => (
         <div key={s.id} className={`avatar${speaking === s.id ? ' on' : ''}`}>
-          <div className="e">{s.emoji || '🧑'}</div>
+          <div className="e">{s.emoji || <UserRound aria-hidden size={38} />}</div>
           <div className="n">{s.tag}</div>
         </div>
       ))}
@@ -239,7 +240,7 @@ export function ListeningRunner({ part, mode, examId, exam, onDone }: {
           {si === 0 && <p className="muted">{part.context}</p>}
           {part.sections.length > 1 && <div className="pill info">Section {si + 1} of {part.sections.length}</div>}
           <Avatars part={part} speaking={speaking} />
-          <div style={{ fontSize: '2.4rem', margin: '14px 0' }}>🎧</div>
+          <div style={{ margin: '14px 0', color: 'var(--accent)' }}><Headphones aria-hidden size={44} /></div>
           <div>Listening… <span className="muted small">plays once</span></div>
         </div>
       )}
@@ -247,7 +248,7 @@ export function ListeningRunner({ part, mode, examId, exam, onDone }: {
       {phase === 'q' && q && (
         <div className="card">
           <div className="muted small">Question {qNumber} of {all.length}</div>
-          <div className="stem" style={{ margin: '8px 0', fontWeight: 600 }}>{hide ? '🔊 Listen to the question.' : q.stem}</div>
+          <div className="stem" style={{ margin: '8px 0', fontWeight: 600 }}>{hide ? <><Volume2 aria-hidden className="inl" /> Listen to the question.</> : q.stem}</div>
           <div className="opts">
             {q.options.map((o, i) => (
               <button key={i} className={`opt${answers[q.id] === i ? ' sel' : ''}`} onClick={() => setAnswers({ ...answers, [q.id]: i })}>{o}</button>

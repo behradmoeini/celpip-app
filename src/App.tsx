@@ -9,11 +9,15 @@ import { ReadingHome, ReadingPage } from './screens/Reading';
 import { VocabHome, VocabRun, Shadow } from './screens/Vocab';
 import { Coach, History, Playbook } from './screens/Coach';
 import { Settings } from './screens/Settings';
+import { Account } from './screens/Account';
 import { Exam, ExamResult } from './screens/Exam';
 import { Drive } from './screens/Drive';
 import { useUpdate, restartNow, installApk, dismissUpdate } from './lib/update';
 import { isNative } from './lib/tts';
 import { PLAY } from './lib/build';
+import {
+  House, Mic, PenLine, Headphones, BookOpen, BookA, ClipboardCheck, Car, ChartColumn, BookMarked, CircleUser, Settings as Cog, Menu, type LucideIcon,
+} from 'lucide-react';
 
 function UpdateBanner() {
   if (PLAY) return null; // the Play build is updated by the store
@@ -47,19 +51,20 @@ function SelfUpdateBanner() {
   return null;
 }
 
-const NAV: [string, string, string, string][] = [
-  ['/', '🏠', 'Home', ''],
-  ['/speaking', '🎙️', 'Speaking', ''],
-  ['/writing', '✍️', 'Writing', ''],
-  ['/listening', '🎧', 'Listening', ''],
-  ['/reading', '📖', 'Reading', ''],
-  ['/vocab', '🔤', 'Vocabulary', 'wide'],
-  ['/exam', '📝', 'Exam', 'wide'],
-  ['/drive', '🚗', 'Drive', 'wide'],
-  ['/coach', '📊', 'Coach', 'wide'],
-  ['/playbook', '📘', 'Playbook', 'wide'],
-  ['/settings', '⚙️', 'Settings', 'wide'],
-  ['/more', '☰', 'More', 'narrow'],
+const NAV: [string, LucideIcon, string, string][] = [
+  ['/', House, 'Home', ''],
+  ['/speaking', Mic, 'Speaking', ''],
+  ['/writing', PenLine, 'Writing', ''],
+  ['/listening', Headphones, 'Listening', ''],
+  ['/reading', BookOpen, 'Reading', ''],
+  ['/vocab', BookA, 'Vocabulary', 'wide'],
+  ['/exam', ClipboardCheck, 'Exam', 'wide'],
+  ['/drive', Car, 'Drive', 'wide'],
+  ['/coach', ChartColumn, 'Coach', 'wide'],
+  ['/playbook', BookMarked, 'Playbook', 'wide'],
+  ['/account', CircleUser, 'Account', 'wide'],
+  ['/settings', Cog, 'Settings', 'wide'],
+  ['/more', Menu, 'More', 'narrow'],
 ];
 
 function More() {
@@ -67,8 +72,8 @@ function More() {
     <>
       <Head title="More" />
       <div className="grid g2">
-        {NAV.filter((n) => n[3] === 'wide').map(([to, ico, name]) => (
-          <Link key={to} to={to} className="tile"><div className="big">{ico}</div><div className="t">{name}</div></Link>
+        {NAV.filter((n) => n[3] === 'wide').map(([to, Icon, name]) => (
+          <Link key={to} to={to} className="tile"><div className="big"><Icon aria-hidden /></div><div className="t">{name}</div></Link>
         ))}
       </div>
     </>
@@ -90,6 +95,7 @@ function Screen() {
     case 'history': return <History id={b} />;
     case 'playbook': return <Playbook />;
     case 'settings': return <Settings />;
+    case 'account': return <Account />;
     case 'exam': return b === 'result' ? <ExamResult id={c} /> : <Exam />;
     case 'drive': return <Drive />;
     case 'more': return <More />;
@@ -102,13 +108,13 @@ export function App() {
   const { path, parts } = useRoute();
   useEffect(() => { document.title = `CELPIP Coach${parts[0] ? ` · ${parts[0]}` : ''}`; }, [parts]);
   const section = `/${parts[0] || ''}`;
-  const moreOn = ['/vocab', '/exam', '/drive', '/coach', '/playbook', '/settings', '/more', '/history', '/shadow'].includes(section);
+  const moreOn = ['/vocab', '/exam', '/drive', '/coach', '/playbook', '/settings', '/account', '/more', '/history', '/shadow'].includes(section);
   return (
     <div className="shell">
       <nav className="nav">
         <span className="brand">CELPIP Coach</span>
-        {NAV.map(([to, ico, name, cls]) => (
-          <Link key={to} to={to} className={`${cls} ${(to === '/more' ? moreOn : section === to) ? 'on' : ''}`}><span className="ico">{ico}</span>{name}</Link>
+        {NAV.map(([to, Icon, name, cls]) => (
+          <Link key={to} to={to} className={`${cls} ${(to === '/more' ? moreOn : section === to) ? 'on' : ''}`}><span className="ico"><Icon aria-hidden /></span>{name}</Link>
         ))}
       </nav>
       <main className="main" key={path.split('/').slice(0, 3).join('/')}>

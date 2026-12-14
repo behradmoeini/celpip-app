@@ -2,6 +2,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { initStore } from './lib/store';
+import { startSync } from './lib/account';
 import { isNative } from './lib/tts';
 import { goBack } from './ui/common';
 import { confirmBuildWorks, startUpdateChecks } from './lib/update';
@@ -9,7 +10,8 @@ import { PLAY } from './lib/build';
 import { initAds } from '@ads';
 import './styles.css';
 
-initStore();
+// Sync starts once the device copy is loaded, so a merge never runs against an empty list.
+initStore().then(startSync);
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 if (PLAY) {
   // Google Play build: updates come from the store; ads instead of self-update.

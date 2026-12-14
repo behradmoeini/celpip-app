@@ -5,6 +5,8 @@ import { unratedSpeaking } from '../lib/evaluate';
 import { hasGemini, hasTextModel } from '../lib/ai';
 import { vocab } from '../lib/content';
 import { Link, navigate } from '../ui/common';
+import { useAccount } from '../lib/account';
+import { Flame, Cloud, CloudOff, CloudAlert, RefreshCw, CircleUser, Play, ClipboardCheck, Car, ChartColumn, Mic, PenLine, Headphones, BookOpen } from 'lucide-react';
 
 function Onboarding() {
   const [s, setS] = useState({ L: '', R: '', W: '', S: '' });
@@ -17,7 +19,7 @@ function Onboarding() {
   return (
     <div className="card" style={{ borderColor: 'var(--accent)' }}>
       <h2>Start from your last result</h2>
-      <p className="muted">Your previous CELPIP scores decide what the app puts first. Everything stays on this device.</p>
+      <p className="muted">Your previous CELPIP scores decide what the app puts first. They stay on this device unless you sign in to sync.</p>
       <div className="grid g4">
         {(['L', 'R', 'W', 'S'] as const).map((k) => (
           <div key={k}>
@@ -38,6 +40,7 @@ function Onboarding() {
 
 export function Home() {
   const { profile, attempts, days, srs, settings } = useStore();
+  const acc = useAccount();
   const st = streak(days);
   const week = minutesLastDays(days, 7);
   const today = Math.round((days[dayKey()] || 0) / 60);
@@ -60,30 +63,37 @@ export function Home() {
       <div className="row between" style={{ marginBottom: 8 }}>
         <div><h1>CELPIP Coach</h1><div className="muted">Target: level 12 in every skill{daysLeft !== null && daysLeft >= 0 ? ` · ${daysLeft} days to the test` : ''}</div></div>
         <div className="row">
-          <span className={`pill ${st > 0 ? 'good' : ''}`}>🔥 {st} day{st === 1 ? '' : 's'}</span>
+          <span className={`pill ${st > 0 ? 'good' : ''}`}><Flame aria-hidden /> {st} day{st === 1 ? '' : 's'}</span>
           <span className="pill">{today} min today · {week} this week</span>
+          <Link to="/account" className={`pill ${acc.session ? (acc.status === 'error' ? 'bad' : 'good') : 'info'}`}>
+            {!acc.session ? <><CircleUser aria-hidden /> Sign in</>
+              : acc.status === 'syncing' ? <><RefreshCw aria-hidden /> Syncing…</>
+                : acc.status === 'offline' ? <><CloudOff aria-hidden /> Offline</>
+                  : acc.status === 'error' ? <><CloudAlert aria-hidden /> Sync problem</>
+                    : <><Cloud aria-hidden /> Synced</>}
+          </Link>
         </div>
       </div>
 
       {!profile.onboarded && <Onboarding />}
 
       <button className="tile" style={{ borderColor: 'var(--accent)', marginTop: 8 }} onClick={() => navigate(quick.route)}>
-        <div className="row between"><span className="t" style={{ fontSize: '1.15rem' }}>▶ {quick.minutes} minutes now: {quick.title}</span><span className="pill good">quick</span></div>
+        <div className="row between"><span className="t" style={{ fontSize: '1.15rem' }}><Play aria-hidden className="inl" /> {quick.minutes} minutes now: {quick.title}</span><span className="pill good">quick</span></div>
         <div className="s">{quick.why}</div>
       </button>
 
       <div className="grid g3" style={{ marginTop: 12 }}>
-        <Link to="/exam" className="tile"><div className="big">📝</div><div className="t">Exam</div><div className="s">Full test or one section, no pause</div></Link>
-        <Link to="/drive" className="tile"><div className="big">🚗</div><div className="t">Drive</div><div className="s">Audio only, hands-free</div></Link>
-        <Link to="/coach" className="tile"><div className="big">📊</div><div className="t">Coach</div><div className="s">Weakest cells and error log</div></Link>
+        <Link to="/exam" className="tile"><div className="big"><ClipboardCheck aria-hidden /></div><div className="t">Exam</div><div className="s">Full test or one section, no pause</div></Link>
+        <Link to="/drive" className="tile"><div className="big"><Car aria-hidden /></div><div className="t">Drive</div><div className="s">Audio only, hands-free</div></Link>
+        <Link to="/coach" className="tile"><div className="big"><ChartColumn aria-hidden /></div><div className="t">Coach</div><div className="s">Weakest cells and error log</div></Link>
       </div>
 
       <h2>Section practice (15–30 min)</h2>
       <div className="grid g4">
-        <Link to="/speaking" className="tile"><div className="big">🎙️</div><div className="t">Speaking</div></Link>
-        <Link to="/writing" className="tile"><div className="big">✍️</div><div className="t">Writing</div></Link>
-        <Link to="/listening" className="tile"><div className="big">🎧</div><div className="t">Listening</div></Link>
-        <Link to="/reading" className="tile"><div className="big">📖</div><div className="t">Reading</div></Link>
+        <Link to="/speaking" className="tile"><div className="big"><Mic aria-hidden /></div><div className="t">Speaking</div></Link>
+        <Link to="/writing" className="tile"><div className="big"><PenLine aria-hidden /></div><div className="t">Writing</div></Link>
+        <Link to="/listening" className="tile"><div className="big"><Headphones aria-hidden /></div><div className="t">Listening</div></Link>
+        <Link to="/reading" className="tile"><div className="big"><BookOpen aria-hidden /></div><div className="t">Reading</div></Link>
       </div>
 
       {acts.length > 0 && (
