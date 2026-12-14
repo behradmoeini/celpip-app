@@ -129,6 +129,7 @@ th { background: var(--panel2); }
 .optcard { background: var(--panel2); border: 1px solid var(--line); border-radius: 12px; padding: 12px; }
 .optcard.pick { border-color: var(--accent); }
 .optcard .e { font-size: 2rem; } .optcard ul { margin: 6px 0 0; padding-left: 18px; font-size: .92rem; }
+.optcard-img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; margin-top: 6px; border: 1px solid var(--line); }
 
 .avatars { display: flex; gap: 12px; justify-content: center; margin: 12px 0; }
 .avatar { text-align: center; padding: 10px; border-radius: 12px; border: 2px solid transparent; flex: 1; max-width: 200px; background: var(--panel2); }

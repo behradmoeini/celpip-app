@@ -125,8 +125,8 @@ export function PromptView({ p, stage, pick, onPick, tools }: {
             <>
               <p style={{ marginTop: 6 }}>{p.compare.intro}</p>
               <div className="grid g2">
-                <Card card={p.compare.a} label="Option A" picked={pick === 'a'} onPick={onPick && (() => onPick('a'))} />
-                <Card card={p.compare.b} label="Option B" picked={pick === 'b'} onPick={onPick && (() => onPick('b'))} />
+                <Card card={p.compare.a} label="Option A" picked={pick === 'a'} onPick={onPick && (() => onPick('a'))} image={isGenerated(p.id) ? undefined : `scenes/${p.id}-a.webp`} />
+                <Card card={p.compare.b} label="Option B" picked={pick === 'b'} onPick={onPick && (() => onPick('b'))} image={isGenerated(p.id) ? undefined : `scenes/${p.id}-b.webp`} />
               </div>
               {onPick && <div className="muted small" style={{ marginTop: 6 }}>Tap the option you choose. You do not speak yet.</div>}
             </>
@@ -134,8 +134,8 @@ export function PromptView({ p, stage, pick, onPick, tools }: {
             <>
               <p style={{ marginTop: 6 }}>{p.compare.twist}</p>
               <div className="grid g2">
-                <Card card={pick === 'b' ? p.compare.b : p.compare.a} label="Your choice" picked />
-                <Card card={p.compare.c} label="Their suggestion" />
+                <Card card={pick === 'b' ? p.compare.b : p.compare.a} label="Your choice" picked image={isGenerated(p.id) ? undefined : `scenes/${p.id}-${pick === 'b' ? 'b' : 'a'}.webp`} />
+                <Card card={p.compare.c} label="Their suggestion" image={isGenerated(p.id) ? undefined : `scenes/${p.id}-c.webp`} />
               </div>
             </>
           )}
@@ -151,7 +151,7 @@ export function PromptView({ p, stage, pick, onPick, tools }: {
       )}
       {p.scene && (
         <>
-          <SceneView scene={p.scene} image={img} />
+          <SceneView scene={p.scene} image={img} id={isGenerated(p.id) ? undefined : p.id} />
           {tools && hasGemini() && !img && (
             <div className="row" style={{ marginTop: 8 }}>
               <button className="btn small" disabled={busy} onClick={illustrate}>{busy ? 'Drawing…' : 'Draw this as an illustration'}</button>

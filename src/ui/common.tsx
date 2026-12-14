@@ -129,21 +129,35 @@ export function Busy({ text }: { text: string }) {
   return <div className="row" style={{ padding: '10px 0' }}><span className="spin" /> <span>{text}</span></div>;
 }
 
-export function SceneView({ scene, image }: { scene: Scene; image?: string }) {
+export function SceneView({ scene, image, id }: { scene: Scene; image?: string; id?: string }) {
+  const src = image || (id ? `scenes/${id}.webp` : undefined);
+  const [broken, setBroken] = useState(false);
+  useEffect(() => { setBroken(false); }, [src]);
+  const showImg = !!src && !broken;
   return (
     <div className={`scene bg-${scene.bg}`} role="img" aria-label={scene.description}>
-      {image ? <img src={image} alt={scene.description} /> : scene.items.map((it, i) => (
+      {showImg ? <img src={src} alt={scene.description} onError={() => setBroken(true)} /> : scene.items.map((it, i) => (
         <span key={i} className={it.flip ? 'flip' : ''} style={{ left: `${it.x}%`, top: `${it.y}%`, fontSize: `${(it.s || 1) * 7.2}cqw` }}>{it.e}</span>
       ))}
     </div>
   );
 }
 
-export function Card({ card, label, picked, onPick }: { card: OptionCard; label?: string; picked?: boolean; onPick?: () => void }) {
+export function Card({ card, label, picked, onPick, image }: { card: OptionCard; label?: string; picked?: boolean; onPick?: () => void; image?: string }) {
+  const [broken, setBroken] = useState(false);
+  useEffect(() => { setBroken(false); }, [image]);
+  const showImg = !!image && !broken;
   return (
     <div className={`optcard${picked ? ' pick' : ''}`} onClick={onPick} style={onPick ? { cursor: 'pointer' } : undefined}>
       {label && <div className="small muted">{label}</div>}
-      <div className="row"><span className="e">{card.emoji}</span><b>{card.title}</b></div>
+      {showImg ? (
+        <>
+          <img className="optcard-img" src={image} alt={card.title} onError={() => setBroken(true)} />
+          <div style={{ marginTop: 6 }}><b>{card.title}</b></div>
+        </>
+      ) : (
+        <div className="row"><span className="e">{card.emoji}</span><b>{card.title}</b></div>
+      )}
       <ul>{card.facts.map((f) => <li key={f}>{f}</li>)}</ul>
     </div>
   );
