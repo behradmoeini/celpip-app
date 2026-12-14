@@ -5,7 +5,7 @@
 import { set, delMany, getMany, keys } from 'idb-keyval';
 import { Capacitor } from '@capacitor/core';
 
-const URL_BASE = String(import.meta.env.VITE_SYNC_URL || '').replace(/\/+$/, '');
+const URL_BASE = String(import.meta.env?.VITE_SYNC_URL || '').replace(/\/+$/, '');
 export const syncOn = !!URL_BASE && !Capacitor.isNativePlatform();
 
 const PREFIX = 'ob:';

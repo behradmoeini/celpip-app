@@ -7,6 +7,8 @@ import { vocab } from '../lib/content';
 import { Link, Head, Instruction, Points, NextButton, navigate } from '../ui/common';
 import { isNative } from '../lib/tts';
 import { syncOn } from '../lib/sync';
+import { useAccount } from '../lib/account';
+import { Cloud, CloudOff, CloudAlert, RefreshCw, CircleUser } from 'lucide-react';
 
 const KEY_PAGE = 'https://aistudio.google.com/api-keys';
 
@@ -24,8 +26,13 @@ const WITHOUT_KEY = [
 ];
 
 /** First-run step: help the person create a Gemini API key and save it. Declining shows what will be missing first. */
-export function KeySetup({ onDone, step }: { onDone: () => void; step?: string }) {
+/** Set once the key page has been answered (saved or declined), so that it is not shown twice at the start. */
+const keyAsked = () => { try { return localStorage.getItem('cc.keyAsked') === '1'; } catch { return false; } };
+
+export function KeySetup({ onDone: after, step }: { onDone: () => void; step?: string }) {
+  const onDone = () => { try { localStorage.setItem('cc.keyAsked', '1'); } catch { /* private mode */ } after(); };
   const { settings } = useStore();
+  const acc = useAccount();
   const [key, setKey] = useState(settings.geminiKey);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -90,7 +97,10 @@ export function KeySetup({ onDone, step }: { onDone: () => void; step?: string }
           (including recordings) may be used to improve Google's products.
         </p>
       </div>
-      <button className="link" onClick={() => setWarn(true)}>I do not want to set this up now</button>
+      <div className="row between">
+        <button className="link" onClick={() => setWarn(true)}>I do not want to set this up now</button>
+        {step && !acc.session && <Link to="/account">Already have an account? Sign in</Link>}
+      </div>
     </>
   );
 }
@@ -119,9 +129,8 @@ function Scores({ onDone, step }: { onDone: () => void; step?: string }) {
         </div>
         <label>Next test date (optional)</label>
         <input type="date" value={next} onChange={(e) => setNext(e.target.value)} style={{ maxWidth: 220 }} />
-        <p className="muted small" style={{ margin: '12px 0 0' }}>{syncOn
-          ? <>They are kept on this device and sent to our server with your practice activity. <a href="privacy.html" target="_blank" rel="noreferrer">Privacy</a></>
-          : 'Everything stays on this device.'}</p>
+        <p className="muted small" style={{ margin: '12px 0 0' }}>They stay on this device unless you sign in to sync.{syncOn
+          && <> They are also sent to our server with your practice activity. <a href="privacy.html" target="_blank" rel="noreferrer">Privacy</a></>}</p>
       </div>
       <div className="row">
         <button className="btn primary" onClick={() => done(false)}>Save</button>
@@ -133,7 +142,7 @@ function Scores({ onDone, step }: { onDone: () => void; step?: string }) {
 
 /** What a new person sees first: the key, then their last scores. */
 function Welcome() {
-  const [step, setStep] = useState<'key' | 'scores'>(hasGemini() ? 'scores' : 'key');
+  const [step, setStep] = useState<'key' | 'scores'>(hasGemini() || keyAsked() ? 'scores' : 'key');
   return step === 'key'
     ? <KeySetup step="1 of 2" onDone={() => { setStep('scores'); window.scrollTo(0, 0); }} />
     : <Scores step="2 of 2" onDone={() => window.scrollTo(0, 0)} />;
@@ -146,6 +155,7 @@ export function Setup() {
 
 export function Home() {
   const { profile, attempts, days, srs, settings } = useStore();
+  const acc = useAccount();
   const st = streak(days);
   const week = minutesLastDays(days, 7);
   const today = Math.round((days[dayKey()] || 0) / 60);
@@ -174,7 +184,16 @@ export function Home() {
   return (
     <>
       <Head title="CELPIP Coach - Practice Home" right={
-        <span className="timeleft">Streak: <b>{st} day{st === 1 ? '' : 's'}</b> Today: <b>{today} min</b> This week: <b>{week} min</b></span>
+        <>
+          <span className="timeleft">Streak: <b>{st} day{st === 1 ? '' : 's'}</b> Today: <b>{today} min</b> This week: <b>{week} min</b></span>
+          <Link to="/account" className={`pill ${acc.session ? (acc.status === 'error' ? 'bad' : 'good') : 'info'}`}>
+            {!acc.session ? <><CircleUser aria-hidden /> Sign in</>
+              : acc.status === 'syncing' ? <><RefreshCw aria-hidden /> Syncing…</>
+                : acc.status === 'offline' ? <><CloudOff aria-hidden /> Offline</>
+                  : acc.status === 'error' ? <><CloudAlert aria-hidden /> Sync problem</>
+                    : <><Cloud aria-hidden /> Synced</>}
+          </Link>
+        </>
       } />
 
       {!hasGemini() && (

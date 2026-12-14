@@ -41,7 +41,7 @@ hr { border: 0; border-top: 1px solid #ddd; margin: 20px 0; }
 .top .goto { display: none; flex: 1; min-width: 0; align-items: center; gap: 6px; font-size: 13px; }
 .top .goto select { flex: 1; min-width: 0; }
 .top .set { white-space: nowrap; font-weight: 500; flex: none; }
-.top .set.on { background: #204d74; border-color: #204d74; }
+.top .set.on { background: #204d74; border-color: #204d74; color: #fff; }
 @media (max-width: 1040px) { .top .menu { display: none; } .top .goto { display: flex; } .top { gap: 12px; padding: 0 12px; } .top .brand { font-size: 18px; } }
 html.focus .top { display: none; }
 
@@ -257,3 +257,19 @@ html.focus .update { display: none; }
 
 /* Google Play build: the AdMob banner sits at the bottom of the screen; --ad-h is its height while it shows. */
 html.ad .shell { padding-bottom: var(--ad-h, 0px); }
+
+/* account */
+.seg { display: inline-flex; border: 1px solid var(--line); margin-bottom: 10px; }
+.seg button { background: #fff; border: 0; border-right: 1px solid var(--line); color: var(--text); padding: 6px 14px; cursor: pointer; font: inherit; min-height: 34px; }
+.seg button:last-child { border-right: 0; }
+.seg button.on { background: var(--accent); color: var(--accent-ink); }
+.code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; letter-spacing: .06em; background: #f5f5f5; color: var(--ink);
+  border: 1px dashed #999; padding: 12px 14px; user-select: all; overflow-wrap: anywhere; }
+a.pill { text-decoration: none; }
+
+/* icons inside text, pills and buttons */
+.pill svg { width: 13px; height: 13px; vertical-align: -2px; stroke-width: 2.2; }
+.btn svg { width: 16px; height: 16px; flex: none; }
+.btn.big svg { width: 20px; height: 20px; }
+svg.inl { width: 1em; height: 1em; vertical-align: -.14em; }
+.avatar .e svg { display: block; margin: 0 auto; color: var(--muted); }

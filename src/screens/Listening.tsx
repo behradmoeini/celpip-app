@@ -7,6 +7,7 @@ import { playAudio, say, sleep, isAbort, stopSpeech } from '../lib/tts';
 import { geminiSpeech, hasGemini } from '../lib/ai';
 import { generateListening, canGenerate } from '../lib/generate';
 import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, NextButton, Instruction, Points, StatusBox, Busy, useRoute } from '../ui/common';
+import { UserRound } from 'lucide-react';
 
 // ---------- audio ----------
 
@@ -124,7 +125,7 @@ function Avatars({ part, speaking }: { part: ListeningPart; speaking?: string })
     <div className="avatars">
       {part.speakers.map((s) => (
         <div key={s.id} className={`avatar${speaking === s.id ? ' on' : ''}`}>
-          <div className="e">{s.emoji || '🧑'}</div>
+          <div className="e">{s.emoji || <UserRound aria-hidden size={38} />}</div>
           <div className="n">{s.tag}</div>
         </div>
       ))}

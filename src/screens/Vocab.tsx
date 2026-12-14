@@ -6,6 +6,7 @@ import { review, vocabQueue, vocabStats } from '../lib/coach';
 import { say, hasTts, stopSpeech } from '../lib/tts';
 import { startRecorder, type Recorder } from '../lib/audio';
 import { Head, Link, Progress, useRoute, NextButton, Instruction } from '../ui/common';
+import { Volume2 } from 'lucide-react';
 
 const DECKS: { id: Deck; name: string; what: string; ask: string }[] = [
   { id: 'paraphrase', name: 'Paraphrase pairs', what: 'Text wording → the wording an answer option would use. The skill behind the last Listening and Reading marks.', ask: 'Which option says the same thing?' },
@@ -155,7 +156,7 @@ export function Shadow() {
         <div style={{ fontSize: '1.25rem', margin: '10px 0' }}>{line.text}</div>
         <div className="pill info" style={{ whiteSpace: 'normal' }}>Imitate: {line.focus}</div>
         <div className="row" style={{ marginTop: 14 }}>
-          <button className="btn" disabled={!hasTts() || state !== 'idle'} onClick={model}>🔊 Hear it</button>
+          <button className="btn" disabled={!hasTts() || state !== 'idle'} onClick={model}><Volume2 aria-hidden /> Hear it</button>
           <button className={`btn${state === 'rec' ? ' danger' : ''}`} disabled={state === 'model'} onClick={record}>{state === 'rec' ? '■ Stop' : '● Record yourself'}</button>
           <button className="btn primary" onClick={next}>Next line</button>
         </div>

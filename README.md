@@ -30,13 +30,14 @@ Only the layout is followed. No official text, question, recording, picture or l
 the app's own words. The font is Fira Sans (SIL Open Font License), bundled with the app.
 
 A new person first gets two set-up pages: creating a Gemini API key (with a link to Google AI Studio; declining shows what
-will be missing before continuing), then the scores from their last test. `#/setup` shows the key page again later.
+will be missing before continuing), then the scores from their last test. `#/setup` shows the key page again later, and a
+new account is taken there once its recovery code is saved, if the device has no key.
 
 ## AI keys
 
-AI features use keys you enter in Settings; they are stored on the device only and never sent to our server.
+AI features use keys you enter in Settings. They are stored on the device only and are never part of an account or its online copy.
 
-The website can report what people do in it to a small server (`server-events/`, Cloudflare Worker + D1): which screens
+Separately from accounts, the website can report what people do in it to a small activity server (`server-events/`, Cloudflare Worker + D1): which screens
 they open, attempts and their results, settings, errors. It is on only when the build has `VITE_SYNC_URL`; see
 `server-events/README.md` and `docs/SERVER-SYNC.md`. Recordings and the text people write are not sent. The Android app
 sends nothing yet.
@@ -103,6 +104,25 @@ npm run android:play
 - Each Play release needs a higher `versionCode` in the `play` flavor in `android/app/build.gradle`.
 - A universal APK for testing: `java -jar bundletool-all.jar build-apks --mode=universal --bundle=release/play/CELPIP-Coach-play.aab --output=play.apks` (add `--ks …` to sign it with the upload key).
 
+## Accounts and sync
+
+The app works fully without an account; all data is then on the device. Signing in (Account page) also keeps attempts, feedback, profile, vocabulary progress, generated content and settings in the user's account, so they follow the user to another device. API keys, recordings and cached audio stay on the device.
+
+- Service: `server/`, deployed as the Vercel project `celpip-coach-api` (https://celpip-coach-api.vercel.app). One endpoint, `POST /api/rpc` with `{ op, ... }`; one private JSON document per user in a private Vercel Blob store (`celpip-coach-users`).
+- Sign-in is email and password. Passwords are hashed with scrypt; sessions are signed tokens kept in the app; a password change ends other sessions. The service sends no email and does not verify addresses, so a forgotten password is reset with the recovery code shown at sign-up.
+- Sync (`src/lib/account.ts`, `src/lib/merge.ts`): the device copy is merged with the account copy when the app opens, when it returns to the foreground and shortly after a change. Attempts are merged by id (newest version wins, deletions are remembered), vocabulary cards by last review, practice time per day by the larger value, settings and profile by last change. Writes to the server are conditional on the version read, so two devices cannot overwrite each other.
+- Google sign-in: the button appears in the web app once the Vercel project has a `GOOGLE_CLIENT_ID` environment variable. Create an OAuth client ID of type "Web application" in the Google Cloud console with `https://behradmoeini.github.io` as an authorized JavaScript origin, add the variable, redeploy. It does not work inside the Android app (Google blocks sign-in in embedded web views).
+- Deploying the service: `cd server && vercel deploy --prod`, or deploy the repository's `server/` directory to the project from the Vercel dashboard. The project is not connected to Git, so a push does not redeploy it.
+
+```
+npm run test:api      # the service, against a local copy with folder storage
+npm run test:merge    # 3000 random merges: order-independent, idempotent, deletions win
+npm run test:sync     # two browser profiles against a local service (needs Playwright; not rerun after the new look, see Known limits)
+node server/test/api.test.mjs https://celpip-coach-api.vercel.app   # the deployed service; also the "Account service check" workflow
+```
+
+Limits: the Vercel Hobby plan is for non-commercial use and its Blob store has monthly caps on storage and operations; request limiting is per server instance, so it slows abuse but is not a hard guarantee; an account copy is limited to about 3.5 MB.
+
 ## Content tools
 
 ```
@@ -117,4 +137,6 @@ cd scripts/audio && node verify-audio.mjs                 # transcribe the audio
 
 - As of the first build, the Gemini and Claude calls (transcription, speaking and writing rating, generation, HD voices, images) were not run against the live APIs. The Gemini request shapes are checked at compile time against the SDK types (`src/lib/ai.contract.ts`). Use the Test buttons in Settings first.
 - The Android build was not run on a device or emulator. The same web code was tested in desktop Chromium.
+- After the screens were restyled like the computer-delivered test (14 December 2026), sign-up, the key set-up and sync were checked by hand in a browser against a local copy of the service. `scripts/test/sync.e2e.cjs` was updated for the new first-run pages but not run (Playwright is not installed on the build machine).
+- Accounts and sync were tested in desktop Chromium against a local copy of the service, and the deployed service was tested from GitHub Actions. They were not run inside the Android app, and Google sign-in was not run at all (no client ID is configured).
 - Speaking and writing bands are AI estimates given as ranges. They are calibrated against the published CELPIP level descriptors, not against official ratings.

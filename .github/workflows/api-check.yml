@@ -1,0 +1,19 @@
+# Checks the deployed account service end to end: sign-up, sign-in, sync, conflict handling, recovery, delete.
+# It creates one throwaway account and deletes it again. Run it after deploying server/ (Actions > Run workflow).
+name: Account service check
+on:
+  workflow_dispatch:
+  push:
+    branches: [claude/selfie-prep-program-9lavnl]
+    paths: ['.github/workflows/api-check.yml', 'server/test/api.test.mjs']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the live service
+        run: node server/test/api.test.mjs https://celpip-coach-api.vercel.app

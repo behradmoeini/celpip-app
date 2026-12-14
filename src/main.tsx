@@ -2,11 +2,12 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { App } from './App';
 import { initStore } from './lib/store';
+import { startSync } from './lib/account';
 import { isNative } from './lib/tts';
 import { goBack } from './ui/common';
 import { confirmBuildWorks, startUpdateChecks } from './lib/update';
 import { PLAY } from './lib/build';
-import { startSync } from './lib/sync';
+import { startSync as startEvents } from './lib/sync';
 import { initAds } from '@ads';
 import '@fontsource/fira-sans/latin-400.css';
 import '@fontsource/fira-sans/latin-400-italic.css';
@@ -14,8 +15,9 @@ import '@fontsource/fira-sans/latin-500.css';
 import '@fontsource/fira-sans/latin-700.css';
 import './styles.css';
 
-initStore();
-startSync();
+// Sync starts once the device copy is loaded, so a merge never runs against an empty list.
+initStore().then(startSync);
+startEvents();
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
 if (PLAY) {
   // Google Play build: updates come from the store; ads instead of self-update.

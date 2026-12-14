@@ -11,32 +11,41 @@ h1{font-size:24px} h2{font-size:18px;margin-top:28px} a{color:#8fb4ff} li{margin
 </head>
 <body>
 <h1>CELPIP Coach: privacy</h1>
-<p class="muted">This page describes the website version of CELPIP Coach. Last changed: 13 December 2026.</p>
+<p class="muted">This page describes the website version of CELPIP Coach. Last changed: 14 December 2026.</p>
 
-<h2>What is sent to our server</h2>
+<h2>Without an account</h2>
+<p>Everything you do stays in your browser: attempts, recordings, scores, vocabulary progress and settings. The whole app works this way.</p>
+
+<h2>With an account</h2>
+<p>If you create an account and sign in, a copy of your practice is also kept online so that it follows you to another device:</p>
 <ul>
-<li>A random id that the app makes for your browser the first time you open it. It is not your name or e-mail, and the app has no sign-in yet.</li>
-<li>What you do in the app: which screens you open, each practice attempt (which task, how long it took, how many answers were right, the level the rating gave), vocabulary reviews, exams started and finished, content you generate, and changes to settings.</li>
-<li>The previous CELPIP scores and test dates you type on the home screen.</li>
-<li>Errors: when the app or an AI call fails, which screen it happened on and what kind of failure it was.</li>
-<li>Your browser's language, time zone and window size, and the version of the app.</li>
+<li>Your attempts and their results, including the text you wrote, transcripts and the feedback you received.</li>
+<li>Your previous scores and test date, vocabulary progress, practice time, generated practice content and settings.</li>
+<li>Your e-mail address and a scrambled (hashed) form of your password. The address is not verified and no e-mail is sent to it.</li>
 </ul>
-
-<h2>What is never sent to our server</h2>
+<p>Never uploaded, with or without an account:</p>
 <ul>
 <li>Your voice recordings. They stay in your browser.</li>
 <li>Your Gemini or Anthropic API keys. They stay in your browser and are used only to call those services directly from your device.</li>
-<li>The text you write and the transcripts of what you say. They stay in your browser, and go to the AI service you chose when you ask for a rating.</li>
 </ul>
+<p>The account copy is kept on Vercel. It is not sold or shared with anyone else. To remove it, open Account and choose "Delete account"; that deletes the account and everything stored online for it.</p>
 
-<h2>Why</h2>
-<p>To see how the app is used, find what breaks, and decide what to improve.</p>
+<h2>AI services</h2>
+<p>When you ask for a rating or new content, your recording or text goes straight from your browser to the AI service whose key you entered (Google Gemini or Anthropic), under that service's own terms.</p>
 
-<h2>Where it is kept</h2>
-<p>On Cloudflare (Workers and D1). It is not sold or shared with anyone else.</p>
+<h2>Activity reporting</h2>
+<p>The site can also report how it is used to a separate server, to see what breaks and decide what to improve. It is on only if Settings, under Data, shows the button "Delete my data on the server"; otherwise nothing of this kind is sent. When it is on, this is sent:</p>
+<ul>
+<li>A random id that the app makes for your browser the first time you open it. It is not your name or e-mail.</li>
+<li>Which screens you open, each practice attempt (which task, how long it took, how many answers were right, the level the rating gave), vocabulary reviews, exams started and finished, content you generate, and changes to settings.</li>
+<li>The previous CELPIP scores and test dates you enter.</li>
+<li>Errors: which screen the app or an AI call failed on and what kind of failure it was.</li>
+<li>Your browser's language, time zone and window size, and the version of the app.</li>
+</ul>
+<p>Not sent to that server: your recordings, your API keys, the text you write and the transcripts of what you say. It is kept on Cloudflare (Workers and D1) and is not sold or shared. "Delete my data on the server" removes your browser's id and everything it sent.</p>
 
-<h2>Deleting it</h2>
-<p>In the app, open Settings, then Data, and choose "Delete my data on the server". That removes your browser's id and everything it sent. "Erase everything" on the same screen removes what is stored in your browser.</p>
+<h2>Erasing this device</h2>
+<p>"Erase everything" in Settings, under Data, removes what is stored in your browser.</p>
 
 <p><a href="./">Back to the app</a></p>
 </body>

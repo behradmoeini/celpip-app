@@ -9,12 +9,15 @@ import { ReadingHome, ReadingPage } from './screens/Reading';
 import { VocabHome, VocabRun, Shadow } from './screens/Vocab';
 import { Coach, History, Playbook } from './screens/Coach';
 import { Settings } from './screens/Settings';
+import { Account } from './screens/Account';
 import { Exam, ExamResult } from './screens/Exam';
 import { Drive } from './screens/Drive';
 import { useUpdate, restartNow, installApk, dismissUpdate } from './lib/update';
 import { isNative } from './lib/tts';
 import { PLAY } from './lib/build';
 import { track } from './lib/sync';
+import { useAccount } from './lib/account';
+import { CircleUser } from 'lucide-react';
 
 function UpdateBanner() {
   if (PLAY) return null; // the Play build is updated by the store
@@ -60,6 +63,7 @@ const NAV: [string, string][] = ([
   ['/drive', 'Drive'],
   ['/coach', 'Coach'],
   ['/playbook', 'Playbook'],
+  ['/account', 'Account'],
   ['/settings', 'Settings'],
 ] as [string, string][]).filter((n) => isNative || n[0] !== '/drive');
 
@@ -79,6 +83,7 @@ function Screen() {
     case 'playbook': return <Playbook />;
     case 'settings': return <Settings />;
     case 'setup': return <Setup />;
+    case 'account': return <Account />;
     case 'exam': return b === 'result' ? <ExamResult id={c} /> : <Exam />;
     case 'drive': return isNative ? <Drive /> : <Head title="Not found" back="/" />;
     default: return <Head title="Not found" back="/" />;
@@ -97,6 +102,7 @@ export function App() {
   const { path, parts } = useRoute();
   useEffect(() => { document.title = `CELPIP Coach${parts[0] ? ` · ${parts[0]}` : ''}`; }, [parts]);
   useEffect(() => { track('screen', path || '/'); }, [path]);
+  const acc = useAccount();
   let section = `/${parts[0] || ''}`;
   if (section === '/history') section = '/coach';
   if (section === '/shadow') section = '/speaking';
@@ -108,7 +114,7 @@ export function App() {
       <header className="top">
         <Link to="/" className="brand"><b>CELPIP</b> Coach</Link>
         <nav className="menu">
-          {NAV.filter((n) => n[0] !== '/settings').map(([to, name]) => <Link key={to} to={to} className={section === to ? 'on' : ''}>{name}</Link>)}
+          {NAV.filter((n) => n[0] !== '/settings' && n[0] !== '/account').map(([to, name]) => <Link key={to} to={to} className={section === to ? 'on' : ''}>{name}</Link>)}
         </nav>
         <label className="goto">
           <span>Go to:</span>
@@ -117,6 +123,7 @@ export function App() {
             {NAV.map(([to, name]) => <option key={to} value={to}>{name}</option>)}
           </select>
         </label>
+        <Link to="/account" className={`btn set${section === '/account' ? ' on' : ''}`}><CircleUser aria-hidden /> {acc.session ? 'Account' : 'Sign in'}</Link>
         <Link to="/settings" className={`btn primary set${section === '/settings' ? ' on' : ''}`}><Gear /> Settings</Link>
       </header>
       <UpdateBanner />
