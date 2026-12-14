@@ -1,0 +1,13 @@
+name = "celpip-coach-api"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Websites allowed to send events. The local address is the dev server.
+ALLOWED_ORIGINS = "https://behradmoeini.github.io,http://localhost:5199"
+
+# Filled in by `wrangler d1 create celpip-coach` (see README.md in this folder).
+[[d1_databases]]
+binding = "DB"
+database_name = "celpip-coach"
+database_id = "REPLACE_WITH_ID_FROM_d1_create"

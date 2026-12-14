@@ -5,7 +5,7 @@ import { useStore, saveSrs, saveAttempt, newId, addActivity, getState } from '..
 import { review, vocabQueue, vocabStats } from '../lib/coach';
 import { say, hasTts, stopSpeech } from '../lib/tts';
 import { startRecorder, type Recorder } from '../lib/audio';
-import { Head, Link, Progress, useRoute } from '../ui/common';
+import { Head, Link, Progress, useRoute, NextButton, Instruction } from '../ui/common';
 
 const DECKS: { id: Deck; name: string; what: string; ask: string }[] = [
   { id: 'paraphrase', name: 'Paraphrase pairs', what: 'Text wording → the wording an answer option would use. The skill behind the last Listening and Reading marks.', ask: 'Which option says the same thing?' },
@@ -101,11 +101,13 @@ function VocabRound({ onAgain }: { onAgain: () => void }) {
   };
   return (
     <>
-      <div className="topbar"><span className="pill">{d?.name}</span><span className="muted small">{i + 1} / {queue.length}</span></div>
-      <Progress value={i / queue.length} />
-      <div className="card">
-        <div className="muted small">{d?.ask}</div>
-        <div style={{ fontSize: '1.25rem', fontWeight: 650, margin: '8px 0 4px' }}>{item.front}</div>
+      <Head title={`Vocabulary: ${d?.name || ''}`} right={<>
+        <span className="timeleft">Card <b>{i + 1}</b> of <b>{queue.length}</b></span>
+        {picked !== null && <NextButton onClick={() => { setPicked(null); setI(i + 1); }} />}
+      </>} />
+      <Instruction>{d?.ask}</Instruction>
+      <div className="well">
+        <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--ink)', margin: '0 0 6px' }}>{item.front}</div>
         <div className="opts">
           {options.map((o, k) => (
             <button key={o} className={`opt${picked !== null ? (o === item.back ? ' right' : k === picked ? ' wrong' : '') : ''}`} onClick={() => choose(k)}>{o}</button>
@@ -114,7 +116,7 @@ function VocabRound({ onAgain }: { onAgain: () => void }) {
         {picked !== null && (
           <>
             <div className="explain">{item.example}</div>
-            <button className="btn primary" style={{ marginTop: 10 }} autoFocus onClick={() => { setPicked(null); setI(i + 1); }}>Next</button>
+            <button className="btn primary next" style={{ marginTop: 12 }} autoFocus onClick={() => { setPicked(null); setI(i + 1); }}>Next</button>
           </>
         )}
       </div>

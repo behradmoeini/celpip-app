@@ -3,7 +3,7 @@
     {
       "id": "S-t3-01",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "market",
         "items": [
@@ -110,7 +110,7 @@
     {
       "id": "S-t3-02",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "park",
         "items": [
@@ -211,7 +211,7 @@
     {
       "id": "S-t3-03",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "kitchen",
         "items": [
@@ -307,7 +307,7 @@
     {
       "id": "S-t3-04",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "station",
         "items": [
@@ -398,7 +398,7 @@
     {
       "id": "S-t3-05",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "yard",
         "items": [
@@ -505,7 +505,7 @@
     {
       "id": "S-t3-06",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "classroom",
         "items": [
@@ -601,7 +601,7 @@
     {
       "id": "S-t3-07",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "street",
         "items": [
@@ -704,7 +704,7 @@
     {
       "id": "S-t3-08",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "beach",
         "items": [
@@ -811,7 +811,7 @@
     {
       "id": "S-t3-09",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "park",
         "items": [
@@ -918,7 +918,7 @@
     {
       "id": "S-t3-10",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "station",
         "items": [
@@ -1021,7 +1021,7 @@
     {
       "id": "S-t3-11",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "restaurant",
         "items": [
@@ -1124,7 +1124,7 @@
     {
       "id": "S-t3-12",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "office",
         "items": [
@@ -1234,7 +1234,7 @@
     {
       "id": "S-t3-13",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "yard",
         "items": [
@@ -1329,7 +1329,7 @@
     {
       "id": "S-t3-14",
       "task": 3,
-      "prompt": "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture.",
+      "prompt": "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it.",
       "scene": {
         "bg": "park",
         "items": [
@@ -1437,7 +1437,7 @@
     {
       "id": "S-t4-01",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "kitchen",
         "items": [
@@ -1507,7 +1507,7 @@
     {
       "id": "S-t4-02",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "park",
         "items": [
@@ -1573,7 +1573,7 @@
     {
       "id": "S-t4-03",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "street",
         "items": [
@@ -1639,7 +1639,7 @@
     {
       "id": "S-t4-04",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "restaurant",
         "items": [
@@ -1713,7 +1713,7 @@
     {
       "id": "S-t4-05",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "park",
         "items": [
@@ -1792,7 +1792,7 @@
     {
       "id": "S-t4-06",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "store",
         "items": [
@@ -1862,7 +1862,7 @@
     {
       "id": "S-t4-07",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "beach",
         "items": [
@@ -1933,7 +1933,7 @@
     {
       "id": "S-t4-08",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "office",
         "items": [
@@ -2006,7 +2006,7 @@
     {
       "id": "S-t4-09",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "yard",
         "items": [
@@ -2078,7 +2078,7 @@
     {
       "id": "S-t4-10",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "station",
         "items": [
@@ -2144,7 +2144,7 @@
     {
       "id": "S-t4-11",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "classroom",
         "items": [
@@ -2217,7 +2217,7 @@
     {
       "id": "S-t4-12",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "livingroom",
         "items": [
@@ -2282,7 +2282,7 @@
     {
       "id": "S-t4-13",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "market",
         "items": [
@@ -2356,7 +2356,7 @@
     {
       "id": "S-t4-14",
       "task": 4,
-      "prompt": "In this picture, what do you think will most probably happen next?",
+      "prompt": "Look at the picture. What do you expect to happen next?",
       "scene": {
         "bg": "street",
         "items": [

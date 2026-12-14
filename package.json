@@ -26,6 +26,7 @@
     "@capacitor/share": "^7.0.4",
     "@capawesome-team/capacitor-file-opener": "^7.0.1",
     "@capgo/capacitor-updater": "^7.53.0",
+    "@fontsource/fira-sans": "^5.3.1",
     "@google/genai": "^3.7.0",
     "idb-keyval": "^6.3.0",
     "react": "^19.3.1",

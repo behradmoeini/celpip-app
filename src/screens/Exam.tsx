@@ -1,11 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import type { ListeningPart, ReadingPart, SpeakingPrompt, WritingPrompt } from '../content/types';
 import { allListening, allReading, allSpeaking, allWriting, pickFresh, setLabel, speakingById, writingById, listeningById, readingById } from '../lib/content';
 import { useStore, newId, getState, type Attempt } from '../lib/store';
+import { track } from '../lib/sync';
 import { levelFromRaw, SPEAKING_TASKS, WRITING_TASKS } from '../lib/exam';
 import { evaluateSpeaking, evaluateWriting } from '../lib/evaluate';
 import { hasGemini, hasTextModel } from '../lib/ai';
-import { Head, Link, navigate, Busy, BandPill, useFocusMode, bandText } from '../ui/common';
+import { Head, Link, navigate, Busy, BandPill, useFocusMode, bandText, NextButton, Instruction, Points } from '../ui/common';
 import { ListeningRunner } from './Listening';
 import { ReadingRunner } from './Reading';
 import { WritingRunner } from './Writing';
@@ -101,6 +103,11 @@ export function Exam() {
   const [saved, setSaved] = useState<Saved | null>(loadSaved);
   const examId = useRef('');
   useFocusMode(!!steps);
+  // No BACK during an exam: the real test does not let you return to a page.
+  useEffect(() => {
+    document.documentElement.classList.toggle('exam', !!steps);
+    return () => document.documentElement.classList.remove('exam');
+  }, [steps]);
 
   useEffect(() => {
     if (!steps) return;
@@ -119,6 +126,7 @@ export function Exam() {
     const built = build(scope, set);
     if (extra) addUnscored(built, scope, set);
     store(examId.current, built, 0);
+    track('exam_started', examId.current, { scope, steps: built.length, extra: !!extra });
     setSaved(null);
     setI(0);
     setSteps(built);
@@ -129,12 +137,13 @@ export function Exam() {
     const built = saved.steps.map(unpack);
     if (built.some((x) => !x)) { clearSaved(); setSaved(null); setErr('That exam used content that is no longer on this device, so it cannot be resumed.'); return; }
     examId.current = saved.examId;
+    track('exam_resumed', saved.examId, { at: saved.i, steps: built.length });
     setI(saved.i);
     setSteps(built as Step[]);
     setSaved(null);
     window.scrollTo(0, 0);
   };
-  const end = () => { const id = examId.current; clearSaved(); setSteps(null); navigate(`/exam/result/${id}`); };
+  const end = () => { const id = examId.current; track('exam_finished', id, { steps: steps?.length, reached: i + 1 }); clearSaved(); setSteps(null); navigate(`/exam/result/${id}`); };
   const next = () => {
     window.scrollTo(0, 0);
     if (steps && i + 1 >= steps.length) end();
@@ -150,23 +159,28 @@ export function Exam() {
   if (steps) {
     const s = steps[i];
     const key = `${examId.current}-${i}`;
+    // The step count and the way out sit in the bottom strip, where the test keeps its controls.
+    const slot = document.getElementById('foot-note');
+    const examRow = (
+      <span className="row small">
+        <span>Exam · step {i + 1} of {steps.length}</span>
+        <button className="link" onClick={() => { if (confirm('Abandon this exam? Finished parts stay in your history.')) end(); }}>Abandon</button>
+      </span>
+    );
     return (
       <>
-        <div className="row between small muted" style={{ marginBottom: 4 }}>
-          <span>Exam · step {i + 1} of {steps.length}</span>
-          <button className="link" onClick={() => { if (confirm('Abandon this exam? Finished parts stay in your history.')) end(); }}>Abandon</button>
-        </div>
         {s.kind === 'intro' && (
-          <div className="card center">
-            <h1>{s.title}</h1>
-            <p style={{ margin: '12px 0' }}>{s.text}</p>
-            <button className="btn primary big" onClick={next}>Begin {s.title}</button>
-          </div>
+          <>
+            <Head title={`${s.title} Test`} right={<NextButton onClick={next} />} />
+            <Instruction>{s.title} Test Instructions</Instruction>
+            <Points items={[s.text, 'You cannot go back to a page after you leave it.', 'Click NEXT to begin.']} />
+          </>
         )}
         {s.kind === 'listening' && <ListeningRunner key={key} part={s.part} mode="exam" examId={s.unscored ? unscoredId(examId.current) : examId.current} exam onDone={next} />}
         {s.kind === 'reading' && <ReadingRunner key={key} part={s.part} mode="exam" examId={s.unscored ? unscoredId(examId.current) : examId.current} exam onDone={next} />}
         {s.kind === 'writing' && <WritingRunner key={key} prompt={s.prompt} mode="exam" examId={examId.current} exam onDone={next} />}
         {s.kind === 'speaking' && <SpeakingRunner key={key} prompt={s.prompt} mode="exam" examId={examId.current} exam onDone={next} />}
+        {slot ? createPortal(examRow, slot) : examRow}
       </>
     );
   }
@@ -187,7 +201,7 @@ export function Exam() {
           <div className="muted small">Started {new Date(saved.ts).toLocaleString()}. Step {saved.i + 1} of {saved.steps.length}. The part that was open starts again from its beginning.</div>
           <div className="row" style={{ marginTop: 8 }}>
             <button className="btn primary" onClick={resume}>Resume</button>
-            <button className="btn" onClick={() => { const id = saved.examId; clearSaved(); setSaved(null); navigate(`/exam/result/${id}`); }}>End it and see results</button>
+            <button className="btn" onClick={() => { const id = saved.examId; track('exam_finished', id, { steps: saved.steps.length, reached: saved.i, early: true }); clearSaved(); setSaved(null); navigate(`/exam/result/${id}`); }}>End it and see results</button>
           </div>
         </div>
       )}

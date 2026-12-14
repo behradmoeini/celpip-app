@@ -4,6 +4,7 @@ import { useStore, getState, saveSettings, saveProfile, exportData, importData, 
 import { testGemini, testClaude, listModels, KNOWN_MODELS, type ModelRole } from '../lib/ai';
 import { allListening, allReading, allSpeaking, allWriting, vocab, shadow } from '../lib/content';
 import { isNative } from '../lib/tts';
+import { syncOn, deviceId, forgetOnServer } from '../lib/sync';
 import { Head, Busy } from '../ui/common';
 import { PLAY } from '../lib/build';
 import { useAds, openPrivacyOptions } from '../lib/ads-state';
@@ -72,7 +73,7 @@ export function Settings() {
 
       <div className="card">
         <h2>AI keys</h2>
-        <p className="muted small">Keys are stored only on this device and sent only to the provider. The app has no server. Without keys everything except AI feedback and generation still works.</p>
+        <p className="muted small">Keys are stored only on this device and sent only to the provider{syncOn ? ', never to our server' : '. The app has no server'}. Without keys everything except AI feedback and generation still works.</p>
         <label>Gemini API key: speech feedback from the audio, transcripts, generation, illustrations</label>
         <div className="row">
           <input className="grow" style={{ width: 'auto' }} type="password" value={settings.geminiKey} placeholder="from aistudio.google.com" onChange={(e) => saveSettings({ geminiKey: e.target.value.trim() })} autoComplete="off" />
@@ -107,7 +108,7 @@ export function Settings() {
         <h2>Practice</h2>
         <label className="check"><input type="checkbox" checked={settings.hideStems} onChange={(e) => saveSettings({ hideStems: e.target.checked })} /> Listening Parts 1–3: hide the question text (as in the real test)</label>
         <label className="check" style={{ marginTop: 10 }}><input type="checkbox" checked={settings.hdVoices} onChange={(e) => saveSettings({ hdVoices: e.target.checked })} /> Generated listening: use Gemini voices when a part has one or two speakers</label>
-        <label>Device voice speed (drive mode, generated listening): {settings.ttsRate.toFixed(2)}×</label>
+        <label>Device voice speed ({isNative ? 'drive mode, ' : ''}generated listening): {settings.ttsRate.toFixed(2)}×</label>
         <input type="range" min={0.8} max={1.3} step={0.05} value={settings.ttsRate} onChange={(e) => saveSettings({ ttsRate: +e.target.value })} style={{ width: '100%' }} />
       </div>
 
@@ -170,9 +171,15 @@ export function Settings() {
           <button className="btn" onClick={doPaste}>Import pasted text</button>
           <input ref={file} type="file" accept="application/json" hidden onChange={(e) => doImport(e.target.files?.[0])} />
           <button className="btn danger" onClick={() => { if (confirm('Delete all attempts, recordings, generated content, settings and keys on this device?')) wipeAll(); }}>Erase everything</button>
+          {syncOn && <button className="btn danger" onClick={async () => {
+            if (!confirm('Delete everything this device has sent to the server? What is on this device stays.')) return;
+            const ok = await forgetOnServer();
+            setMsg((m) => ({ ...m, data: ok ? 'Deleted from the server.' : 'The server could not be reached. Try again later.' }));
+          }}>Delete my data on the server</button>}
         </div>
         {msg.data && <div className="small" style={{ marginTop: 6 }}>{msg.data}</div>}
         <p className="muted small" style={{ marginTop: 8 }}>Exports contain attempts, feedback, generated content and progress. Recordings stay on the device. {isNative ? 'Android app.' : 'Web app.'} Version 1.3.</p>
+        {syncOn && <p className="muted small" style={{ marginTop: 6 }}>What you do in the app (screens opened, attempts and their results, settings) is sent to our server so that we can keep it working well. Recordings and your API keys are never sent. <a href="privacy.html" target="_blank" rel="noreferrer">Privacy</a>. Device id: <code>{deviceId()}</code></p>}
       </div>
     </>
   );

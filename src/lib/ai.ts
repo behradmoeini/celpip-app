@@ -3,6 +3,7 @@
 // Claude: writing evaluation and content generation when an Anthropic key is present (Claude takes no audio).
 import type { SpeakingPrompt, WritingPrompt } from '../content/types';
 import { getState } from './store';
+import { track } from './sync';
 import { blobToBase64, base64ToBlob, type Metrics } from './audio';
 import { DIMENSIONS_S, DIMENSIONS_W, SPEAKING_TASKS, WRITING_TASKS } from './exam';
 
@@ -77,6 +78,9 @@ function explain(e: unknown, who: string): AiError {
   if (e instanceof AiError) return e;
   const err = e as { status?: number; message?: string };
   const m = err?.message || String(e);
+  const why = err?.status === 401 || err?.status === 403 || /api key|permission|unauth/i.test(m) ? 'key'
+    : err?.status === 429 || /quota|rate/i.test(m) ? 'quota' : /fetch|network|Failed to/i.test(m) ? 'network' : 'other';
+  track('ai_failed', '', { who, why, status: err?.status });
   if (err?.status === 401 || err?.status === 403 || /api key|permission|unauth/i.test(m)) return new AiError(`${who} rejected the API key (${m.slice(0, 160)}).`);
   if (err?.status === 429 || /quota|rate/i.test(m)) return new AiError(`${who} rate limit or quota reached. Try again later.`);
   if (/fetch|network|Failed to/i.test(m)) return new AiError(`${who} could not be reached. Check the connection.`);

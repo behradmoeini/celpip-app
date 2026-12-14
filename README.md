@@ -15,15 +15,31 @@ All content is original. Nothing is copied from official CELPIP materials. Level
 | Vocabulary | 330 items in 7 decks, spaced repetition |
 | Shadowing | 80 model sentences |
 | Exam mode | Full test or one section, test order, no pause, no replay |
-| Drive mode | Audio only: listening, speaking, vocabulary, shadowing |
+| Drive mode | Audio only: listening, speaking, vocabulary, shadowing. Android app only; the website does not show it |
 | Coach | Weak cells per task and dimension, error log, readiness, next actions |
 | Generator | New listening, reading, speaking and writing items on demand; listening and reading items are kept only if a second model reproduces the whole answer key without seeing it |
 
 Research and design notes: `docs/CELPIP-12-PLAYBOOK.md`, `docs/APP-DESIGN.md`, `docs/API-NOTES.md`, `docs/research/`.
 
+## Look and first run
+
+The screens follow the layout of the computer-delivered test so that the real thing feels familiar: one white panel with a
+grey title strip (title on the left, time remaining and NEXT on the right), blue instruction lines, the text to read on grey
+and the answers on pale blue, a grey box for Playing, Preparation Time and Recording, and BACK in the strip at the bottom.
+Only the layout is followed. No official text, question, recording, picture or logo is used anywhere, and instructions are in
+the app's own words. The font is Fira Sans (SIL Open Font License), bundled with the app.
+
+A new person first gets two set-up pages: creating a Gemini API key (with a link to Google AI Studio; declining shows what
+will be missing before continuing), then the scores from their last test. `#/setup` shows the key page again later.
+
 ## AI keys
 
-The app has no server. AI features use keys you enter in Settings; they are stored on the device only.
+AI features use keys you enter in Settings; they are stored on the device only and never sent to our server.
+
+The website can report what people do in it to a small server (`server-events/`, Cloudflare Worker + D1): which screens
+they open, attempts and their results, settings, errors. It is on only when the build has `VITE_SYNC_URL`; see
+`server-events/README.md` and `docs/SERVER-SYNC.md`. Recordings and the text people write are not sent. The Android app
+sends nothing yet.
 
 - Gemini key (required for speaking feedback, transcription, HD voices, images): https://aistudio.google.com/apikey
 - Anthropic key (optional; used for writing feedback and item generation when present): https://console.anthropic.com/

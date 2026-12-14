@@ -6,7 +6,7 @@ import { useStore, saveAttempt, newId, addActivity, type Attempt, type Mode } fr
 import { hasTextModel, AiError } from '../lib/ai';
 import { evaluateWriting } from '../lib/evaluate';
 import { generateWriting, canGenerate } from '../lib/generate';
-import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Busy, BandPill, useRoute, BackButton } from '../ui/common';
+import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, NextButton, Instruction, Points, Busy, BandPill, useRoute } from '../ui/common';
 import { WritingFeedbackView } from '../ui/feedback';
 
 const wc = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
@@ -90,26 +90,29 @@ export function WritingTask({ task }: { task: number }) {
   );
 }
 
+/** What the task asks for: the instruction line, then the points to cover or the two options. */
+function WritingAsk({ p }: { p: WritingPrompt }) {
+  return p.task === 1 ? (
+    <>
+      <Instruction>Write an email of about 150–200 words to {p.recipient}. In your email:</Instruction>
+      <ul style={{ margin: '0 0 16px', paddingLeft: 26 }}>{p.bullets!.map((b) => <li key={b}>{b}</li>)}</ul>
+    </>
+  ) : (
+    <>
+      <Instruction>Pick the option you prefer and explain why, in about 150–200 words.</Instruction>
+      <div className="optcard"><b>Option A:</b> {p.optionA}</div>
+      <div className="optcard" style={{ marginBottom: 16 }}><b>Option B:</b> {p.optionB}</div>
+    </>
+  );
+}
+
 export function WritingPromptView({ p }: { p: WritingPrompt }) {
   return (
     <div className="card">
-      <div className="muted small">Task {p.task}: {WRITING_TASKS[p.task].name}</div>
+      <div className="muted small">Writing Task {p.task}: {WRITING_TASKS[p.task].name}</div>
       <p style={{ marginTop: 6 }}>{p.scenario}</p>
-      {p.task === 1 ? (
-        <>
-          <p>In about 150–200 words, write an email to <b>{p.recipient}</b>. Your email should do the following things:</p>
-          <ul style={{ margin: 0, paddingLeft: 20 }}>{p.bullets!.map((b) => <li key={b}>{b}</li>)}</ul>
-        </>
-      ) : (
-        <>
-          <p><b>{p.surveyTitle}</b></p>
-          <p>Choose the option that you prefer. Explain the reasons for your choice. Write about 150–200 words.</p>
-          <div className="grid g2 stack">
-            <div className="optcard"><b>Option A:</b> {p.optionA}</div>
-            <div className="optcard"><b>Option B:</b> {p.optionB}</div>
-          </div>
-        </>
-      )}
+      {p.task === 2 && <p><b>{p.surveyTitle}</b></p>}
+      <WritingAsk p={p} />
     </div>
   );
 }
@@ -137,34 +140,41 @@ export function WritingRunner({ prompt, mode, examId, micro, redoTarget, exam, o
   const left = useCountdown(total, started, submit);
   const words = wc(text);
   const range = micro ? [60, 90] : WRITING_WORDS;
+  const title = `Writing Task ${prompt.task}: ${WRITING_TASKS[prompt.task].name}`;
   if (!started) {
     return (
-      <div className="card">
-        <div className="muted small">Task {prompt.task}: {WRITING_TASKS[prompt.task].name}</div>
-        <p style={{ marginTop: 6 }}>{micro
-          ? 'Five minutes. Write only the opening: greeting, purpose, and your first point with one concrete detail (60–90 words). The prompt appears when you start.'
-          : `${WRITING_TASKS[prompt.task].minutes} minutes, 150–200 words. The prompt appears when you start and the response is submitted when time runs out.`}</p>
-        {redoTarget && <p><b>This rewrite, change one thing:</b> {redoTarget}</p>}
-        <button className="btn primary big" onClick={() => { t0.current = Date.now(); setStarted(true); }}>Start</button>
-      </div>
+      <>
+        <Head title={title} right={<NextButton onClick={() => { t0.current = Date.now(); setStarted(true); }} />} />
+        <Instruction>Writing Task {prompt.task} Instructions</Instruction>
+        <Points items={micro ? [
+          'You have 5 minutes. Write only the opening: the greeting, your purpose, and your first point with one concrete detail (60–90 words).',
+          'The task appears when you start. Click NEXT to begin.',
+        ] : [
+          `You have ${WRITING_TASKS[prompt.task].minutes} minutes to write about 150–200 words.`,
+          'Watch the timer in the top right corner. When the time is up, your response is submitted as it is.',
+          'The task appears when you start. Click NEXT to begin.',
+          redoTarget ? <>This rewrite, change one thing: {redoTarget}</> : null,
+        ]} />
+      </>
     );
   }
   return (
     <>
-      <div className="topbar">
-        <span className={`pill ${words >= range[0] && words <= range[1] ? 'good' : words > range[1] ? 'warn' : ''}`}>{words} words · aim {range[0]}–{range[1]}</span>
-        <TimerBadge left={left} lowAt={120} />
-      </div>
-      {redoTarget && <div className="card tight" style={{ borderColor: 'var(--accent)' }}><b>Change one thing:</b> {redoTarget}</div>}
-      <div className="split">
-        <div className="pane"><WritingPromptView p={prompt} /></div>
-        <div>
+      <Head title={title} right={<><TimerBadge left={left} /><NextButton onClick={submit} disabled={words < 20} /></>} />
+      <div className="split third fit">
+        <div className="pane">
+          <Instruction>Read this information.</Instruction>
+          <p>{prompt.scenario}</p>
+          {prompt.task === 2 && <p><b>{prompt.surveyTitle}</b></p>}
+          {redoTarget && <p><b>Change one thing:</b> {redoTarget}</p>}
+        </div>
+        <div className="pane blue">
+          <WritingAsk p={prompt} />
           <textarea value={text} onChange={(e) => setText(e.target.value)} spellCheck autoCorrect="off" autoCapitalize="sentences" autoFocus
-            placeholder="Write your response here." />
-          <div className="row between" style={{ marginTop: 8 }}>
-            <span className="muted small">Spell check underlines only, as in the test. No autocorrect.</span>
-            {!exam && <button className="btn primary" disabled={words < 20} onClick={submit}>Submit</button>}
-            {exam && <button className="btn" disabled={words < 20} onClick={submit}>Submit and continue</button>}
+            aria-label="Your response" style={{ minHeight: 330 }} />
+          <div className="row between small" style={{ marginTop: 6 }}>
+            <span>Number of words: <b>{words}</b>{(words < range[0] || words > range[1]) && words > 0 ? <span className="muted"> · aim for {range[0]}–{range[1]}</span> : null}</span>
+            <span className="muted">Spell check underlines only, as in the test.</span>
           </div>
         </div>
       </div>
@@ -228,7 +238,6 @@ export function WritingPage({ id }: { id: string }) {
   const done = current ? attempts.find((a) => a.id === current) : undefined;
   return !current ? (
     <>
-      <BackButton to="/writing" label="Writing" />
       <WritingRunner key={`${id}-${run}-${micro}`} prompt={prompt} mode={micro ? 'quick' : 'section'} micro={micro} redoTarget={target} onDone={(a) => setCurrent(a.id)} />
       {mine.length > 0 && (
         <div className="card">
@@ -244,11 +253,10 @@ export function WritingPage({ id }: { id: string }) {
     </>
   ) : (
     <>
-      <Head title="Response submitted" />
-      <div className="row" style={{ margin: '10px 0' }}>
-        <button className="btn primary" onClick={() => { setTarget(done?.wfeedback?.redoTarget); setCurrent(null); setRun((r) => r + 1); window.scrollTo(0, 0); }}>Rewrite this task{done?.wfeedback ? ' with the target' : ''}</button>
-        <Link className="btn" to="/writing">Done</Link>
-      </div>
+      <Head title={`Writing Task ${prompt.task}: ${WRITING_TASKS[prompt.task].name} - Your response`} right={<>
+        <button className="btn small" onClick={() => { setTarget(done?.wfeedback?.redoTarget); setCurrent(null); setRun((r) => r + 1); window.scrollTo(0, 0); }}>Rewrite this task{done?.wfeedback ? ' with the target' : ''}</button>
+        <Link className="btn primary next" to="/writing">Done</Link>
+      </>} />
       <WritingPromptView p={prompt} />
       <WritingResult id={current} autoEval />
     </>

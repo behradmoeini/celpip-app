@@ -7,7 +7,7 @@ import { startRecorder, analyse, beep, type Recorder, type Metrics } from '../li
 import { hasGemini, generateImage, TASK_MOVES, AiError } from '../lib/ai';
 import { evaluateSpeaking } from '../lib/evaluate';
 import { generateSpeaking, canGenerate } from '../lib/generate';
-import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Progress, SceneView, Card, Busy, BandPill, useRoute, BackButton } from '../ui/common';
+import { Head, Link, navigate, useCountdown, useFocusMode, NextButton, Instruction, Points, StatusBox, SceneView, Card, Busy, BandPill, useRoute } from '../ui/common';
 import { MetricsView, SpeakingFeedbackView, Recording } from '../ui/feedback';
 
 const counts = (attempts: Attempt[]) => {
@@ -54,6 +54,11 @@ export function SpeakingTask({ task }: { task: number }) {
   const c = counts(attempts);
   if (!t) return <Head title="Unknown task" back="/speaking" />;
   const next = pickFresh(prompts, c);
+  // Picture tasks all share one instruction line, so the list names the picture instead.
+  const label = (p: SpeakingPrompt) => {
+    const x = p.scene && (p.task === 3 || p.task === 4) ? `Picture: ${p.scene.description.split(/(?<=[.!?])\s/)[0]}` : p.compare ? p.compare.intro : p.prompt;
+    return x.length > 150 ? `${x.slice(0, 150)}…` : x;
+  };
   const gen = async () => {
     setErr('');
     try { const p = await generateSpeaking(task, setBusy); navigate(`/speaking/${p.id}`); }
@@ -81,7 +86,7 @@ export function SpeakingTask({ task }: { task: number }) {
           return (
             <Link key={p.id} to={`/speaking/${p.id}`} className="tile">
               <div className="row between">
-                <span className="s" style={{ color: 'var(--text)' }}>{p.prompt.length > 150 ? `${p.prompt.slice(0, 150)}…` : p.prompt}</span>
+                <span className="s" style={{ color: 'var(--text)' }}>{label(p)}</span>
                 <span className="row">{isGenerated(p.id) && <span className="pill info">generated</span>}{c[p.id] ? <span className="pill">{c[p.id]}×</span> : null}{last && <BandPill band={last.feedback!.overall} />}</span>
               </div>
             </Link>
@@ -117,22 +122,21 @@ export function PromptView({ p, stage, pick, onPick, tools }: {
     catch (e) { setErr((e as Error).message); } finally { setBusy(false); }
   };
   return (
-    <div className="card">
-      <div className="muted small">Task {p.task}: {SPEAKING_TASKS[p.task].name}</div>
+    <div>
       {p.compare ? (
         <>
           {stage !== 'persuade' ? (
             <>
-              <p style={{ marginTop: 6 }}>{p.compare.intro}</p>
+              <Instruction>{p.compare.intro}</Instruction>
               <div className="grid g2">
                 <Card card={p.compare.a} label="Option A" picked={pick === 'a'} onPick={onPick && (() => onPick('a'))} image={isGenerated(p.id) ? undefined : `scenes/${p.id}-a.webp`} />
                 <Card card={p.compare.b} label="Option B" picked={pick === 'b'} onPick={onPick && (() => onPick('b'))} image={isGenerated(p.id) ? undefined : `scenes/${p.id}-b.webp`} />
               </div>
-              {onPick && <div className="muted small" style={{ marginTop: 6 }}>Tap the option you choose. You do not speak yet.</div>}
+              {onPick && <div className="muted small" style={{ marginTop: 6 }}>Click the option you choose. You do not speak yet.</div>}
             </>
           ) : (
             <>
-              <p style={{ marginTop: 6 }}>{p.compare.twist}</p>
+              <Instruction>{p.compare.twist}</Instruction>
               <div className="grid g2">
                 <Card card={pick === 'b' ? p.compare.b : p.compare.a} label="Your choice" picked image={isGenerated(p.id) ? undefined : `scenes/${p.id}-${pick === 'b' ? 'b' : 'a'}.webp`} />
                 <Card card={p.compare.c} label="Their suggestion" image={isGenerated(p.id) ? undefined : `scenes/${p.id}-c.webp`} />
@@ -141,7 +145,7 @@ export function PromptView({ p, stage, pick, onPick, tools }: {
           )}
         </>
       ) : (
-        <p style={{ marginTop: 6, fontSize: '1.05rem' }}>{p.prompt}</p>
+        <Instruction>{p.prompt}</Instruction>
       )}
       {p.choices && (
         <div className="grid" style={{ gap: 8 }}>
@@ -239,45 +243,46 @@ export function SpeakingRunner({ prompt, mode, examId, redoTarget, exam, onDone 
   useEffect(() => { if (exam && phase !== 'ready') { /* exam starts without a tap; microphone was granted at exam start */ } }, [exam, phase]);
 
   const stage = phase === 'choose' || phase === 'ready' ? 'choose' : 'persuade';
+  const waiting = phase === 'ready' || phase === 'error';
+  const secs = (n: number) => `${n} seconds`;
   return (
     <>
-      <div className="topbar">
-        <div>
-          {phase === 'ready' && <b>Ready</b>}
-          {phase === 'choose' && <b>Choose an option</b>}
-          {phase === 'prep' && <b>Preparation</b>}
-          {phase === 'speak' && <b><span className="recdot" /> Recording</b>}
-          {phase === 'saving' && <b>Saving…</b>}
-        </div>
-        {phase === 'choose' && <TimerBadge left={chooseLeft} lowAt={10} />}
-        {phase === 'prep' && <TimerBadge left={prepLeft} lowAt={5} />}
-        {phase === 'speak' && <TimerBadge left={speakLeft} lowAt={10} />}
-      </div>
-      {phase === 'prep' && <Progress value={1 - prepLeft / t.prep} />}
-      {phase === 'speak' && <><Progress value={1 - speakLeft / t.speak} rec /><div className="meter" style={{ marginTop: 6 }}><i style={{ width: `${level * 100}%` }} /></div></>}
+      <Head title={`Speaking Task ${prompt.task}: ${t.name}`} right={<>
+        <span className="timeleft">Preparation: <b>{secs(t.prep)}</b> Recording: <b>{secs(t.speak)}</b></span>
+        {waiting && <NextButton onClick={begin} />}
+        {phase === 'choose' && !exam && <NextButton onClick={() => setPhase('prep')} disabled={!pick} />}
+        {phase === 'prep' && !exam && <NextButton onClick={startSpeak} />}
+        {phase === 'speak' && !exam && <NextButton onClick={finish} />}
+      </>} />
 
-      {redoTarget && phase !== 'saving' && (
-        <div className="card tight" style={{ borderColor: 'var(--accent)' }}><b>This attempt, change one thing:</b> {redoTarget}</div>
-      )}
-
-      {phase === 'ready' && !exam ? (
-        <div className="card">
-          <div className="muted small">Task {prompt.task}: {t.name}</div>
-          <p style={{ marginTop: 6 }}>The prompt appears when you start, as in the test. {prompt.compare ? `${TASK5_CHOOSE} s to choose, then ` : ''}{t.prep} s to prepare, {t.speak} s to speak.</p>
-        </div>
+      {waiting && !exam ? (
+        <>
+          <Instruction>Speaking Task {prompt.task} Instructions</Instruction>
+          <Points items={[
+            `The task appears when you start. ${prompt.compare ? `You have ${TASK5_CHOOSE} seconds to choose an option, then ` : 'You have '}${t.prep} seconds to prepare and ${t.speak} seconds to speak.`,
+            'Recording starts by itself when the preparation time ends, and stops when the recording time ends.',
+            'Click NEXT to begin. Your browser may ask to use the microphone.',
+            redoTarget ? <>This attempt, change one thing: {redoTarget}</> : null,
+          ]} />
+        </>
       ) : (
-        <PromptView p={prompt} stage={prompt.compare ? stage : undefined} pick={pick} onPick={phase === 'choose' ? setPick : undefined} tools={!exam} />
+        <>
+          <PromptView p={prompt} stage={prompt.compare ? stage : undefined} pick={pick} onPick={phase === 'choose' ? setPick : undefined} tools={!exam} />
+          <hr />
+          {phase === 'choose' && <StatusBox icon="clock" title="Selection Time" value={Math.ceil(chooseLeft)} />}
+          {phase === 'prep' && <StatusBox icon="clock" title="Preparation Time" value={Math.ceil(prepLeft)} />}
+          {phase === 'speak' && (
+            <StatusBox icon="mic" title="Recording..." progress={1 - speakLeft / t.speak}>
+              <div className="meter"><i style={{ width: `${level * 100}%` }} /></div>
+            </StatusBox>
+          )}
+          {phase === 'saving' && <Busy text="Measuring pauses, rate and pitch…" />}
+          {redoTarget && phase !== 'saving' && <p className="center"><b>This attempt, change one thing:</b> {redoTarget}</p>}
+          {phase === 'prep' && <p className="muted small center">Keywords only. A written sentence gets read aloud.</p>}
+        </>
       )}
 
       {err && <div className="err" style={{ margin: '8px 0' }}>{err}</div>}
-      <div className="row" style={{ marginTop: 10 }}>
-        {(phase === 'ready' || phase === 'error') && <button className="btn primary big" onClick={begin}>Start</button>}
-        {phase === 'choose' && !exam && <button className="btn" disabled={!pick} onClick={() => setPhase('prep')}>Continue</button>}
-        {phase === 'prep' && !exam && <button className="btn" onClick={startSpeak}>Start speaking now</button>}
-        {phase === 'speak' && !exam && <button className="btn" onClick={finish}>Finish</button>}
-        {phase === 'saving' && <Busy text="Measuring pauses, rate and pitch…" />}
-      </div>
-      {phase === 'prep' && <div className="muted small" style={{ marginTop: 8 }}>Keywords only. A written sentence gets read aloud.</div>}
     </>
   );
 }
@@ -357,7 +362,6 @@ export function SpeakingPage({ id }: { id: string }) {
     <div>
       {!current ? (
         <>
-          <BackButton to={`/speaking/task/${prompt.task}`} label={`Task ${prompt.task}`} />
           <SpeakingRunner key={`${id}-${run}`} prompt={prompt} mode="section" redoTarget={target} onDone={(a) => setCurrent(a.id)} />
           {mine.length > 0 && (
             <div className="card">
@@ -374,12 +378,11 @@ export function SpeakingPage({ id }: { id: string }) {
         </>
       ) : (
         <>
-          <Head title={`Attempt ${mine.length} at this prompt`} sub="Same-prompt repetition is where fluency gains hold. Two to four passes, one change per pass." />
-          <div className="row" style={{ margin: '10px 0' }}>
-            <button className="btn primary" onClick={redo}>Redo this prompt{done?.feedback ? ' with the target' : ''}</button>
-            {next && <Link className="btn" to={`/speaking/${next.id}`}>Next prompt</Link>}
-            <Link className="btn" to={`/speaking/task/${prompt.task}`}>Done</Link>
-          </div>
+          <Head title={`Speaking Task ${prompt.task}: ${SPEAKING_TASKS[prompt.task].name} - Attempt ${mine.length}`} sub="Same-prompt repetition is where fluency gains hold. Two to four passes, one change per pass." right={<>
+            <button className="btn small" onClick={redo}>Redo this prompt{done?.feedback ? ' with the target' : ''}</button>
+            {next && <Link className="btn small" to={`/speaking/${next.id}`}>Next prompt</Link>}
+            <Link className="btn primary next" to={`/speaking/task/${prompt.task}`}>Done</Link>
+          </>} />
           <PromptView p={prompt} stage="persuade" />
           <SpeakingResult id={current} autoEval />
         </>

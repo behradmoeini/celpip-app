@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef } from 'react';
+import { useEffect } from 'react';
 import { useStore } from './lib/store';
-import { useRoute, Link, Head } from './ui/common';
-import { Home } from './screens/Home';
+import { useRoute, Link, Head, navigate, goBack } from './ui/common';
+import { Home, Setup } from './screens/Home';
 import { SpeakingHome, SpeakingTask, SpeakingPage } from './screens/Speaking';
 import { WritingHome, WritingTask, WritingPage } from './screens/Writing';
 import { ListeningHome, ListeningPage } from './screens/Listening';
@@ -14,6 +14,7 @@ import { Drive } from './screens/Drive';
 import { useUpdate, restartNow, installApk, dismissUpdate } from './lib/update';
 import { isNative } from './lib/tts';
 import { PLAY } from './lib/build';
+import { track } from './lib/sync';
 
 function UpdateBanner() {
   if (PLAY) return null; // the Play build is updated by the store
@@ -47,51 +48,20 @@ function SelfUpdateBanner() {
   return null;
 }
 
-// Short labels replace the full ones only when a phone's width and font size leave no room for the full words.
-const SHORT: Record<string, string> = { Speaking: 'Speak', Writing: 'Write', Listening: 'Listen', Reading: 'Read' };
-
-function useTightNav() {
-  const ref = useRef<HTMLElement>(null);
-  useLayoutEffect(() => {
-    const nav = ref.current; if (!nav) return;
-    const fit = () => {
-      nav.classList.remove('tight');
-      const over = [...nav.querySelectorAll<HTMLElement>('a .full')].some((el) => el.offsetParent && el.scrollWidth > el.clientWidth + 1);
-      nav.classList.toggle('tight', over);
-    };
-    fit(); addEventListener('resize', fit); document.fonts?.ready.then(fit);
-    return () => removeEventListener('resize', fit);
-  }, []);
-  return ref;
-}
-
-const NAV: [string, string, string, string][] = [
-  ['/', '🏠', 'Home', ''],
-  ['/speaking', '🎙️', 'Speaking', ''],
-  ['/writing', '✍️', 'Writing', ''],
-  ['/listening', '🎧', 'Listening', ''],
-  ['/reading', '📖', 'Reading', ''],
-  ['/vocab', '🔤', 'Vocabulary', 'wide'],
-  ['/exam', '📝', 'Exam', 'wide'],
-  ['/drive', '🚗', 'Drive', 'wide'],
-  ['/coach', '📊', 'Coach', 'wide'],
-  ['/playbook', '📘', 'Playbook', 'wide'],
-  ['/settings', '⚙️', 'Settings', 'wide'],
-  ['/more', '☰', 'More', 'narrow'],
-];
-
-function More() {
-  return (
-    <>
-      <Head title="More" />
-      <div className="grid g2">
-        {NAV.filter((n) => n[3] === 'wide').map(([to, ico, name]) => (
-          <Link key={to} to={to} className="tile"><div className="big">{ico}</div><div className="t">{name}</div></Link>
-        ))}
-      </div>
-    </>
-  );
-}
+// Menu in test order. Drive mode is for the Android app only; the website does not offer it.
+const NAV: [string, string][] = ([
+  ['/', 'Home'],
+  ['/listening', 'Listening'],
+  ['/reading', 'Reading'],
+  ['/writing', 'Writing'],
+  ['/speaking', 'Speaking'],
+  ['/vocab', 'Vocabulary'],
+  ['/exam', 'Exam'],
+  ['/drive', 'Drive'],
+  ['/coach', 'Coach'],
+  ['/playbook', 'Playbook'],
+  ['/settings', 'Settings'],
+] as [string, string][]).filter((n) => isNative || n[0] !== '/drive');
 
 function Screen() {
   const { parts } = useRoute();
@@ -108,32 +78,58 @@ function Screen() {
     case 'history': return <History id={b} />;
     case 'playbook': return <Playbook />;
     case 'settings': return <Settings />;
+    case 'setup': return <Setup />;
     case 'exam': return b === 'result' ? <ExamResult id={c} /> : <Exam />;
-    case 'drive': return <Drive />;
-    case 'more': return <More />;
+    case 'drive': return isNative ? <Drive /> : <Head title="Not found" back="/" />;
     default: return <Head title="Not found" back="/" />;
   }
 }
+
+const Gear = () => (
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="12" cy="12" r="3" />
+    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+  </svg>
+);
 
 export function App() {
   const { ready } = useStore();
   const { path, parts } = useRoute();
   useEffect(() => { document.title = `CELPIP Coach${parts[0] ? ` · ${parts[0]}` : ''}`; }, [parts]);
-  const section = `/${parts[0] || ''}`;
-  const moreOn = ['/vocab', '/exam', '/drive', '/coach', '/playbook', '/settings', '/more', '/history', '/shadow'].includes(section);
-  const navRef = useTightNav();
+  useEffect(() => { track('screen', path || '/'); }, [path]);
+  let section = `/${parts[0] || ''}`;
+  if (section === '/history') section = '/coach';
+  if (section === '/shadow') section = '/speaking';
+  const home = parts.length === 0;
+  // BACK returns to the screen you came from; opened directly on an inner page, it goes one level up.
+  const up = parts.length > 1 ? `/${parts[0]}` : '/';
   return (
     <div className="shell">
-      <nav className="nav" ref={navRef}>
-        <span className="brand">CELPIP Coach</span>
-        {NAV.map(([to, ico, name, cls]) => (
-          <Link key={to} to={to} className={`${cls} ${(to === '/more' ? moreOn : section === to) ? 'on' : ''}`}><span className="ico">{ico}</span><span className={SHORT[name] ? 'full has-short' : 'full'}>{name}</span>{SHORT[name] && <span className="short" aria-hidden="true">{SHORT[name]}</span>}</Link>
-        ))}
-      </nav>
-      <main className="main" key={path.split('/').slice(0, 3).join('/')}>
-        <UpdateBanner />
-        {ready ? <Screen /> : <div className="muted">Loading…</div>}
-      </main>
+      <header className="top">
+        <Link to="/" className="brand"><b>CELPIP</b> Coach</Link>
+        <nav className="menu">
+          {NAV.filter((n) => n[0] !== '/settings').map(([to, name]) => <Link key={to} to={to} className={section === to ? 'on' : ''}>{name}</Link>)}
+        </nav>
+        <label className="goto">
+          <span>Go to:</span>
+          <select value={NAV.some((n) => n[0] === section) ? section : ''} onChange={(e) => navigate(e.target.value)} aria-label="Go to">
+            {!NAV.some((n) => n[0] === section) && <option value="" disabled>{parts[0] || ''}</option>}
+            {NAV.map(([to, name]) => <option key={to} value={to}>{name}</option>)}
+          </select>
+        </label>
+        <Link to="/settings" className={`btn primary set${section === '/settings' ? ' on' : ''}`}><Gear /> Settings</Link>
+      </header>
+      <UpdateBanner />
+      <div className="panel">
+        <main className="main" key={path.split('/').slice(0, 3).join('/')}>
+          {ready ? <Screen /> : <div className="muted">Loading…</div>}
+        </main>
+        <div className="foot">
+          <span className="note" id="foot-note" />
+          {!home && <button type="button" className="btn primary next back" onClick={() => goBack(up)}>Back</button>}
+        </div>
+      </div>
+      <div className="legal">CELPIP is a trademark of Paragon Testing Enterprises. This site is independent and not affiliated with or endorsed by them.</div>
     </div>
   );
 }

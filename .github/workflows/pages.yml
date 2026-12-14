@@ -26,6 +26,9 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - run: npm run validate
       - run: npm run build
+        env:
+          # Address of the activity server in server-events/ (repository variable SYNC_URL). Empty: the site sends nothing.
+          VITE_SYNC_URL: ${{ vars.SYNC_URL }}
       - name: Publish dist to gh-pages
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

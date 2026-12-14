@@ -19,7 +19,7 @@ const INTERSTITIAL_ID = import.meta.env.VITE_ADMOB_INTERSTITIAL_ID || 'ca-app-pu
 
 const INTERSTITIAL_GAP = 4 * 60 * 1000;
 /** Home and menu screens: the only places a banner shows and an interstitial may appear. */
-const MENU = new Set(['/', '/speaking', '/writing', '/listening', '/reading', '/vocab', '/coach', '/more']);
+const MENU = new Set(['/', '/speaking', '/writing', '/listening', '/reading', '/vocab', '/coach']);
 
 const ready = () => adsState().ready;
 

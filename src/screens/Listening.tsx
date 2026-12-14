@@ -6,7 +6,7 @@ import { useStore, saveAttempt, newId, addActivity, getState, cacheGet, cacheSet
 import { playAudio, say, sleep, isAbort, stopSpeech } from '../lib/tts';
 import { geminiSpeech, hasGemini } from '../lib/ai';
 import { generateListening, canGenerate } from '../lib/generate';
-import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Busy, useRoute, BackButton } from '../ui/common';
+import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, NextButton, Instruction, Points, StatusBox, Busy, useRoute } from '../ui/common';
 
 // ---------- audio ----------
 
@@ -144,6 +144,7 @@ export function ListeningRunner({ part, mode, examId, exam, onDone }: {
   const [rate, setRate] = useState(1);
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const [err, setErr] = useState('');
+  const [noteText, setNoteText] = useState('');
   const ans = useRef(answers);
   ans.current = answers;
   const ctl = useRef<AbortController | null>(null);
@@ -208,79 +209,102 @@ export function ListeningRunner({ part, mode, examId, exam, onDone }: {
   const qNumber = part.sections.slice(0, si).reduce((n, s) => n + s.questions.length, 0) + qi + 1;
   const speaking = turn >= 0 ? part.sections[si].turns[turn]?.s : undefined;
 
+  const title = `Listening Part ${part.part}: ${spec.name}`;
+  const turns = part.sections[si]?.turns.length || 1;
+  const notes = (
+    <div style={{ marginTop: 18 }}>
+      <label style={{ marginTop: 0 }}>Notes (not saved). In the test you get paper: set up your layout before the clip, one column per speaker.</label>
+      <textarea style={{ minHeight: 90 }} spellCheck={false} value={noteText} onChange={(e) => setNoteText(e.target.value)} />
+    </div>
+  );
+  const start = () => { t0.current = Date.now(); setPhase('audio'); };
+
   return (
     <>
-      <div className="topbar">
-        <b>Part {part.part}: {spec.name}</b>
-        {phase === 'q' && <TimerBadge left={qLeft} lowAt={8} />}
-        {phase === 'all' && <TimerBadge left={allLeft} lowAt={30} />}
-      </div>
+      <Head title={title} right={<>
+        {phase === 'q' && <TimerBadge left={qLeft} />}
+        {phase === 'all' && <TimerBadge left={allLeft} />}
+        {phase === 'ready' && <NextButton onClick={start} />}
+        {phase === 'q' && q && answers[q.id] !== undefined && <NextButton onClick={nextQ} />}
+        {phase === 'all' && <NextButton onClick={finish} />}
+      </>} />
       {err && <div className="card" style={{ borderColor: 'var(--bad)' }}><div className="err">{err}</div></div>}
 
       {phase === 'ready' && (
-        <div className="card">
-          <p>{part.context}</p>
-          <p className="muted small">{single
-            ? `You will hear ${part.sections.length > 1 ? `${part.sections.length} sections, each followed by its questions` : 'a conversation, then the questions'}. Each question is spoken once${hide ? ' and its text is not shown' : ''}; 30 seconds each. Nothing replays.`
-            : `You will hear it once. Then all ${all.length} questions appear together with one timer.`}
-            {!part.audio && ' This part is read by the device voice.'}</p>
-          <div className="row">
-            <label style={{ margin: 0 }}>Speed</label>
+        <>
+          <Instruction>Listening Part {part.part} Instructions</Instruction>
+          <Points items={[
+            part.context,
+            single
+              ? `You will hear ${part.sections.length > 1 ? `${part.sections.length} sections, each followed by its questions` : 'a conversation, then the questions'}. Everything plays only once.`
+              : `You will hear it only once. Then all ${all.length} questions appear together with one timer.`,
+            single ? `Each question is spoken once${hide ? ' and its text is not shown' : ''}. You have 30 seconds to answer it.` : null,
+            'Choose the best answer to each question. Click NEXT to begin.',
+          ]} />
+          <div className="row small">
+            <span className="muted">Playback speed (training only{!part.audio ? '; this part is read by the device voice' : ''}):</span>
             <select value={rate} onChange={(e) => setRate(+e.target.value)}>
-              <option value={1}>1× (test speed)</option><option value={1.1}>1.1× (training)</option><option value={1.25}>1.25× (training)</option>
+              <option value={1}>1× (test speed)</option><option value={1.1}>1.1×</option><option value={1.25}>1.25×</option>
             </select>
           </div>
-          <button className="btn primary big" style={{ marginTop: 12 }} onClick={() => { t0.current = Date.now(); setPhase('audio'); }}>Start</button>
-        </div>
+        </>
       )}
 
       {phase === 'audio' && (
-        <div className="card center">
-          {si === 0 && <p className="muted">{part.context}</p>}
-          {part.sections.length > 1 && <div className="pill info">Section {si + 1} of {part.sections.length}</div>}
+        <>
+          <Instruction>Listen to the {part.speakers.length > 1 ? 'conversation' : 'recording'}{part.sections.length > 1 ? ` (section ${si + 1} of ${part.sections.length})` : ''}. You will hear it only once.</Instruction>
+          {si === 0 && <p>{part.context}</p>}
           <Avatars part={part} speaking={speaking} />
-          <div style={{ fontSize: '2.4rem', margin: '14px 0' }}>🎧</div>
-          <div>Listening… <span className="muted small">plays once</span></div>
-        </div>
+          <StatusBox icon="speaker" title="Playing..." progress={turn < 0 ? 0.02 : (turn + 0.5) / turns} />
+          {notes}
+        </>
       )}
 
       {phase === 'q' && q && (
-        <div className="card">
-          <div className="muted small">Question {qNumber} of {all.length}</div>
-          <div className="stem" style={{ margin: '8px 0', fontWeight: 600 }}>{hide ? '🔊 Listen to the question.' : q.stem}</div>
-          <div className="opts">
-            {q.options.map((o, i) => (
-              <button key={i} className={`opt${answers[q.id] === i ? ' sel' : ''}`} onClick={() => setAnswers({ ...answers, [q.id]: i })}>{o}</button>
-            ))}
+        <div className="split fit">
+          <div className="pane">
+            <Instruction>Listen to the question. It plays only once.</Instruction>
+            <StatusBox icon="speaker" title="Playing..." />
+            {notes}
           </div>
-          <button className="btn primary" disabled={answers[q.id] === undefined} onClick={nextQ}>Next</button>
+          <div className="pane blue">
+            <p>Question {qNumber} of {all.length}</p>
+            <Instruction>Choose the best answer.</Instruction>
+            {!hide && <p><b>{q.stem}</b></p>}
+            <div className="opts">
+              {q.options.map((o, i) => (
+                <button key={i} className={`opt${answers[q.id] === i ? ' sel' : ''}`} onClick={() => setAnswers({ ...answers, [q.id]: i })}>{o}</button>
+              ))}
+            </div>
+          </div>
         </div>
       )}
 
       {phase === 'all' && (
-        <div className="card">
-          <Avatars part={part} />
-          {all.map((x, i) => (
-            <div className="q" key={x.id}>
-              <div className="stem">{i + 1}. {x.stem}</div>
-              <select value={answers[x.id] ?? ''} onChange={(e) => setAnswers({ ...answers, [x.id]: +e.target.value })} style={{ marginTop: 6, width: '100%' }}>
-                <option value="" disabled>Choose…</option>
-                {x.options.map((o, j) => <option key={j} value={j}>{o}</option>)}
-              </select>
+        <div className="split fit">
+          <div className="pane">
+            <Instruction>Answer the questions about what you heard. The recording does not play again.</Instruction>
+            <Avatars part={part} />
+            {notes}
+          </div>
+          <div className="pane blue">
+            <Instruction>Complete each statement with the best choice from its drop-down menu (▾).</Instruction>
+            <div className="well">
+              {all.map((x, i) => (
+                <div className="q" key={x.id}>
+                  <span className="stem">{i + 1}. {x.stem}</span>{' '}
+                  <select className={answers[x.id] === undefined ? 'empty' : ''} value={answers[x.id] ?? ''} onChange={(e) => setAnswers({ ...answers, [x.id]: +e.target.value })} aria-label="Choose an answer">
+                    <option value="" disabled />
+                    {x.options.map((o, j) => <option key={j} value={j}>{o}</option>)}
+                  </select>
+                </div>
+              ))}
             </div>
-          ))}
-          <button className="btn primary" style={{ marginTop: 10 }} onClick={finish}>Submit</button>
+          </div>
         </div>
       )}
 
       {phase === 'saving' && <Busy text="Saving…" />}
-
-      {(phase === 'audio' || phase === 'q' || phase === 'all') && (
-        <div className="card tight">
-          <label style={{ marginTop: 0 }}>Notes (not saved). Set up your layout before the clip: one column per speaker.</label>
-          <textarea style={{ minHeight: 90 }} spellCheck={false} />
-        </div>
-      )}
     </>
   );
 }
@@ -354,17 +378,15 @@ export function ListeningPage({ id }: { id: string }) {
   const next = pickFresh(allListening().filter((p) => p.part === part.part && p.id !== id), c);
   return !done ? (
     <>
-      <BackButton to="/listening" label="Listening" />
       <ListeningRunner key={id} part={part} mode="section" onDone={(a) => setCurrent(a.id)} />
-      {isGenerated(id) && <button className="btn small danger" onClick={() => { removeGenerated('listening', id); navigate('/listening'); }}>Delete this generated part</button>}
+      {isGenerated(id) && !document.documentElement.classList.contains('focus') && <button className="btn small danger" style={{ marginTop: 10 }} onClick={() => { removeGenerated('listening', id); navigate('/listening'); }}>Delete this generated part</button>}
     </>
   ) : (
     <>
-      <Head title="Review" back="/listening" />
-      <div className="row" style={{ marginBottom: 6 }}>
-        {next && <Link className="btn primary" to={`/listening/${next.id}`}>Another Part {part.part}</Link>}
-        <Link className="btn" to="/listening">Done</Link>
-      </div>
+      <Head title={`Listening Part ${part.part}: ${LISTENING_PARTS[part.part].name} - Answer Key`} right={<>
+        {next && <Link className="btn small" to={`/listening/${next.id}`}>Another Part {part.part}</Link>}
+        <Link className="btn primary next" to="/listening">Done</Link>
+      </>} />
       <ListeningReview part={part} attempt={done} />
     </>
   );

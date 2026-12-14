@@ -43,19 +43,9 @@ export function goBack(fallback = '/'): void {
   else navigate(fallback, true);
 }
 
-const Arrow = () => (
-  <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M19 12H5" /><path d="M12 19l-7-7 7-7" />
-  </svg>
-);
-
-/** Back control: a round arrow button, or an arrow with a label when the screen has no title row. */
-export function BackButton({ to, label, className = '' }: { to: string; label?: string; className?: string }) {
-  return (
-    <button type="button" className={`backbtn${label ? '' : ' icon'} ${className}`} aria-label={label ? `Back to ${label}` : 'Back'} onClick={() => goBack(to)}>
-      <Arrow />{label && <span>{label}</span>}
-    </button>
-  );
+/** The test has one BACK control, in the strip at the bottom of the page (see App). Screens no longer draw their own. */
+export function BackButton(_: { to: string; label?: string; className?: string }) {
+  return null;
 }
 
 // ---------- timing ----------
@@ -82,8 +72,51 @@ export function useCountdown(seconds: number, running: boolean, onDone: () => vo
   return left;
 }
 
-export function TimerBadge({ left, lowAt = 30 }: { left: number; lowAt?: number }) {
-  return <span className={`timer${left <= lowAt ? ' low' : ''}`}>{fmtTime(left)}</span>;
+/** "Time remaining: 10 minutes", as the test shows it: whole minutes, then seconds (in red) during the last minute. */
+export function timeText(left: number): string {
+  const m = Math.floor(left / 60);
+  if (m >= 1) return `${m} minute${m === 1 ? '' : 's'}`;
+  const sec = Math.max(0, Math.ceil(left));
+  return `${sec} second${sec === 1 ? '' : 's'}`;
+}
+export function TimerBadge({ left, label = 'Time remaining' }: { left: number; lowAt?: number; label?: string }) {
+  return <span className="timeleft">{label}: <b className={left < 60 ? 'low' : ''}>{timeText(left)}</b></span>;
+}
+
+/** The blue NEXT button at the right of the title strip. */
+export function NextButton({ onClick, disabled, label = 'Next' }: { onClick: () => void; disabled?: boolean; label?: string }) {
+  return <button type="button" className="btn primary next" disabled={disabled} onClick={onClick}>{label}</button>;
+}
+
+/** A bold blue instruction line with the "i" mark. */
+export function Instruction({ children, plain }: { children: ReactNode; plain?: boolean }) {
+  return <div className={`instruction${plain ? ' plain' : ''}`}>{children}</div>;
+}
+
+/** Instruction points, one per line with a dotted rule between them. */
+export function Points({ items }: { items: ReactNode[] }) {
+  return <ul className="points">{items.filter(Boolean).map((x, i) => <li key={i}>{x}</li>)}</ul>;
+}
+
+const ICONS: Record<string, ReactNode> = {
+  clock: <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>,
+  mic: <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><rect x="9" y="3" width="6" height="11" rx="3" /><path d="M6 11a6 6 0 0 0 12 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><path d="M12 17v4M9 21h6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>,
+  speaker: <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M3 9v6h4l5 4V5L7 9z" /><path d="M15 9a4 4 0 0 1 0 6M17.5 6.5a8 8 0 0 1 0 11" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>,
+};
+
+/** The grey box on Listening and Speaking pages: a symbol, a line of text, then a number or a progress bar. */
+export function StatusBox({ icon, title, value, progress, children }: { icon: 'clock' | 'mic' | 'speaker'; title: ReactNode; value?: ReactNode; progress?: number; children?: ReactNode }) {
+  return (
+    <div className="statusbox">
+      <div className="ico">{ICONS[icon]}</div>
+      <div className="txt">
+        <div>{title}</div>
+        {value !== undefined && <div className="num">{value}</div>}
+        {progress !== undefined && <Progress value={progress} />}
+        {children}
+      </div>
+    </div>
+  );
 }
 
 export function Progress({ value, rec }: { value: number; rec?: boolean }) {
@@ -112,16 +145,17 @@ export function BandPill({ band }: { band: Band }) {
   return <span className={`pill band ${m >= 10.5 ? 'good' : m >= 9 ? 'info' : 'warn'}`}>{bandText(band)}</span>;
 }
 
-export function Head({ title, sub, back, backNarrow, right }: { title: string; sub?: ReactNode; back?: string; backNarrow?: boolean; right?: ReactNode }) {
+/** The grey title strip at the top of the panel: title on the left, timing and NEXT on the right. `sub` becomes the
+ *  first instruction line under it. `back` is kept for callers; the BACK control itself lives in the bottom strip. */
+export function Head({ title, sub, right }: { title: string; sub?: ReactNode; back?: string; backNarrow?: boolean; right?: ReactNode }) {
   return (
-    <div className="head">
-      <div className="headrow">
-        {back && <BackButton to={back} className={backNarrow ? 'narrow-only' : ''} />}
+    <>
+      <div className="head">
         <h1>{title}</h1>
         {right && <div className="headright">{right}</div>}
       </div>
-      {sub && <div className="muted headsub">{sub}</div>}
-    </div>
+      {sub && <Instruction>{sub}</Instruction>}
+    </>
   );
 }
 

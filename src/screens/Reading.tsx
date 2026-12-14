@@ -4,7 +4,7 @@ import { READING_PARTS, levelFromRaw } from '../lib/exam';
 import { allReading, readingById, pickFresh, readingQuestionCount, setLabel, isGenerated } from '../lib/content';
 import { useStore, saveAttempt, newId, addActivity, removeGenerated, type Attempt, type Mode, type AnswerLog } from '../lib/store';
 import { generateReading, canGenerate } from '../lib/generate';
-import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, Busy, useRoute, BackButton } from '../ui/common';
+import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, NextButton, Instruction, Points, Busy, useRoute } from '../ui/common';
 import { QuestionReview } from './Listening';
 
 const scoreOf = (a: Attempt) => `${a.answers!.filter((x) => x.correct).length}/${a.answers!.length}`;
@@ -130,48 +130,60 @@ export function ReadingRunner({ part, mode, examId, exam, onDone }: {
   };
   const left = useCountdown(spec.seconds, started, finish);
   const set = (id: string, v: number) => setAnswers({ ...answers, [id]: v });
-  const select = (q: MCQ, wide?: boolean) => (
-    <select value={answers[q.id] ?? ''} onChange={(e) => set(q.id, +e.target.value)} style={wide ? { width: '100%', marginTop: 6 } : undefined}>
-      <option value="" disabled>{wide ? 'Choose…' : '▾'}</option>
+  const title = `Reading Part ${part.part}: ${spec.name}`;
+  // The answer menu sits in the line it completes, as in the test.
+  const select = (q: MCQ) => (
+    <select className={answers[q.id] === undefined ? 'empty' : ''} value={answers[q.id] ?? ''} onChange={(e) => set(q.id, +e.target.value)} aria-label="Choose an answer">
+      <option value="" disabled />
       {q.options.map((o, j) => <option key={j} value={j}>{o}</option>)}
     </select>
   );
   if (!started) {
+    const mins = Math.round(spec.seconds / 60);
     return (
-      <div className="card">
-        <b>Part {part.part}: {spec.name}</b>
-        <p style={{ marginTop: 6 }}>{items.length} items, {Math.round(spec.seconds / 60)} minutes. The text appears when you start. The part is submitted when time runs out.</p>
-        <button className="btn primary big" onClick={() => { t0.current = Date.now(); setStarted(true); }}>Start</button>
-      </div>
+      <>
+        <Head title={title} right={<NextButton onClick={() => { t0.current = Date.now(); setStarted(true); }} />} />
+        <Instruction>Reading Part {part.part} Instructions</Instruction>
+        <Points items={[
+          `This part has ${items.length} questions and a time limit of ${mins} minutes. Unused time does not carry over to the next part.`,
+          'Watch the timer in the top right corner. When the time is up, your answers are submitted as they are.',
+          'The text appears when the part starts. Click NEXT to begin.',
+        ]} />
+      </>
     );
   }
-  const answered = Object.keys(answers).length;
+  const what = part.part === 1 ? 'message' : part.part === 2 ? 'diagram' : part.part === 3 ? 'passage' : 'article';
   // Part 2 puts the email (blanks) before the three questions, as in the test; Parts 1 and 4 put questions first.
   const questions = (
-    <div className="card">
-      {part.part === 3 && <div className="muted small">Choose the paragraph (A–D) that contains the information in each statement, or E if it is not given in any paragraph.</div>}
-      {part.questions.map((q, i) => (
-        <div className="q" key={q.id}><div className="stem">{(part.part === 2 ? 5 : 0) + i + 1}. {q.stem}</div>{select(q, true)}</div>
-      ))}
-    </div>
+    <>
+      <Instruction>{part.part === 3
+        ? 'Decide which paragraph, A to D, has the information given in each statement. Choose E if the information is not given in any paragraph.'
+        : <>Choose the best option from each drop-down menu (▾), based on the {what}.</>}</Instruction>
+      <div className="well">
+        {part.questions.map((q, i) => (
+          <div className="q" key={q.id}><span className="stem">{(part.part === 2 ? 5 : 0) + i + 1}. {q.stem}</span> {select(q)}</div>
+        ))}
+      </div>
+    </>
   );
   const cloze = part.cloze && (
-    <div className="card">
-      {part.cloze.intro && <div className="muted small" style={{ marginBottom: 6 }}>{part.cloze.intro}</div>}
-      <ClozeText text={part.cloze.text} slot={(n) => select(part.cloze!.blanks[n - 1])} />
-    </div>
+    <>
+      <Instruction>{part.cloze.intro || 'Fill in each blank with the best choice from its drop-down menu (▾).'}</Instruction>
+      <div className="well">
+        <ClozeText text={part.cloze.text} slot={(n) => select(part.cloze!.blanks[n - 1])} />
+      </div>
+    </>
   );
   return (
     <>
-      <div className="topbar">
-        <span className="pill">{answered}/{items.length} answered</span>
-        <TimerBadge left={left} lowAt={60} />
-      </div>
-      <div className="split">
-        <div className="pane"><Source part={part} /></div>
-        <div>
+      <Head title={title} right={<><TimerBadge left={left} /><NextButton onClick={finish} /></>} />
+      <div className="split fit">
+        <div className="pane">
+          <Instruction>Read the {what} below.</Instruction>
+          <Source part={part} />
+        </div>
+        <div className="pane blue">
           {part.part === 2 ? <>{cloze}{questions}</> : <>{questions}{cloze}</>}
-          <button className="btn primary" onClick={finish}>{exam ? 'Submit and continue' : 'Submit'}</button>
         </div>
       </div>
     </>
@@ -225,17 +237,15 @@ export function ReadingPage({ id }: { id: string }) {
   const next = pickFresh(allReading().filter((p) => p.part === part.part && p.id !== id), c);
   return !done ? (
     <>
-      <BackButton to="/reading" label="Reading" />
       <ReadingRunner key={id} part={part} mode="section" onDone={(a) => setCurrent(a.id)} />
-      {isGenerated(id) && <button className="btn small danger" style={{ marginTop: 10 }} onClick={() => { removeGenerated('reading', id); navigate('/reading'); }}>Delete this generated part</button>}
+      {isGenerated(id) && !document.documentElement.classList.contains('focus') && <button className="btn small danger" style={{ marginTop: 10 }} onClick={() => { removeGenerated('reading', id); navigate('/reading'); }}>Delete this generated part</button>}
     </>
   ) : (
     <>
-      <Head title="Review" back="/reading" />
-      <div className="row" style={{ marginBottom: 6 }}>
-        {next && <Link className="btn primary" to={`/reading/${next.id}`}>Another Part {part.part}</Link>}
-        <Link className="btn" to="/reading">Done</Link>
-      </div>
+      <Head title={`Reading Part ${part.part}: ${READING_PARTS[part.part].name} - Answer Key`} right={<>
+        {next && <Link className="btn small" to={`/reading/${next.id}`}>Another Part {part.part}</Link>}
+        <Link className="btn primary next" to="/reading">Done</Link>
+      </>} />
       <ReadingReview part={part} attempt={done} />
     </>
   );

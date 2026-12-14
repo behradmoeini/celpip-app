@@ -187,8 +187,8 @@ export async function generateReading(part: 1 | 2 | 3 | 4, tier: 1 | 2 | 3, prog
 const SP_BRIEF: Record<number, string> = {
   1: 'Giving Advice: a named person (friend, relative, co-worker, neighbour) has a situation; end with "Advise him/her about ...". Set "listener".',
   2: 'Personal Experience: "Talk about a time when ..." followed by two or three guiding questions inside the prompt.',
-  3: 'Describing a Scene: prompt is "Describe some things that are happening in the picture below as well as you can. The person with whom you are speaking cannot see the picture." Provide "scene" with 11-16 items: a busy place with several people each doing something different.',
-  4: 'Making Predictions: prompt is "In this picture, what do you think will most probably happen next?" Provide "scene" with 7-12 items containing two or three situations about to go wrong or change; the description must state them.',
+  3: 'Describing a Scene: prompt is "Describe what is going on in this picture in as much detail as you can. Your listener cannot see it." Provide "scene" with 11-16 items: a busy place with several people each doing something different.',
+  4: 'Making Predictions: prompt is "Look at the picture. What do you expect to happen next?" Provide "scene" with 7-12 items containing two or three situations about to go wrong or change; the description must state them.',
   5: 'Comparing and Persuading: fill "compare" (intro; options a and b with title, one emoji and 3-4 numeric facts; twist naming who suggests another option and the instruction to persuade them; c, the competitive newly suggested option). "prompt" is a one-line summary. Set "listener".',
   6: 'Dealing with a Difficult Situation: a scenario with a real conflict of interests; "choices" has exactly two alternatives of the form "Talk to [person]. Explain ...". "listener" is "the person you choose".',
   7: 'Expressing Opinions: one yes/no question on an everyday social issue reasonable people disagree about, ending "Explain your reasons." No partisan politics or religion.',

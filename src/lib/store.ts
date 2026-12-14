@@ -1,11 +1,12 @@
 // Local persistence. Settings, profile, activity and spaced-repetition state live in localStorage;
-// attempts, recordings, generated content and cached audio live in IndexedDB. Nothing leaves the device
-// except the AI calls the user triggers with their own key.
+// attempts, recordings, generated content and cached audio live in IndexedDB. Every change is also reported
+// to the server through ./sync when the build has a server address (never the API keys, never the audio).
 import { get, set, del, keys } from 'idb-keyval';
 import { useSyncExternalStore } from 'react';
 import type { ListeningPart, ReadingPart, SpeakingPrompt, WritingPrompt } from '../content/types';
 import type { Metrics } from './audio';
 import type { SpeakingFeedback, WritingFeedback } from './ai';
+import { track, trackSoon, flush } from './sync';
 
 export interface Settings {
   geminiKey: string;
@@ -135,12 +136,18 @@ export function saveSettings(patch: Partial<Settings>) {
   const settings = { ...state.settings, ...patch };
   ls.write('cc.settings', settings);
   commit({ settings });
+  // Typing a key or moving a slider calls this many times: one event for the result. Key values are never sent.
+  trackSoon('settings_changed', () => {
+    const s = state.settings;
+    return { models: s.models, hideStems: s.hideStems, ttsRate: s.ttsRate, hdVoices: s.hdVoices, hasGeminiKey: !!s.geminiKey, hasAnthropicKey: !!s.anthropicKey };
+  });
 }
 
 export function saveProfile(patch: Partial<Profile>) {
   const profile = { ...state.profile, ...patch };
   ls.write('cc.profile', profile);
   commit({ profile });
+  track('profile_saved', '', { ...profile });
 }
 
 export const dayKey = (d = new Date()) =>
@@ -152,13 +159,23 @@ export function addActivity(secs: number) {
   const days = { ...state.days, [k]: (state.days[k] || 0) + Math.round(secs) };
   ls.write('cc.days', days);
   commit({ days });
+  track('activity', k, { secs: Math.round(secs) });
 }
 
 export const newId = () => `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 
+/** What the event log keeps about an attempt: its shape and result, not the text or the audio. */
+const attemptSummary = (a: Attempt) => ({
+  id: a.id, kind: a.kind, mode: a.mode, task: a.task, part: a.part, secs: a.secs, examId: a.examId,
+  answers: a.answers?.length, correct: a.answers?.filter((x) => x.correct).length, right: a.right, total: a.total,
+  hasAudio: !!a.hasAudio, chars: a.text?.length, micro: a.micro, redo: !!a.redoTarget, lowConfidence: a.lowConfidence,
+  band: (a.feedback || a.wfeedback)?.overall,
+});
+
 export async function saveAttempt(a: Attempt, audio?: Blob) {
   const attempts = [...state.attempts.filter((x) => x.id !== a.id), a];
   commit({ attempts });
+  track('attempt_saved', a.ref, attemptSummary(a));
   try {
     await set('attempts', attempts);
     if (audio) await set(`rec:${a.id}`, audio);
@@ -168,12 +185,16 @@ export async function saveAttempt(a: Attempt, audio?: Blob) {
 export async function updateAttempt(id: string, patch: Partial<Attempt>) {
   const attempts = state.attempts.map((x) => (x.id === id ? { ...x, ...patch } : x));
   commit({ attempts });
+  const now = attempts.find((x) => x.id === id);
+  if (now) track('attempt_updated', now.ref, { ...attemptSummary(now), fields: Object.keys(patch), model: (patch.feedback || patch.wfeedback)?.model });
   try { await set('attempts', attempts); } catch { /* ignore */ }
 }
 
 export async function deleteAttempt(id: string) {
+  const gone = state.attempts.find((x) => x.id === id);
   const attempts = state.attempts.filter((x) => x.id !== id);
   commit({ attempts });
+  if (gone) track('attempt_deleted', gone.ref, { id, kind: gone.kind });
   try { await set('attempts', attempts); await del(`rec:${id}`); } catch { /* ignore */ }
 }
 
@@ -182,12 +203,14 @@ export const loadRecording = (id: string) => get<Blob>(`rec:${id}`).catch(() => 
 export async function addGenerated<K extends keyof Generated>(kind: K, item: Generated[K][number]) {
   const generated = { ...state.generated, [kind]: [...state.generated[kind], item] } as Generated;
   commit({ generated });
+  track('content_generated', (item as { id: string }).id, { kind });
   try { await set('generated', generated); } catch { /* ignore */ }
 }
 
 export async function removeGenerated<K extends keyof Generated>(kind: K, id: string) {
   const generated = { ...state.generated, [kind]: (state.generated[kind] as { id: string }[]).filter((x) => x.id !== id) } as Generated;
   commit({ generated });
+  track('content_removed', id, { kind });
   try { await set('generated', generated); } catch { /* ignore */ }
 }
 
@@ -195,6 +218,7 @@ export function saveSrs(id: string, card: SrsCard) {
   const srs = { ...state.srs, [id]: card };
   ls.write('cc.srs', srs);
   commit({ srs });
+  track('vocab_review', id, { interval: card.interval, reps: card.reps, lapses: card.lapses, ease: card.ease });
 }
 
 export const cacheGet = <T,>(k: string) => get<T>(`cache:${k}`).catch(() => undefined);
@@ -220,6 +244,7 @@ export function minutesLastDays(days: Record<string, number>, n: number): number
 // ---- export / import ----
 
 export function exportData(includeKeys: boolean): string {
+  track('data_exported', '', { withKeys: includeKeys, attempts: state.attempts.length });
   const settings = includeKeys ? state.settings : { ...state.settings, geminiKey: '', anthropicKey: '' };
   return JSON.stringify({ app: 'celpip-coach', version: 1, exported: new Date().toISOString(), settings,
     profile: state.profile, attempts: state.attempts, generated: state.generated, srs: state.srs, days: state.days });
@@ -235,10 +260,13 @@ export async function importData(json: string) {
   await set('attempts', d.attempts || []); await set('generated', { ...emptyGen(), ...(d.generated || {}) });
   commit({ settings, profile: d.profile || state.profile, attempts: d.attempts || [], srs: d.srs || {}, days: d.days || {},
     generated: { ...emptyGen(), ...(d.generated || {}) } });
+  track('data_imported', '', { attempts: (d.attempts || []).length });
 }
 
 export async function wipeAll() {
   for (const k of await keys()) await del(k);
+  track('data_erased');
+  await flush(true);
   ['cc.settings', 'cc.profile', 'cc.srs', 'cc.days', 'cc.exam'].forEach((k) => localStorage.removeItem(k));
   location.reload();
 }
