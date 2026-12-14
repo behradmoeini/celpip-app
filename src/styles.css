@@ -266,6 +266,7 @@ html.ad .shell { padding-bottom: var(--ad-h, 0px); }
 .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 17px; letter-spacing: .06em; background: #f5f5f5; color: var(--ink);
   border: 1px dashed #999; padding: 12px 14px; user-select: all; overflow-wrap: anywhere; }
 a.pill { text-decoration: none; }
+.gsign { margin-bottom: 14px; } .gsign .or { margin-top: 14px; padding-top: 10px; border-top: 1px dotted #aaa; }
 
 /* icons inside text, pills and buttons */
 .pill svg { width: 13px; height: 13px; vertical-align: -2px; stroke-width: 2.2; }

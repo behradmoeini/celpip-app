@@ -63,6 +63,7 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
       {acc.notice && <div className="card tight"><span className="small">{acc.notice}</span></div>}
       {first && <Instruction>Sign in, or create an account, to keep your practice and use it on any device.</Instruction>}
       <div className="card">
+        {google && <div className="gsign"><div ref={gref} /><div className="muted small or">or with an email address</div></div>}
         <div className="seg" role="tablist">
           <button type="button" role="tab" aria-selected={mode === 'in'} className={mode === 'in' ? 'on' : ''} onClick={() => { setMode('in'); setErr(''); }}>Sign in</button>
           <button type="button" role="tab" aria-selected={mode === 'up'} className={mode === 'up' ? 'on' : ''} onClick={() => { setMode('up'); setErr(''); }}>Create account</button>
@@ -83,7 +84,6 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
             {busy && <Busy text="One moment…" />}
           </div>
         </form>
-        {google && <div style={{ marginTop: 16 }}><div className="muted small" style={{ marginBottom: 8 }}>or</div><div ref={gref} /></div>}
       </div>
       {first && (
         <p className="small" style={{ margin: '14px 2px 0' }}>

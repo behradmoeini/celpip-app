@@ -238,6 +238,6 @@ export function googleButton(el: HTMLElement, clientId: string, onCredential: (c
   });
   gsi.then((id) => {
     id.initialize({ client_id: clientId, callback: (r) => onCredential(r.credential) });
-    id.renderButton(el, { theme: 'filled_black', size: 'large', text: 'continue_with', shape: 'pill' });
+    id.renderButton(el, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'left' });
   }).catch(() => undefined);
 }
