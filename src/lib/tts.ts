@@ -2,6 +2,7 @@
 import { Capacitor } from '@capacitor/core';
 import { TextToSpeech } from '@capacitor-community/text-to-speech';
 import { KeepAwake } from '@capacitor-community/keep-awake';
+import { audioStarted, audioEnded } from './activity';
 
 export const isNative = Capacitor.isNativePlatform();
 
@@ -25,7 +26,10 @@ export function playAudio(src: string | Blob, signal?: AbortSignal, onTime?: (t:
     const a = new Audio(url);
     a.preload = 'auto';
     a.playbackRate = rate;
+    audioStarted();
+    let ended = false;
     const done = (err?: Error) => {
+      if (!ended) { ended = true; audioEnded(); }
       a.ontimeupdate = null; a.onended = null; a.onerror = null;
       signal?.removeEventListener('abort', onAbort);
       if (typeof src !== 'string') URL.revokeObjectURL(url);
@@ -82,6 +86,7 @@ export async function say(text: string, o: VoiceOpt = {}, signal?: AbortSignal):
   if (isNative) {
     const onAbort = () => { TextToSpeech.stop().catch(() => undefined); };
     signal?.addEventListener('abort', onAbort, { once: true });
+    audioStarted();
     try {
       for (const c of chunks(text)) {
         if (signal?.aborted) throw new Aborted();
@@ -90,7 +95,7 @@ export async function say(text: string, o: VoiceOpt = {}, signal?: AbortSignal):
     } catch (e) {
       if (signal?.aborted) throw new Aborted();
       throw e;
-    } finally { signal?.removeEventListener('abort', onAbort); }
+    } finally { signal?.removeEventListener('abort', onAbort); audioEnded(); }
     if (signal?.aborted) throw new Aborted();
     return;
   }

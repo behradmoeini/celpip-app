@@ -9,10 +9,13 @@
     "preview": "vite preview",
     "validate": "node scripts/validate-content.mjs",
     "audio": "node scripts/build-audio.mjs",
-    "android": "npm run build && npx cap sync android && cd android && ./gradlew assembleDebug"
+    "android": "npm run build && npx cap sync android && cd android && ./gradlew assembleSideloadDebug",
+    "build:play": "tsc --noEmit && vite build --mode play",
+    "android:play": "npm run build:play && npx cap sync android && cd android && ./gradlew bundlePlayRelease && cd .. && mkdir -p release/play && cp android/app/build/outputs/bundle/playRelease/app-play-release.aab release/play/CELPIP-Coach-play.aab"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
+    "@capacitor-community/admob": "^7.2.0",
     "@capacitor-community/keep-awake": "^7.1.0",
     "@capacitor-community/text-to-speech": "^6.1.0",
     "@capacitor/android": "^7.6.11",

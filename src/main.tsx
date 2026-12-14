@@ -5,12 +5,19 @@ import { initStore } from './lib/store';
 import { isNative } from './lib/tts';
 import { goBack } from './ui/common';
 import { confirmBuildWorks, startUpdateChecks } from './lib/update';
+import { PLAY } from './lib/build';
+import { initAds } from '@ads';
 import './styles.css';
 
 initStore();
 createRoot(document.getElementById('root')!).render(<StrictMode><App /></StrictMode>);
-void confirmBuildWorks();
-if (import.meta.env.PROD) startUpdateChecks();
+if (PLAY) {
+  // Google Play build: updates come from the store; ads instead of self-update.
+  if (isNative) initAds().catch(() => undefined);
+} else {
+  void confirmBuildWorks();
+  if (import.meta.env.PROD) startUpdateChecks();
+}
 
 // Offline support for the web version. The Android app ships its files inside the package.
 if (!isNative && 'serviceWorker' in navigator && import.meta.env.PROD) {
