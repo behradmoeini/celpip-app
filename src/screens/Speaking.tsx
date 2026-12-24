@@ -8,6 +8,7 @@ import { hasGemini, generateImage, TASK_MOVES, AiError } from '../lib/ai';
 import { evaluateSpeaking } from '../lib/evaluate';
 import { generateSpeaking, canGenerate } from '../lib/generate';
 import { Head, Link, navigate, useCountdown, useFocusMode, NextButton, Instruction, Points, StatusBox, SceneView, Card, Busy, BandPill, useRoute } from '../ui/common';
+import { useGate } from '../ui/gate';
 import { MetricsView, SpeakingFeedbackView, Recording } from '../ui/feedback';
 
 const counts = (attempts: Attempt[]) => {
@@ -179,6 +180,7 @@ export function SpeakingRunner({ prompt, mode, examId, redoTarget, exam, onDone 
   prompt: SpeakingPrompt; mode: Mode; examId?: string; redoTarget?: string; exam?: boolean; onDone: (a: Attempt) => void;
 }) {
   const t = SPEAKING_TASKS[prompt.task];
+  const { guard, gate, asking } = useGate();
   const [phase, setPhase] = useState<Phase>(exam ? (prompt.compare ? 'choose' : 'prep') : 'ready');
   const [pick, setPick] = useState<'a' | 'b'>();
   const [err, setErr] = useState('');
@@ -245,11 +247,19 @@ export function SpeakingRunner({ prompt, mode, examId, redoTarget, exam, onDone 
   const stage = phase === 'choose' || phase === 'ready' ? 'choose' : 'persuade';
   const waiting = phase === 'ready' || phase === 'error';
   const secs = (n: number) => `${n} seconds`;
+  if (asking) {
+    return (
+      <>
+        <Head title={`Speaking Task ${prompt.task}: ${t.name}`} />
+        {gate(<><PromptView p={prompt} stage={prompt.compare ? 'choose' : undefined} /><hr /><StatusBox icon="clock" title="Preparation Time" value={t.prep} /></>)}
+      </>
+    );
+  }
   return (
     <>
       <Head title={`Speaking Task ${prompt.task}: ${t.name}`} right={<>
         <span className="timeleft">Preparation: <b>{secs(t.prep)}</b> Recording: <b>{secs(t.speak)}</b></span>
-        {waiting && <NextButton onClick={begin} />}
+        {waiting && <NextButton onClick={() => guard(begin)} />}
         {phase === 'choose' && !exam && <NextButton onClick={() => setPhase('prep')} disabled={!pick} />}
         {phase === 'prep' && !exam && <NextButton onClick={startSpeak} />}
         {phase === 'speak' && !exam && <NextButton onClick={finish} />}

@@ -7,6 +7,7 @@ import { playAudio, say, sleep, isAbort, stopSpeech } from '../lib/tts';
 import { geminiSpeech, hasGemini } from '../lib/ai';
 import { generateListening, canGenerate } from '../lib/generate';
 import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, NextButton, Instruction, Points, StatusBox, Busy, useRoute } from '../ui/common';
+import { useGate } from '../ui/gate';
 import { UserRound } from 'lucide-react';
 
 // ---------- audio ----------
@@ -138,6 +139,7 @@ export function ListeningRunner({ part, mode, examId, exam, onDone }: {
 }) {
   const spec = LISTENING_PARTS[part.part];
   const hide = getState().settings.hideStems;
+  const { guard, gate, asking } = useGate();
   const [phase, setPhase] = useState<Phase>(exam ? 'audio' : 'ready');
   const [si, setSi] = useState(0);
   const [qi, setQi] = useState(0);
@@ -220,12 +222,34 @@ export function ListeningRunner({ part, mode, examId, exam, onDone }: {
   );
   const start = () => { t0.current = Date.now(); setPhase('audio'); };
 
+  if (asking) {
+    return (
+      <>
+        <Head title={title} />
+        {gate(
+          <>
+            <Instruction>Listen to the {part.speakers.length > 1 ? 'conversation' : 'recording'}. You will hear it only once.</Instruction>
+            <p>{part.context}</p>
+            <StatusBox icon="speaker" title="Playing..." progress={0.4} />
+            <div className="well">
+              {all.slice(0, 3).map((x, i) => (
+                <div className="q" key={x.id}>
+                  <div className="stem">{i + 1}. {x.stem}</div>
+                  <div className="opts">{x.options.map((o) => <div key={o} className="opt">{o}</div>)}</div>
+                </div>
+              ))}
+            </div>
+          </>,
+        )}
+      </>
+    );
+  }
   return (
     <>
       <Head title={title} right={<>
         {phase === 'q' && <TimerBadge left={qLeft} />}
         {phase === 'all' && <TimerBadge left={allLeft} />}
-        {phase === 'ready' && <NextButton onClick={start} />}
+        {phase === 'ready' && <NextButton onClick={() => guard(start)} />}
         {phase === 'q' && q && answers[q.id] !== undefined && <NextButton onClick={nextQ} />}
         {phase === 'all' && <NextButton onClick={finish} />}
       </>} />

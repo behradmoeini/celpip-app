@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useStore } from './lib/store';
 import { useRoute, Link, Head, navigate, goBack } from './ui/common';
 import { Home, Setup } from './screens/Home';
@@ -18,7 +18,6 @@ import { PLAY } from './lib/build';
 import { track } from './lib/sync';
 import { useAccount } from './lib/account';
 import { CircleUser } from 'lucide-react';
-import { wasAsked, markAsked } from './lib/firstRun';
 
 function UpdateBanner() {
   if (PLAY) return null; // the Play build is updated by the store
@@ -68,12 +67,9 @@ const NAV: [string, string][] = ([
   ['/settings', 'Settings'],
 ] as [string, string][]).filter((n) => isNative || n[0] !== '/drive');
 
-function Screen({ gate, onSkip }: { gate: boolean; onSkip: () => void }) {
+function Screen() {
   const { parts } = useRoute();
   const [a, b, c] = parts;
-  // The first page of the app. It is the same component as the Account page below, at the same place in the tree,
-  // so the recovery code shown after sign-up survives the moment the gate closes.
-  if (gate) return <Account first onSkip={onSkip} />;
   switch (a) {
     case undefined: return <Home />;
     case 'speaking': return b === 'task' ? <SpeakingTask task={+c} /> : b ? <SpeakingPage id={b} /> : <SpeakingHome />;
@@ -118,12 +114,6 @@ export function App() {
   useEffect(() => { document.title = `CELPIP Coach${parts[0] ? ` · ${parts[0]}` : ''}`; }, [parts]);
   useEffect(() => { track('screen', path || '/'); }, [path]);
   const acc = useAccount();
-  // At the start the app asks for one thing only: sign in or create an account. Everything else comes after.
-  const [asked, setAsked] = useState(() => wasAsked('account'));
-  const gate = ready && !acc.session && !asked;
-  const answered = () => { markAsked('account'); setAsked(true); };
-  useEffect(() => { if (acc.session && !asked) answered(); }, [acc.session, asked]);
-  useEffect(() => { if (gate && parts[0] !== 'account') navigate('/account'); }, [gate, path]);
   let section = `/${parts[0] || ''}`;
   if (section === '/history') section = '/coach';
   if (section === '/shadow') section = '/speaking';
@@ -134,7 +124,6 @@ export function App() {
     <div className="shell">
       <header className="top">
         <Link to="/" className="brand"><b>CELPIP</b> Coach</Link>
-        {gate ? <span className="menu" /> : <>
         <nav className="menu">
           {NAV.filter((n) => n[0] !== '/settings' && n[0] !== '/account').map(([to, name]) => <Link key={to} to={to} className={section === to ? 'on' : ''}>{name}</Link>)}
         </nav>
@@ -147,20 +136,19 @@ export function App() {
         </label>
         <Link to="/account" className={`btn set${section === '/account' ? ' on' : ''}`}><CircleUser aria-hidden /> {acc.session ? 'Account' : 'Sign in'}</Link>
         <Link to="/settings" className={`btn primary set${section === '/settings' ? ' on' : ''}`}><Gear /> Settings</Link>
-        </>}
       </header>
       <UpdateBanner />
       <Moved />
       <div className="panel">
         <main className="main" key={path.split('/').slice(0, 3).join('/')}>
-          {ready ? <Screen gate={gate} onSkip={() => { answered(); navigate('/'); }} /> : <div className="muted">Loading…</div>}
+          {ready ? <Screen /> : <div className="muted">Loading…</div>}
         </main>
         <div className="foot">
           <span className="note" id="foot-note" />
-          {!home && !gate && <button type="button" className="btn primary next back" onClick={() => goBack(up)}>Back</button>}
+          {!home && <button type="button" className="btn primary next back" onClick={() => goBack(up)}>Back</button>}
         </div>
       </div>
-      <div className="legal">CELPIP is a trademark of Paragon Testing Enterprises. This site is independent and not affiliated with or endorsed by them.</div>
+      <div className="legal">CELPIP is a trademark of Paragon Testing Enterprises. This site is independent and not affiliated with or endorsed by them. <a href="privacy.html">Privacy</a></div>
     </div>
   );
 }

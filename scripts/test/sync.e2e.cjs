@@ -29,15 +29,23 @@ const serverDoc = (mail) => { const f = fs.readdirSync(STORE).map((x) => JSON.pa
 
   // --- device A: local use first, without an account ---
   await A.go('/');
-  // First run: only the sign-in page (declined here), then the AI key page (declined; the warning comes first), then the scores.
-  assert.ok(await A.getByRole('heading', { name: 'Sign in' }).first().isVisible());
-  assert.equal(await A.getByRole('link', { name: 'Listening' }).count(), 0, 'no menu before the sign-in page is answered');
-  await A.getByRole('button', { name: 'Continue without an account' }).click();
-  await A.getByRole('button', { name: 'I do not want to set this up now' }).click();
-  assert.ok(await A.getByText('this is what you will miss').isVisible());
-  await A.getByRole('button', { name: 'Continue without AI feedback' }).click();
-  for (const [i, v] of [[0, '9'], [1, '10'], [2, '8'], [3, '8']]) await A.locator('.well input[type=number]').nth(i).fill(v);
-  await A.getByRole('button', { name: 'Save' }).last().click();
+  // Without an account everything can be looked at; no sign-in or set-up page comes first.
+  assert.ok(await A.getByRole('heading', { name: 'What is here' }).isVisible());
+  assert.equal(await A.locator('#acc-email').count(), 0, 'the first page does not ask to sign in');
+  // Starting something asks to sign in, over the blurred screen, and nothing starts behind it.
+  const gated = async (hash, button) => {
+    await A.go(hash);
+    if (button) await A.getByRole('button', { name: button, exact: true }).click();
+    await A.getByRole('heading', { name: 'Sign in to start' }).waitFor({ timeout: 5000 });
+    assert.equal(await A.locator('.locked .behind[inert]').count(), 1);
+    assert.equal(await A.getByText('Time remaining').count(), 0, `${hash}: no timer runs before signing in`);
+  };
+  await gated('/reading/R-s1-p1', 'Next'); await gated('/listening/L-s1-p1', 'Next'); await gated('/speaking/S-t3-01', 'Next');
+  await gated('/exam', 'Start'); await gated('/vocab/run'); await gated('/shadow');
+  await A.go('/reading/R-s1-p1'); await A.getByRole('button', { name: 'Next', exact: true }).click();
+  await A.getByRole('button', { name: 'Not now, go back' }).click();
+  assert.ok(await A.getByText('Reading Part 1 Instructions').isVisible());
+  ok('without an account: the site is open, starting a test asks to sign in');
   const exp = { app: 'celpip-coach', version: 1, settings: {}, profile: { onboarded: true, target: 12, scores: { L: 9, R: 10, W: 8, S: 8 } },
     attempts: [1, 2, 3].map((i) => ({ id: `imp${i}`, kind: 'reading', ref: 'R-s1-p1', ts: Date.now() - i * 60000, secs: 300, mode: 'quick', part: 1, answers: [{ q: 'q1', picked: 0, correct: i !== 2, qtype: 'detail' }] })),
     generated: {}, srs: { 'v-001': { due: 1, interval: 1, ease: 2.3, reps: 1, lapses: 0 } }, days: { '2026-12-10': 600 } };
@@ -73,13 +81,18 @@ const serverDoc = (mail) => { const f = fs.readdirSync(STORE).map((x) => JSON.pa
   ok('sign-up: recovery code shown, local practice uploaded, keys and password not on the server');
 
   // --- device B: wrong password, then sign in and receive everything ---
-  await B.go('/'); await B.locator('#acc-email').waitFor(); assert.equal(await B.getByText('Turn on AI feedback').count(), 0);
+  // Signing in at the start of a test: the test then starts, without losing the page.
+  await B.go('/reading/R-s1-p1'); await B.getByRole('button', { name: 'Next', exact: true }).click(); await B.locator('#acc-email').waitFor();
   await B.locator('#acc-email').fill(email); await B.locator('#acc-pw').fill('wrong password');
   await B.getByRole('button', { name: 'Sign in' }).last().click();
   await B.getByRole('alert').waitFor(); assert.match(await B.getByRole('alert').innerText(), /Wrong email or password/);
   await B.locator('#acc-pw').fill(pw);
   await B.getByRole('button', { name: 'Sign in' }).last().click();
-  // Signed in from the first page: on into the app, where the key page comes next because this device has no key.
+  await B.getByRole('button', { name: 'Start now' }).click();
+  await B.getByText('Time remaining').waitFor({ timeout: 5000 }); assert.equal(await B.locator('.locked').count(), 0);
+  await B.reload(); // leaves the part unfinished
+  // The home page then shows the key page, because this device has no key.
+  await B.go('/');
   await B.getByText('Turn on AI feedback').waitFor({ timeout: 15000 });
   await B.getByRole('button', { name: 'I do not want to set this up now' }).click();
   await B.getByRole('button', { name: 'Continue without AI feedback' }).click();
@@ -132,7 +145,7 @@ const serverDoc = (mail) => { const f = fs.readdirSync(STORE).map((x) => JSON.pa
   // --- another person signs in on device B ---
   await B.go('/account'); await B.getByRole('button', { name: 'Sign out' }).click(); await B.locator('#acc-email').waitFor();
   assert.equal(await B.attempts(), 2, 'signing out keeps the practice on the device');
-  await B.go('/account'); await B.getByRole('tab', { name: 'Create account' }).click();
+  await B.go('/account'); await B.getByRole('button', { name: 'Create an account' }).click();
   await B.locator('#acc-email').fill(email2); await B.locator('#acc-pw').fill(pw);
   B.answer = false; await B.getByRole('button', { name: 'Create account' }).last().click(); await B.waitForTimeout(500);
   assert.match(B.dialogs.at(-1), /holds the practice data of/); assert.equal(fs.readdirSync(STORE).length, 1, 'declining the warning creates nothing');

@@ -10,7 +10,7 @@ import { wasAsked } from '../lib/firstRun';
 
 type Mode = 'in' | 'up' | 'reset';
 
-function RecoveryCode({ code, onDone }: { code: string; onDone: () => void }) {
+export function RecoveryCode({ code, onDone }: { code: string; onDone: () => void }) {
   const [copied, setCopied] = useState(false);
   return (
     <div className="card" style={{ borderColor: 'var(--warn)' }}>
@@ -25,7 +25,10 @@ function RecoveryCode({ code, onDone }: { code: string; onDone: () => void }) {
   );
 }
 
-function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (code: string, fresh?: boolean) => void; onSignedIn: () => void; first?: boolean; onSkip?: () => void }) {
+/** The sign-in card. `onSkip` adds "Continue without an account" (Android app only, see ui/gate.tsx). */
+export function SignedOut({ onRecovery, onSignedIn, title: heading, lead, onSkip }: {
+  onRecovery: (code: string, fresh?: boolean) => void; onSignedIn: () => void; title: string; lead: string; onSkip?: () => void;
+}) {
   const acc = useAccount();
   const [mode, setMode] = useState<Mode>('in');
   const [email, setEmail] = useState(dataOwner() || '');
@@ -34,6 +37,7 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [google, setGoogle] = useState<string | null>(null);
+  const [loading, setLoading] = useState(!isNative);
   // With Google available, the email form stays folded away until asked for.
   const [useEmail, setUseEmail] = useState(isNative);
   const gref = useRef<HTMLDivElement>(null);
@@ -47,10 +51,11 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
 
   useEffect(() => {
     if (isNative) return;
-    serviceConfig().then((c) => { setGoogle(c.googleClientId); if (!c.googleClientId) setUseEmail(true); });
+    serviceConfig().then((c) => { setGoogle(c.googleClientId); setLoading(false); if (!c.googleClientId) setUseEmail(true); });
   }, []);
   useEffect(() => {
-    if (google && gref.current) googleButton(gref.current, google, (credential) => { void run(async () => { await signInWithGoogle(credential); onSignedIn(); }); });
+    if (google && gref.current) googleButton(gref.current, google, (credential) => { void run(async () => { await signInWithGoogle(credential); onSignedIn(); }); },
+      () => { setGoogle(null); setUseEmail(true); }); // Google blocked or unreachable: offer the email form instead
   }, [google]);
 
   const submit = (e: FormEvent) => {
@@ -64,6 +69,7 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
     });
   };
 
+  const errorLine = err && <div className="err small" role="alert" style={{ margin: '8px 0' }}>{err}</div>;
   const title = mode === 'in' ? 'Sign in with email' : mode === 'up' ? 'Create an account' : 'Set a new password';
   const action = mode === 'in' ? 'Sign in' : mode === 'up' ? 'Create account' : 'Set new password';
 
@@ -71,8 +77,12 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
     <div className="signin-wrap">
       {acc.notice && <div className="card tight"><span className="small">{acc.notice}</span></div>}
       <div className="card signin">
-        <p className="lead">Keep your practice and use it on any device.</p>
+        <h2>{heading}</h2>
+        <p className="lead">{lead}</p>
+        {loading && <Busy text="Loading sign-in…" />}
         {google && <div className="gsign" ref={gref} />}
+        {google && !useEmail && errorLine}
+        {google && !useEmail && busy && <Busy text="Signing you in…" />}
         {google && !useEmail && (
           <button type="button" className="link small" onClick={() => setUseEmail(true)}>Use an email address instead</button>
         )}
@@ -88,7 +98,7 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
             </>}
             <label htmlFor="acc-pw">{mode === 'in' ? 'Password' : mode === 'up' ? 'Choose a password (8 characters or more)' : 'New password (8 characters or more)'}</label>
             <input id="acc-pw" type="password" autoComplete={mode === 'in' ? 'current-password' : 'new-password'} minLength={mode === 'in' ? undefined : 8} value={password} onChange={(e) => setPassword(e.target.value)} required />
-            {err && <div className="err small" role="alert" style={{ marginTop: 8 }}>{err}</div>}
+            {errorLine}
             <div className="row" style={{ marginTop: 14 }}>
               <button className="btn primary" type="submit" disabled={busy}>{action}</button>
               {busy && <Busy text="One moment…" />}
@@ -101,15 +111,13 @@ function SignedOut({ onRecovery, onSignedIn, first, onSkip }: { onRecovery: (cod
           </form>
         )}
       </div>
-      {first && (
+      <p className="muted small after">
+        We keep your email address and your practice results, never your Google password. <a href="privacy.html" target="_blank" rel="noreferrer">Privacy</a>
+      </p>
+      {onSkip && (
         <p className="small after">
           <button type="button" className="link" onClick={onSkip}>Continue without an account</button>
           <br /><span className="muted">Your practice then stays on this device only.</span>
-        </p>
-      )}
-      {!first && (
-        <p className="muted small after">
-          Without an account everything still works, but stays on this device. Your AI keys and voice recordings are never uploaded.
         </p>
       )}
     </div>
@@ -185,27 +193,23 @@ function SignedIn() {
   );
 }
 
-/** `first`: shown by itself as the first page of the app, before anything else (see App). */
-export function Account({ first, onSkip }: { first?: boolean; onSkip?: () => void }) {
+export function Account() {
   const acc = useAccount();
-  // Opened as the first page: once signed in, go on into the app instead of staying on this page.
-  const began = useRef(false);
-  if (first) began.current = true;
   const [recovery, setRecovery] = useState('');
   const [fresh, setFresh] = useState(false);
   // A new account goes on to the AI key set-up once the recovery code is saved, unless this device has a key or was asked already.
   const saved = () => {
     setRecovery('');
-    if (fresh && !hasGemini() && !wasAsked('key')) navigate('/setup'); else if (began.current) navigate('/');
+    if (fresh && !hasGemini() && !wasAsked('key')) navigate('/setup');
     setFresh(false);
   };
   return (
     <>
-      <Head title={first ? 'Sign in' : 'Account'} />
+      <Head title={acc.session || recovery ? 'Account' : 'Sign in'} />
       {recovery ? <RecoveryCode code={recovery} onDone={saved} />
         : acc.session ? <SignedIn />
-          : <SignedOut first={first} onSkip={onSkip} onSignedIn={() => { if (began.current) navigate('/'); }}
-            onRecovery={(code, isNew) => { setFresh(!!isNew); setRecovery(code); }} />}
+          : <SignedOut title="Sign in to CELPIP Coach" lead="Keep your practice and use it on any device."
+            onSignedIn={() => navigate('/')} onRecovery={(code, isNew) => { setFresh(!!isNew); setRecovery(code); }} />}
     </>
   );
 }

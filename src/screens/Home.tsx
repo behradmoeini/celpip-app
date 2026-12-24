@@ -8,6 +8,7 @@ import { Link, Head, Instruction, Points, NextButton, navigate } from '../ui/com
 import { isNative } from '../lib/tts';
 import { syncOn } from '../lib/sync';
 import { useAccount } from '../lib/account';
+import { Landing } from './Landing';
 import { wasAsked, markAsked } from '../lib/firstRun';
 import { Cloud, CloudOff, CloudAlert, RefreshCw, CircleUser } from 'lucide-react';
 
@@ -159,7 +160,11 @@ export function Home() {
   const r = readiness(attempts, profile);
   const unrated = unratedSpeaking(attempts).length;
   const daysLeft = profile.nextTest ? Math.ceil((new Date(profile.nextTest).getTime() - Date.now()) / 86400000) : null;
-  if (!keyDone) return <KeySetup onDone={() => { setKeyDone(true); window.scrollTo(0, 0); }} />;
+  // Someone who has not signed in sees what the site has, not set-up questions. A device that already holds practice
+  // (set up earlier, or signed out) keeps its own home page.
+  const guest = !acc.session && !(isNative && wasAsked('account'));
+  if (guest && !profile.onboarded) return <Landing />;
+  if (!keyDone && !guest) return <KeySetup onDone={() => { setKeyDone(true); window.scrollTo(0, 0); }} />;
   if (!profile.onboarded) return <Scores onDone={() => window.scrollTo(0, 0)} />;
   const sections: [string, string, string, 'L' | 'R' | 'W' | 'S', string][] = [
     ['/listening', 'Listening', '6 parts · 38 questions · about 47 minutes', 'L', '%'],

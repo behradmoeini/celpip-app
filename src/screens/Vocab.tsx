@@ -5,7 +5,8 @@ import { useStore, saveSrs, saveAttempt, newId, addActivity, getState } from '..
 import { review, vocabQueue, vocabStats } from '../lib/coach';
 import { say, hasTts, stopSpeech } from '../lib/tts';
 import { startRecorder, type Recorder } from '../lib/audio';
-import { Head, Link, Progress, useRoute, NextButton, Instruction } from '../ui/common';
+import { Head, Link, Progress, useRoute, NextButton, Instruction, goBack } from '../ui/common';
+import { Locked, mayStart } from '../ui/gate';
 import { Volume2 } from 'lucide-react';
 
 const DECKS: { id: Deck; name: string; what: string; ask: string }[] = [
@@ -51,6 +52,8 @@ const shuffle = <T,>(a: T[]) => [...a].sort(() => Math.random() - 0.5);
 
 export function VocabRun() {
   const [round, setRound] = useState(0);
+  const [open, setOpen] = useState(mayStart);
+  if (!open) return <Locked behind={<VocabRound onAgain={() => undefined} />} onStart={() => setOpen(true)} onCancel={() => goBack('/vocab')} />;
   return <VocabRound key={round} onAgain={() => { setRound(round + 1); window.scrollTo(0, 0); }} />;
 }
 
@@ -128,6 +131,12 @@ function VocabRound({ onAgain }: { onAgain: () => void }) {
 // ---------- shadowing ----------
 
 export function Shadow() {
+  const [open, setOpen] = useState(mayStart);
+  if (!open) return <Locked behind={<ShadowDrill preview />} onStart={() => setOpen(true)} onCancel={() => goBack('/speaking')} />;
+  return <ShadowDrill />;
+}
+
+function ShadowDrill({ preview }: { preview?: boolean }) {
   const order = useMemo(() => shuffle(shadow), []);
   const [i, setI] = useState(0);
   const [state, setState] = useState<'idle' | 'model' | 'rec' | 'play'>('idle');
@@ -135,7 +144,7 @@ export function Shadow() {
   const rec = useRef<Recorder | null>(null);
   const t0 = useRef(Date.now());
   const line = order[i % Math.max(1, order.length)];
-  useEffect(() => () => { rec.current?.cancel(); stopSpeech(); addActivity(Math.round((Date.now() - t0.current) / 1000)); }, []);
+  useEffect(() => () => { rec.current?.cancel(); stopSpeech(); if (!preview) addActivity(Math.round((Date.now() - t0.current) / 1000)); }, []);
   if (!line) return <Head title="No lines" back="/speaking" />;
   const model = async () => { setState('model'); try { await say(line.text, { gender: i % 2 ? 'm' : 'f', rate: 0.95 }); } finally { setState('idle'); } };
   const record = async () => {
