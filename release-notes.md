@@ -1,0 +1,4 @@
+- After an update, the app now tells you what changed.
+- The screens look more like the real computer test.
+- You can sign in to keep your practice and use it on another device.
+- You can look around first; signing in is only asked when you start a test.

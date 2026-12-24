@@ -23,7 +23,7 @@ export const SITE = 'https://celpipcoach.vercel.app/';
 const AUTO_EVERY = 20 * 60 * 1000;
 
 interface FileEntry { file_name: string; file_hash: string }
-interface Index { web: string; native: number; nativeName: string; apk: string; built: string; files: FileEntry[] }
+interface Index { web: string; native: number; nativeName: string; apk: string; built: string; files: FileEntry[]; notes?: string[] }
 
 export type UpdateStatus = 'idle' | 'checking' | 'current' | 'downloading' | 'ready' | 'native' | 'installing' | 'error';
 export interface UpdateState {
@@ -33,6 +33,7 @@ export interface UpdateState {
   nativeInstalled?: string;
   nativeLatest?: string;
   checkedAt?: number;
+  notes?: string[];      // what the build on the website changes (release-notes.md)
   progress?: number;     // 0..1 while downloading an APK
   error?: string;
   dismissed?: boolean;
@@ -74,7 +75,7 @@ export async function checkForUpdate(manual = false): Promise<void> {
   try {
     const [current, idx] = await Promise.all([localBuild(), remoteIndex()]);
     remote = idx;
-    set({ current, latest: idx.web, nativeLatest: idx.nativeName, checkedAt: Date.now() });
+    set({ current, latest: idx.web, nativeLatest: idx.nativeName, notes: Array.isArray(idx.notes) ? idx.notes.slice(0, 5).map(String) : undefined, checkedAt: Date.now() });
     if (!isNative) {
       if (!current || idx.web === current) { set({ status: 'current' }); return; }
       const reg = await navigator.serviceWorker?.getRegistration();

@@ -254,6 +254,11 @@ table.plain thead th { border-bottom: 1px solid #999; color: var(--text); font-w
 .update .x { background: none; border: 0; color: var(--muted); font-size: 22px; line-height: 1; width: 32px; height: 32px; cursor: pointer; }
 .update .x:hover { background: #dde6ef; }
 html.focus .update { display: none; }
+.update ul { margin: 4px 0 0; padding-left: 18px; }
+
+/* ---- what changed, once after an update: a small panel with the same title strip and bottom strip as every page ---- */
+.whatsnew { width: 560px; max-width: calc(100vw - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 1px solid var(--line); border-radius: 0; background: var(--panel); color: var(--text); }
+.whatsnew::backdrop { background: rgba(0, 0, 0, .4); }
 
 /* Google Play build: the AdMob banner sits at the bottom of the screen; --ad-h is its height while it shows. */
 html.ad .shell { padding-bottom: var(--ad-h, 0px); }

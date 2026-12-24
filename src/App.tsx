@@ -18,11 +18,17 @@ import { PLAY } from './lib/build';
 import { track } from './lib/sync';
 import { useAccount } from './lib/account';
 import { CircleUser } from 'lucide-react';
+import { wasAsked } from './lib/firstRun';
+import { hasGemini } from './lib/ai';
+import { WhatsNew } from './ui/WhatsNew';
 
 function UpdateBanner() {
   if (PLAY) return null; // the Play build is updated by the store
   return <SelfUpdateBanner />;
 }
+
+/** What the new version changes, said before the person updates. */
+const NewLines = ({ lines }: { lines?: string[] }) => (lines?.length ? <ul>{lines.map((l) => <li key={l}>{l}</li>)}</ul> : null);
 
 function SelfUpdateBanner() {
   const u = useUpdate();
@@ -30,7 +36,7 @@ function SelfUpdateBanner() {
   if (u.status === 'ready') {
     return (
       <div className="update">
-        <span>{isNative ? 'Update downloaded. It starts the next time you open the app.' : 'A new version is available.'}</span>
+        <span>{isNative ? 'Update downloaded. It starts the next time you open the app.' : 'A new version is available.'}<NewLines lines={u.notes} /></span>
         <button className="btn small primary" onClick={restartNow}>{isNative ? 'Restart now' : 'Reload'}</button>
         <button className="x" aria-label="Dismiss" onClick={dismissUpdate}>×</button>
       </div>
@@ -39,7 +45,7 @@ function SelfUpdateBanner() {
   if (u.status === 'native') {
     return (
       <div className="update">
-        <span>App version {u.nativeLatest} is available. Your data is kept.{u.error ? <><br /><span className="small muted">{u.error}</span></> : null}</span>
+        <span>App version {u.nativeLatest} is available. Your data is kept.<NewLines lines={u.notes} />{u.error ? <><br /><span className="small muted">{u.error}</span></> : null}</span>
         <button className="btn small primary" onClick={installApk}>Update</button>
         <button className="x" aria-label="Dismiss" onClick={dismissUpdate}>×</button>
       </div>
@@ -109,7 +115,7 @@ const Gear = () => (
 );
 
 export function App() {
-  const { ready } = useStore();
+  const { ready, profile } = useStore();
   const { path, parts } = useRoute();
   useEffect(() => { document.title = `CELPIP Coach${parts[0] ? ` · ${parts[0]}` : ''}`; }, [parts]);
   useEffect(() => { track('screen', path || '/'); }, [path]);
@@ -118,6 +124,8 @@ export function App() {
   if (section === '/history') section = '/coach';
   if (section === '/shadow') section = '/speaking';
   const home = parts.length === 0;
+  // The list of changes after an update waits until the questions at the start are answered (see Home).
+  const settled = ready && profile.onboarded && (hasGemini() || wasAsked('key'));
   // BACK returns to the screen you came from; opened directly on an inner page, it goes one level up.
   const up = parts.length > 1 ? `/${parts[0]}` : '/';
   return (
@@ -148,6 +156,7 @@ export function App() {
           {!home && <button type="button" className="btn primary next back" onClick={() => goBack(up)}>Back</button>}
         </div>
       </div>
+      <WhatsNew allowed={settled} path={path} />
       <div className="legal">CELPIP is a trademark of Paragon Testing Enterprises. This site is independent and not affiliated with or endorsed by them. <a href="privacy.html">Privacy</a></div>
     </div>
   );

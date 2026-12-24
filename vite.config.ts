@@ -4,12 +4,15 @@ import { VitePWA } from 'vite-plugin-pwa';
 import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
+import { releaseInfo } from './scripts/release-notes.mjs';
 
 /**
  * Writes the files the in-app updater reads:
  *   build.json    {web}: identifies this build; shipped inside the app
- *   version.json  {web, native, nativeName, apk, files[]}: the update index the app fetches from the website.
+ *   version.json  {web, native, nativeName, apk, notes[], code, files[]}: the update index the app fetches from the website.
  * `files` lists every file of the app with its SHA-256, so an update downloads only files that changed.
+ * `notes` are the lines of release-notes.md, shown before updating; `code` is a hash of the app's source, with which the
+ * next release checks that the lines were rewritten (scripts/release-notes.mjs). Older apps ignore both.
  * `native` is the Android versionCode this build was made with; a newer one means a new APK is needed.
  */
 function updateIndex(play: boolean) {
@@ -32,7 +35,7 @@ function updateIndex(play: boolean) {
       const gradle = fs.readFileSync(path.resolve('android/app/build.gradle'), 'utf8');
       const native = Number(/versionCode\s+(\d+)/.exec(gradle)?.[1] || 0);
       const nativeName = /versionName\s+"([^"]+)"/.exec(gradle)?.[1] || '';
-      fs.writeFileSync(path.join(out, 'version.json'), JSON.stringify({ web, native, nativeName, apk: 'CELPIP-Coach.apk', built: new Date().toISOString(), files }) + '\n');
+      fs.writeFileSync(path.join(out, 'version.json'), JSON.stringify({ web, native, nativeName, apk: 'CELPIP-Coach.apk', built: new Date().toISOString(), ...releaseInfo(), files }) + '\n');
     },
   };
 }

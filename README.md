@@ -87,13 +87,23 @@ On the phone: open the APK, allow installation from that source, and grant the m
 
 ## Updates
 
-The app updates itself from the website. Each build writes `dist/version.json` (build id, Android versionCode, SHA-256 of every file) and the deploy workflow publishes it with the site and `release/CELPIP-Coach.apk`.
+The app updates itself from the website. Each build writes `dist/version.json` (build id, Android versionCode, what changed, SHA-256 of every file) and the deploy workflow publishes it with the site and `release/CELPIP-Coach.apk`.
 
 - Android, same versionCode: changed files download in the background (unchanged files, including the audio, are reused from the installed app) and the new build starts the next time the app is opened. A build that fails to start is rolled back automatically.
 - Android, higher versionCode (native code or plugins changed): the app offers the new APK, downloads it and opens the Android installer. Android requires the user to confirm the install.
 - Web: the service worker loads the new files; the app offers a reload.
 
-To ship a web-only change: commit and push. To ship a native change: raise `versionCode` in `android/app/build.gradle`, build the APK, copy it to `release/CELPIP-Coach.apk`, commit and push.
+To ship a web-only change: rewrite `release-notes.md` (see What's new), commit and push. To ship a native change: raise `versionCode` in `android/app/build.gradle`, build the APK, copy it to `release/CELPIP-Coach.apk`, commit and push.
+
+## What's new
+
+`release-notes.md` tells people what an update changed. Rewrite it with every update (do not add to the old lines):
+
+- 1 to 5 lines, each starting with `- `, at most 120 characters, in plain English. Say what the person notices, nothing technical. For something tiny one line is enough, but say where: `- Small bug fixes in listening.`
+- The lines are built into every version. After an update, however it arrived, the first open shows them once (`src/lib/whatsNew.ts`); a deploy with the same lines shows nothing again. They are also in `version.json`, so the "new version" banner shows them before updating.
+- Put the same lines in Google Play's "What's new" field when uploading the bundle.
+
+If the app's source changed and the lines did not, the release stops before anything is built (`npm run check:notes`, `scripts/release-notes.mjs`): on Vercel and in the Pages workflow (compared with the live `version.json`), and at the start of `npm run android:play` (also compared with the last bundle built on this computer, remembered in the local git ref `refs/play-builds/<versionCode>`). `npm run test:notes` tests both.
 
 ## Google Play build
 
@@ -101,7 +111,7 @@ A separate build of the same app for Google Play: versionCode 5, versionName 1.3
 
 ```
 npm run android:play
-# = vite build --mode play, npx cap sync android, ./gradlew bundlePlayRelease
+# = the release-notes.md check, vite build --mode play, npx cap sync android, ./gradlew bundlePlayRelease
 # copies the signed bundle to release/play/CELPIP-Coach-play.aab (git-ignored)
 ```
 

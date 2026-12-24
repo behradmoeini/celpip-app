@@ -2,7 +2,7 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "installCommand": "npm ci --no-audit --no-fund",
-  "buildCommand": "npm run validate && npm run build && cp release/CELPIP-Coach.apk dist/",
+  "buildCommand": "npm run check:notes && npm run validate && npm run build && cp release/CELPIP-Coach.apk dist/",
   "outputDirectory": "dist",
   "headers": [
     { "source": "/(.*)", "headers": [{ "key": "X-Content-Type-Options", "value": "nosniff" }] },

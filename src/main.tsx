@@ -9,12 +9,14 @@ import { confirmBuildWorks, startUpdateChecks } from './lib/update';
 import { PLAY } from './lib/build';
 import { startSync as startEvents } from './lib/sync';
 import { initAds } from '@ads';
+import { checkWhatsNew } from './lib/whatsNew';
 import '@fontsource/fira-sans/latin-400.css';
 import '@fontsource/fira-sans/latin-400-italic.css';
 import '@fontsource/fira-sans/latin-500.css';
 import '@fontsource/fira-sans/latin-700.css';
 import './styles.css';
 
+checkWhatsNew();
 // Sync starts once the device copy is loaded, so a merge never runs against an empty list.
 initStore().then(startSync);
 startEvents();
@@ -36,6 +38,8 @@ if (!isNative && 'serviceWorker' in navigator && import.meta.env.PROD) {
 if (isNative) {
   import('@capacitor/app').then(({ App }) => {
     App.addListener('backButton', () => {
+      const open = document.querySelector<HTMLDialogElement>('dialog[open]');
+      if (open) { open.close(); return; }
       const atHome = (window.location.hash.slice(1) || '/') === '/';
       if (atHome && !document.documentElement.classList.contains('focus')) App.minimizeApp();
       else goBack('/');

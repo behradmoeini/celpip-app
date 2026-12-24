@@ -28,6 +28,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - run: npm run check:notes # stops here if the app changed and release-notes.md did not
       - run: npm ci --no-audit --no-fund
       - run: npm run validate
       - run: npm run build

@@ -8,10 +8,12 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "validate": "node scripts/validate-content.mjs",
+    "check:notes": "node scripts/release-notes.mjs",
     "audio": "node scripts/build-audio.mjs",
     "android": "npm run build && npx cap sync android && cd android && ./gradlew assembleSideloadDebug",
     "build:play": "tsc --noEmit && vite build --mode play",
-    "android:play": "npm run build:play && npx cap sync android && cd android && ./gradlew bundlePlayRelease && cd .. && mkdir -p release/play && cp android/app/build/outputs/bundle/playRelease/app-play-release.aab release/play/CELPIP-Coach-play.aab",
+    "android:play": "npm run check:notes -- play && npm run build:play && npx cap sync android && cd android && ./gradlew bundlePlayRelease && cd .. && mkdir -p release/play && cp android/app/build/outputs/bundle/playRelease/app-play-release.aab release/play/CELPIP-Coach-play.aab && npm run check:notes -- play-built",
+    "test:notes": "node scripts/test/release-notes.test.mjs",
     "test:merge": "rolldown src/lib/merge.ts --format esm --platform node --file node_modules/.cache/merge.test.bundle.mjs && node scripts/test/merge.test.mjs \"$PWD/node_modules/.cache/merge.test.bundle.mjs\"",
     "test:sync": "bash scripts/test/sync-e2e.sh",
     "test:api": "cd server && npm install --no-audit --no-fund && node test/api.test.mjs"
