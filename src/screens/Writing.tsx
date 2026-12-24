@@ -8,6 +8,7 @@ import { evaluateWriting } from '../lib/evaluate';
 import { generateWriting, canGenerate } from '../lib/generate';
 import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, NextButton, Instruction, Points, Busy, BandPill, useRoute } from '../ui/common';
 import { WritingFeedbackView } from '../ui/feedback';
+import { useGate } from '../ui/gate';
 
 const wc = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 const counts = (attempts: Attempt[]) => {
@@ -122,6 +123,7 @@ export function WritingRunner({ prompt, mode, examId, micro, redoTarget, exam, o
 }) {
   const total = micro ? 300 : WRITING_TASKS[prompt.task].minutes * 60;
   const [started, setStarted] = useState(!!exam);
+  const { guard, gate, asking } = useGate();
   const [text, setText] = useState('');
   const textRef = useRef('');
   textRef.current = text;
@@ -141,10 +143,30 @@ export function WritingRunner({ prompt, mode, examId, micro, redoTarget, exam, o
   const words = wc(text);
   const range = micro ? [60, 90] : WRITING_WORDS;
   const title = `Writing Task ${prompt.task}: ${WRITING_TASKS[prompt.task].name}`;
+  const screen = (
+    <div className="split third fit">
+      <div className="pane">
+        <Instruction>Read this information.</Instruction>
+        <p>{prompt.scenario}</p>
+        {prompt.task === 2 && <p><b>{prompt.surveyTitle}</b></p>}
+        {redoTarget && <p><b>Change one thing:</b> {redoTarget}</p>}
+      </div>
+      <div className="pane blue">
+        <WritingAsk p={prompt} />
+        <textarea value={text} onChange={(e) => setText(e.target.value)} spellCheck autoCorrect="off" autoCapitalize="sentences" autoFocus
+          aria-label="Your response" style={{ minHeight: 330 }} />
+        <div className="row between small" style={{ marginTop: 6 }}>
+          <span>Number of words: <b>{words}</b>{(words < range[0] || words > range[1]) && words > 0 ? <span className="muted"> · aim for {range[0]}–{range[1]}</span> : null}</span>
+          <span className="muted">Spell check underlines only, as in the test.</span>
+        </div>
+      </div>
+    </div>
+  );
+  if (asking) return <><Head title={title} />{gate(screen)}</>;
   if (!started) {
     return (
       <>
-        <Head title={title} right={<NextButton onClick={() => { t0.current = Date.now(); setStarted(true); }} />} />
+        <Head title={title} right={<NextButton onClick={() => guard(() => { t0.current = Date.now(); setStarted(true); })} />} />
         <Instruction>Writing Task {prompt.task} Instructions</Instruction>
         <Points items={micro ? [
           'You have 5 minutes. Write only the opening: the greeting, your purpose, and your first point with one concrete detail (60–90 words).',
@@ -161,23 +183,7 @@ export function WritingRunner({ prompt, mode, examId, micro, redoTarget, exam, o
   return (
     <>
       <Head title={title} right={<><TimerBadge left={left} /><NextButton onClick={submit} disabled={words < 20} /></>} />
-      <div className="split third fit">
-        <div className="pane">
-          <Instruction>Read this information.</Instruction>
-          <p>{prompt.scenario}</p>
-          {prompt.task === 2 && <p><b>{prompt.surveyTitle}</b></p>}
-          {redoTarget && <p><b>Change one thing:</b> {redoTarget}</p>}
-        </div>
-        <div className="pane blue">
-          <WritingAsk p={prompt} />
-          <textarea value={text} onChange={(e) => setText(e.target.value)} spellCheck autoCorrect="off" autoCapitalize="sentences" autoFocus
-            aria-label="Your response" style={{ minHeight: 330 }} />
-          <div className="row between small" style={{ marginTop: 6 }}>
-            <span>Number of words: <b>{words}</b>{(words < range[0] || words > range[1]) && words > 0 ? <span className="muted"> · aim for {range[0]}–{range[1]}</span> : null}</span>
-            <span className="muted">Spell check underlines only, as in the test.</span>
-          </div>
-        </div>
-      </div>
+      {screen}
     </>
   );
 }

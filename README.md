@@ -29,10 +29,15 @@ and the answers on pale blue, a grey box for Playing, Preparation Time and Recor
 Only the layout is followed. No official text, question, recording, picture or logo is used anywhere, and instructions are in
 the app's own words. The font is Fira Sans (SIL Open Font License), bundled with the app.
 
-The app asks for things in this order (`src/lib/firstRun.ts`): first only to sign in or create an account (the menu is
-hidden until that is answered; "Continue without an account" keeps everything on the device), then, only if no Gemini API
-key is set, the key page (with a link to Google AI Studio; declining shows what will be missing before continuing), then
-the scores from the last test. Each question is asked once. `#/setup` shows the key page again later.
+Everything can be looked at without an account: a visitor's home page (`src/screens/Landing.tsx`) shows what the site has,
+with one open sample question, and every section, the coach and the playbook open normally. Signing in is asked for when
+something starts (a part, a task, an exam, a vocabulary round, shadowing): the real screen is shown blurred with the sign-in
+card over it, and the test starts after signing in (`src/ui/gate.tsx`). The Android app also offers "Continue without an
+account" there, because Google sign-in does not work inside it. This is a prompt, not protection: the content is in the
+bundle. The pictures in `public/tour/` are screenshots of the app; retake them if those screens change.
+
+After signing in, the home page asks once (`src/lib/firstRun.ts`) for a Gemini API key if none is set (with a link to
+Google AI Studio; declining shows what will be missing), then for the scores from the last test. `#/setup` shows the key page again later.
 
 ## AI keys
 
@@ -109,7 +114,7 @@ npm run android:play
 
 ## Accounts and sync
 
-The app works fully without an account; all data is then on the device. Signing in (Account page) also keeps attempts, feedback, profile, vocabulary progress, generated content and settings in the user's account, so they follow the user to another device. API keys, recordings and cached audio stay on the device.
+The website asks for an account when a test starts; the Android app also works without one, with all data on the device. Signing in (Account page) also keeps attempts, feedback, profile, vocabulary progress, generated content and settings in the user's account, so they follow the user to another device. API keys, recordings and cached audio stay on the device.
 
 - Service: `server/`, deployed as the Vercel project `celpip-coach-api` (https://celpip-coach-api.vercel.app). One endpoint, `POST /api/rpc` with `{ op, ... }`; one private JSON document per user in a private Vercel Blob store (`celpip-coach-users`).
 - Sign-in is email and password. Passwords are hashed with scrypt; sessions are signed tokens kept in the app; a password change ends other sessions. The service sends no email and does not verify addresses, so a forgotten password is reset with the recovery code shown at sign-up.
@@ -120,7 +125,7 @@ The app works fully without an account; all data is then on the device. Signing 
 ```
 npm run test:api      # the service, against a local copy with folder storage
 npm run test:merge    # 3000 random merges: order-independent, idempotent, deletions win
-npm run test:sync     # two browser profiles against a local service (needs Playwright; not rerun after the new look, see Known limits)
+npm run test:sync     # two browser profiles against a local service (needs Playwright)
 node server/test/api.test.mjs https://celpip-coach-api.vercel.app   # the deployed service; also the "Account service check" workflow
 ```
 
@@ -140,6 +145,6 @@ cd scripts/audio && node verify-audio.mjs                 # transcribe the audio
 
 - As of the first build, the Gemini and Claude calls (transcription, speaking and writing rating, generation, HD voices, images) were not run against the live APIs. The Gemini request shapes are checked at compile time against the SDK types (`src/lib/ai.contract.ts`). Use the Test buttons in Settings first.
 - The Android build was not run on a device or emulator. The same web code was tested in desktop Chromium.
-- After the screens were restyled like the computer-delivered test (14 December 2026), sign-up, the key set-up and sync were checked by hand in a browser against a local copy of the service. `scripts/test/sync.e2e.cjs` was updated for the new first-run pages but not run (Playwright is not installed on the build machine).
+- After the screens were restyled like the computer-delivered test (14 December 2026), sign-up, the key set-up and sync were checked by hand in a browser against a local copy of the service. `scripts/test/sync.e2e.cjs` covers this and was run on 24 December 2026.
 - Accounts and sync were tested in desktop Chromium against a local copy of the service, and the deployed service was tested from GitHub Actions. They were not run inside the Android app, and a real Google sign-in has not been run yet: the button was only checked to load on the live site with the real client ID.
 - Speaking and writing bands are AI estimates given as ranges. They are calibrated against the published CELPIP level descriptors, not against official ratings.

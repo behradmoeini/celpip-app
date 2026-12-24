@@ -279,3 +279,49 @@ a.pill { text-decoration: none; }
 .btn.big svg { width: 20px; height: 20px; }
 svg.inl { width: 1em; height: 1em; vertical-align: -.14em; }
 .avatar .e svg { display: block; margin: 0 auto; color: var(--muted); }
+
+.signin h2 { margin: 0 0 6px; text-align: center; }
+
+/* ---- sign-in over the blurred start of a test (ui/gate.tsx) ---- */
+.locked { display: grid; grid-template-columns: minmax(0, 1fr); margin: calc(-1 * var(--pad)); overflow: hidden; }
+.head + .locked { margin-top: calc(-1 * var(--pad)); }
+.locked > * { grid-area: 1 / 1; min-width: 0; }
+.locked .behind { padding: var(--pad); max-height: 680px; overflow: hidden; filter: blur(6px); opacity: .75; user-select: none; pointer-events: none; }
+.locked .behind .split.fit > * { height: auto; }
+.locked .over { z-index: 1; padding: 0 14px 24px; }
+.locked .over > .card { max-width: 440px; margin: 48px auto 0; }
+.locked .signin-wrap { margin-top: 48px; background: #fff; border: 1px solid var(--line); box-shadow: 0 6px 28px rgba(0, 0, 0, .18); padding: 8px 18px 14px; }
+.locked .signin-wrap .card { border: 0; margin: 0; padding: 12px 0 0; }
+.locked .over > .card { box-shadow: 0 6px 28px rgba(0, 0, 0, .18); }
+.locked .over > p { margin: 14px auto 0; width: fit-content; background: #fff; padding: 4px 12px; }
+
+/* ---- first page for someone who is not signed in ---- */
+.land h1 { font-size: 34px; line-height: 40px; color: #1d2733; letter-spacing: -.3px; text-wrap: balance; margin: 0 0 14px; }
+.land h2 { font-size: 21px; line-height: 27px; margin: 0 0 12px; }
+.land section { padding: 34px 0; border-top: 1px solid #ddd; }
+.land section:first-child { border-top: 0; padding-top: 22px; }
+.land section:last-child { padding-bottom: 14px; }
+.land p { font-size: 16px; line-height: 24px; max-width: 62ch; }
+.land .hero, .land .pair { display: grid; gap: 28px 36px; grid-template-columns: minmax(0, 1fr); align-items: center; }
+.land .hero .row { margin-top: 20px; }
+.land .shot { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(0, 0, 0, .12); }
+.land figure { margin: 0; } .land figcaption { font-size: 14px; line-height: 20px; margin-top: 10px; color: var(--text); }
+.land .facts { margin: 0; display: grid; gap: 18px 36px; grid-template-columns: minmax(0, 1fr); }
+.land .facts dt { font-weight: 700; color: var(--ink); font-size: 16px; } .land .facts dd { margin: 3px 0 0; font-size: 15px; line-height: 22px; }
+.land .well { margin: 0; } .land .well audio { width: 100%; margin: 4px 0 14px; }
+@media (min-width: 760px) {
+  .land .hero { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .land .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .land .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) { .land h1 { font-size: 28px; line-height: 34px; } }
+/* The first page has no BACK, so the strip at the bottom would be empty. */
+.panel:has(.land) .foot { display: none; }
+
+/* Phones: the section menu gets its own line; beside the two buttons it had no room and could not be used. */
+@media (max-width: 700px) {
+  .top { flex-wrap: wrap; gap: 8px 10px; padding: 8px 12px; }
+  .top .brand { flex: 1; }
+  .top .goto { order: 1; flex: 1 0 100%; margin: 0; font-size: 14px; }
+  .top .goto span { white-space: nowrap; }
+}

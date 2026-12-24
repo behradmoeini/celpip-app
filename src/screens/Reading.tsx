@@ -5,6 +5,7 @@ import { allReading, readingById, pickFresh, readingQuestionCount, setLabel, isG
 import { useStore, saveAttempt, newId, addActivity, removeGenerated, type Attempt, type Mode, type AnswerLog } from '../lib/store';
 import { generateReading, canGenerate } from '../lib/generate';
 import { Head, Link, navigate, useCountdown, useFocusMode, TimerBadge, NextButton, Instruction, Points, Busy, useRoute } from '../ui/common';
+import { useGate } from '../ui/gate';
 import { QuestionReview } from './Listening';
 
 const scoreOf = (a: Attempt) => `${a.answers!.filter((x) => x.correct).length}/${a.answers!.length}`;
@@ -111,6 +112,7 @@ export function ReadingRunner({ part, mode, examId, exam, onDone }: {
 }) {
   const spec = READING_PARTS[part.part];
   const [started, setStarted] = useState(!!exam);
+  const { guard, gate, asking } = useGate();
   const [answers, setAnswers] = useState<Record<string, number>>({});
   const ans = useRef(answers);
   ans.current = answers;
@@ -138,20 +140,6 @@ export function ReadingRunner({ part, mode, examId, exam, onDone }: {
       {q.options.map((o, j) => <option key={j} value={j}>{o}</option>)}
     </select>
   );
-  if (!started) {
-    const mins = Math.round(spec.seconds / 60);
-    return (
-      <>
-        <Head title={title} right={<NextButton onClick={() => { t0.current = Date.now(); setStarted(true); }} />} />
-        <Instruction>Reading Part {part.part} Instructions</Instruction>
-        <Points items={[
-          `This part has ${items.length} questions and a time limit of ${mins} minutes. Unused time does not carry over to the next part.`,
-          'Watch the timer in the top right corner. When the time is up, your answers are submitted as they are.',
-          'The text appears when the part starts. Click NEXT to begin.',
-        ]} />
-      </>
-    );
-  }
   const what = part.part === 1 ? 'message' : part.part === 2 ? 'diagram' : part.part === 3 ? 'passage' : 'article';
   // Part 2 puts the email (blanks) before the three questions, as in the test; Parts 1 and 4 put questions first.
   const questions = (
@@ -174,18 +162,36 @@ export function ReadingRunner({ part, mode, examId, exam, onDone }: {
       </div>
     </>
   );
+  const screen = (
+    <div className="split fit">
+      <div className="pane">
+        <Instruction>Read the {what} below.</Instruction>
+        <Source part={part} />
+      </div>
+      <div className="pane blue">
+        {part.part === 2 ? <>{cloze}{questions}</> : <>{questions}{cloze}</>}
+      </div>
+    </div>
+  );
+  if (asking) return <><Head title={title} />{gate(screen)}</>;
+  if (!started) {
+    const mins = Math.round(spec.seconds / 60);
+    return (
+      <>
+        <Head title={title} right={<NextButton onClick={() => guard(() => { t0.current = Date.now(); setStarted(true); })} />} />
+        <Instruction>Reading Part {part.part} Instructions</Instruction>
+        <Points items={[
+          `This part has ${items.length} questions and a time limit of ${mins} minutes. Unused time does not carry over to the next part.`,
+          'Watch the timer in the top right corner. When the time is up, your answers are submitted as they are.',
+          'The text appears when the part starts. Click NEXT to begin.',
+        ]} />
+      </>
+    );
+  }
   return (
     <>
       <Head title={title} right={<><TimerBadge left={left} /><NextButton onClick={finish} /></>} />
-      <div className="split fit">
-        <div className="pane">
-          <Instruction>Read the {what} below.</Instruction>
-          <Source part={part} />
-        </div>
-        <div className="pane blue">
-          {part.part === 2 ? <>{cloze}{questions}</> : <>{questions}{cloze}</>}
-        </div>
-      </div>
+      {screen}
     </>
   );
 }

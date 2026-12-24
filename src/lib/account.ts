@@ -228,7 +228,7 @@ interface GoogleId {
   renderButton(el: HTMLElement, o: Record<string, unknown>): void;
 }
 let gsi: Promise<GoogleId> | null = null;
-export function googleButton(el: HTMLElement, clientId: string, onCredential: (credential: string) => void): void {
+export function googleButton(el: HTMLElement, clientId: string, onCredential: (credential: string) => void, onFail: () => void): void {
   gsi ||= new Promise<GoogleId>((ok, no) => {
     const s = document.createElement('script');
     s.src = 'https://accounts.google.com/gsi/client'; s.async = true;
@@ -239,5 +239,5 @@ export function googleButton(el: HTMLElement, clientId: string, onCredential: (c
   gsi.then((id) => {
     id.initialize({ client_id: clientId, callback: (r) => onCredential(r.credential) });
     id.renderButton(el, { theme: 'outline', size: 'large', text: 'continue_with', shape: 'rectangular', logo_alignment: 'center', width: Math.max(200, Math.min(360, el.offsetWidth || 320)) });
-  }).catch(() => undefined);
+  }).catch(onFail);
 }

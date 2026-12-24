@@ -1,5 +1,6 @@
-// What a new person has already been asked at the start, so that no question comes twice.
-// The order is: sign in or create an account, then the Gemini key (only if none is set), then the last test scores.
+// What this device has already been asked, so that no question comes twice.
+// 'account': the Android app's "Continue without an account" was chosen (see ui/gate.tsx).
+// 'key': the Gemini key page was answered; it comes after signing in, then the last test scores.
 export type Asked = 'account' | 'key';
 const name = (what: Asked) => (what === 'account' ? 'cc.accountAsked' : 'cc.keyAsked');
 

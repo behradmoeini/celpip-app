@@ -8,6 +8,7 @@ import { levelFromRaw, SPEAKING_TASKS, WRITING_TASKS } from '../lib/exam';
 import { evaluateSpeaking, evaluateWriting } from '../lib/evaluate';
 import { hasGemini, hasTextModel } from '../lib/ai';
 import { Head, Link, navigate, Busy, BandPill, useFocusMode, bandText, NextButton, Instruction, Points } from '../ui/common';
+import { useGate } from '../ui/gate';
 import { ListeningRunner } from './Listening';
 import { ReadingRunner } from './Reading';
 import { WritingRunner } from './Writing';
@@ -102,6 +103,7 @@ export function Exam() {
   const [extra, setExtra] = useState(false);
   const [saved, setSaved] = useState<Saved | null>(loadSaved);
   const examId = useRef('');
+  const { guard, gate, asking } = useGate();
   useFocusMode(!!steps);
   // No BACK during an exam: the real test does not let you return to a page.
   useEffect(() => {
@@ -192,6 +194,14 @@ export function Exam() {
     ['writing', 'Writing only', '2 tasks, 53 min'],
     ['speaking', 'Speaking only', '8 tasks, about 20 min'],
   ];
+  if (asking) {
+    return (
+      <>
+        <Head title="Exam mode" />
+        {gate(<><Instruction>{SCOPES.find((x) => x[0] === scope)![1]}</Instruction><Points items={build(scope, set).map((x) => (x.kind === 'intro' ? `${x.title}: ${x.text}` : null))} /></>)}
+      </>
+    );
+  }
   return (
     <>
       <Head title="Exam mode" back="/more" backNarrow sub="Test order, real timers, no pause, no replay, no going back. Feedback comes at the end." />
@@ -200,7 +210,7 @@ export function Exam() {
           <h3>Unfinished exam</h3>
           <div className="muted small">Started {new Date(saved.ts).toLocaleString()}. Step {saved.i + 1} of {saved.steps.length}. The part that was open starts again from its beginning.</div>
           <div className="row" style={{ marginTop: 8 }}>
-            <button className="btn primary" onClick={resume}>Resume</button>
+            <button className="btn primary" onClick={() => guard(resume)}>Resume</button>
             <button className="btn" onClick={() => { const id = saved.examId; track('exam_finished', id, { steps: saved.steps.length, reached: saved.i, early: true }); clearSaved(); setSaved(null); navigate(`/exam/result/${id}`); }}>End it and see results</button>
           </div>
         </div>
@@ -230,7 +240,7 @@ export function Exam() {
         )}
         <p className="muted small">Writing and Speaking prompts are drawn from the ones you have used least. Progress is kept if the app closes: you resume at the part that was open, from its beginning.</p>
         {err && <div className="err">{err}</div>}
-        <button className="btn primary big" onClick={start}>Start</button>
+        <button className="btn primary big" onClick={() => guard(start)}>Start</button>
       </div>
       {past.length > 0 && (
         <div className="card">
